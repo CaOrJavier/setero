@@ -58,7 +58,7 @@ kbd{font-family:var(--f-data);font-size:.7rem;padding:.05rem .32rem;border:1px s
 #menuBg{position:fixed;inset:0;z-index:15;background-color:var(--suelo);background-size:cover;background-position:center;transition:background-image .6s ease}
 #menuBg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%, rgba(14,22,17,.55), rgba(10,16,12,.9) 75%);backdrop-filter:blur(3px)}
 #menu{position:fixed;z-index:20;inset:0;margin:auto;width:min(1120px,calc(100% - 40px));height:fit-content;max-height:calc(100% - 40px);background:rgba(27,43,33,.96);border:1px solid var(--borde);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:16px;padding:22px 24px 18px;overflow:hidden}
-.menu-cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;overflow:auto;overscroll-behavior:contain;min-height:0;padding-right:4px}
+.menu-cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;overflow:auto;overscroll-behavior:contain;min-height:0}
 .menu-col{display:flex;flex-direction:column;gap:18px;min-width:0}
 .menu-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .menu-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid var(--borde);padding-top:14px}
@@ -67,6 +67,14 @@ kbd{font-family:var(--f-data);font-size:.7rem;padding:.05rem .32rem;border:1px s
 .menu-foot .actions .btn:not(.primary){flex:0 0 auto}
 .menu-foot .keys{flex:1 1 280px;margin:0}
 #menu .scen-grid{grid-template-columns:repeat(3,1fr)}
+/* Botoneras del menú en rejilla: todos los botones de una fila con el mismo ancho */
+#segSeason{display:grid;grid-template-columns:repeat(4,1fr)}
+#segMode{display:grid;grid-template-columns:repeat(2,1fr)}
+#segWeather{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+#segWeather button{flex-direction:column;gap:4px;padding:.5rem .2rem;min-height:58px;font-size:.78rem;min-width:0}
+#segWeather button svg{width:19px;height:19px}
+#logo{border-radius:12px}
+@media (max-width:520px){#segWeather{display:flex;flex-wrap:wrap;justify-content:center}#segWeather button{flex:0 0 calc((100% - 18px) / 4)}}
 /* Pantalla de carga */
 #loader{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background-color:var(--suelo);background-size:cover;background-position:center;transition:opacity .45s ease}
 #loader::before{content:"";position:absolute;inset:0;background:rgba(10,16,12,.82);backdrop-filter:blur(4px)}
@@ -2100,7 +2108,8 @@ function updateFx(dt) {
   if (WEATHER[cfg.weather].lightning && !reduceMotion) { nextBolt -= dt; if (nextBolt <= 0) { flash = 1; nextBolt = 7 + Math.random() * 10; Snd.thunder(); } }
   flash = Math.max(0, flash - dt * 2.8);
   if (ripple) { ripple.t += dt; if (ripple.t > 0.8) ripple = null; }
-  if (world && world.setas) for (const s of world.setas) if (s.glint > 0) s.glint -= dt;
+  if (world && world.setas) for (const s of world.setas) { if (s.glint > 0) s.glint -= dt; if (s.pop > 0) s.pop = Math.max(0, s.pop - dt * 0.45); if (s.ring > 0) s.ring = Math.max(0, s.ring - dt * 1.4); }
+  if (mode === 'play' && !paused) updateScan(dt);
 }
 function visionTiles() {
   const wx = WEATHER[cfg.weather]; let v = wx.vis;
@@ -2124,6 +2133,7 @@ function render(t) {
   const sx = clamp(x0, 0, Wp), sy = clamp(y0, 0, Hp), sw = Math.min(Wp - sx, vw + 2), sh = Math.min(Hp - sy, vh + 2);
   const PR = window.__prof; let pt0 = PR ? (ctx.getImageData(0, 0, 1, 1), performance.now()) : 0; const ph = n => { if (!PR) return; ctx.getImageData(0, 0, 1, 1); const t2 = performance.now(); PR[n] = (PR[n] || 0) + t2 - pt0; pt0 = t2; };
   drawGround(ground, x0, y0, vw, vh, z); ph('suelo');
+  if (mode === 'play') drawScanGround(t);
   // brillo del agua
   if (world.stream && !reduceMotion) { ctx.save(); ctx.strokeStyle = 'rgba(210,235,245,0.1)'; ctx.lineWidth = world.sw * TILE * 0.12; ctx.setLineDash([2, 46]); ctx.lineDashOffset = -t * 30; ctx.beginPath(); world.stream.forEach((p, k) => k ? ctx.lineTo(p[0] * TILE, p[1] * TILE) : ctx.moveTo(p[0] * TILE, p[1] * TILE)); ctx.stroke(); ctx.restore(); }
   const minX = x0 / TILE - 3, maxX = (x0 + vw) / TILE + 3, minY = y0 / TILE - 1, maxY = (y0 + vh) / TILE + 7;
@@ -2169,6 +2179,7 @@ function render(t) {
       ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(20,14,6,0.7)'; ctx.stroke(); ctx.fillStyle = '#ffb84d'; ctx.fill();
     }
   }
+  if (mode === 'play') drawScanTop(t);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ph('indicadores'); drawWeather(t, x0, y0, z); ph('clima');
 }
@@ -2253,6 +2264,15 @@ function drawSetaWorld(s, t) {
     const gt = world.ground[Math.floor(s.y) * world.W + Math.floor(s.x)], cols = litterFor(gt), R = mulberry32(s.seed);
     for (let k = 0; k < 5; k++) { ctx.fillStyle = cols[Math.floor(R() * cols.length)]; ctx.save(); ctx.translate(x + (R() - 0.5) * 12, y - 2 - R() * 7); ctx.rotate(R() * TAU); ctx.beginPath(); ctx.ellipse(0, 0, 4, 2, 0, 0, TAU); ctx.fill(); ctx.restore(); }
   }
+  if (s.pop > 0) {
+    const a = Math.min(1, s.pop * 1.6), up = (1 - s.pop) * 10, jump = Math.abs(Math.sin((1 - s.pop) * 9)) * 6 * s.pop;
+    const bg = ctx.createLinearGradient(0, y - 70, 0, y); bg.addColorStop(0, 'rgba(255,220,150,0)'); bg.addColorStop(1, `rgba(255,220,150,${0.45 * a})`);
+    ctx.fillStyle = bg; ctx.fillRect(x - 7, y - 70, 14, 70);
+    ctx.save(); ctx.translate(x, y - 34 - up - jump); ctx.globalAlpha = a;
+    ctx.beginPath(); ctx.arc(0, 0, 9, 0, TAU); ctx.fillStyle = '#ffb84d'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(20,14,6,0.7)'; ctx.stroke();
+    ctx.fillStyle = '#221509'; ctx.fillRect(-1.4, -5.5, 2.8, 7); ctx.beginPath(); ctx.arc(0, 4.2, 1.6, 0, TAU); ctx.fill(); ctx.restore();
+  }
+  if (s.ring > 0) { const k = 1 - s.ring; ctx.strokeStyle = `rgba(255,236,190,${s.ring * 0.9})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x, y, 6 + k * 14, (6 + k * 14) * 0.45, 0, 0, TAU); ctx.stroke(); }
   if (s.glint > 0) { const a = Math.min(1, s.glint); ctx.save(); ctx.translate(x, y - 16 - (1 - a) * 6); ctx.fillStyle = `rgba(255,244,200,${a})`; ctx.beginPath(); for (let k = 0; k < 8; k++) { const r = k % 2 ? 1.6 : 5; const ang = k / 8 * TAU; ctx.lineTo(Math.cos(ang) * r, Math.sin(ang) * r); } ctx.closePath(); ctx.fill(); ctx.restore(); }
   if (s.choice && !s.picked) { ctx.fillStyle = 'rgba(240,231,211,0.85)'; ctx.fillRect(x + 8, y - 12, 1.4, 12); ctx.fillStyle = isEd(SPI[s.choice] || s.sp) ? '#97ca72' : '#f07d4c'; ctx.beginPath(); ctx.moveTo(x + 9.4, y - 12); ctx.lineTo(x + 15, y - 10); ctx.lineTo(x + 9.4, y - 8); ctx.fill(); }
 }
@@ -2434,19 +2454,20 @@ let tick = 0, lastHint = '';
 function update(dt) {
   const wx = WEATHER[cfg.weather];
   let ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), iy = (keys.down ? 1 : 0) - (keys.up ? 1 : 0);
+  if (scan && scan.t < SCAN_DUR) { ix = 0; iy = 0; }
   let joyK = 1;
   if (JOY.on) { const [fx, fy] = screenToWorld(JOY.cx, JOY.cy), dx = fx - P.x, dy = fy - P.y + 0.4, d = Math.hypot(dx, dy); if (d > 0.35) { ix = dx; iy = dy; joyK = Math.min(1, 0.35 + d / 2.5); } }
   const gi = Math.floor(P.y) * world.W + Math.floor(P.x);
   const speed = 3.6 * (GSPEED[world.ground[gi]] || 1) * wx.speed;
   let moved = 0;
   if (ix || iy) { P.path = null; P.pending = null; const l = Math.hypot(ix, iy); moved = tryMove(ix / l * speed * joyK * dt, iy / l * speed * joyK * dt); }
-  else if (P.path && P.path.length) {
+  else if (P.path && P.path.length && !(scan && scan.t < SCAN_DUR)) {
     const [tx, ty] = P.path[0], dx = tx - P.x, dy = ty - P.y, d = Math.hypot(dx, dy);
     if (d < 0.1) P.path.shift();
     else { const st = Math.min(d, speed * dt); moved = tryMove(dx / d * st, dy / d * st); if (moved < st * 0.3) { P.stuck += dt; if (P.stuck > 0.4) { P.path = null; P.stuck = 0; } } else P.stuck = 0; }
     if (P.path && !P.path.length) P.path = null;
   }
-  P.moving = moved > 0.0005; if (P.moving) { P.walk += moved * 6.5; game.time += moved * MIN_PER_TILE * (wx.time || 1); Snd.step(moved); }
+  P.moving = moved > 0.0005; if (P.moving) { P.walk += moved * 6.5; game.time += moved * MIN_PER_TILE * (wx.time || 1); Snd.step(moved, world.ground[gi], world.dWater[gi] < world.sw / 2 + 0.3); }
   if (P.pending) { const s = P.pending; if (Math.hypot(s.x - P.x, s.y - P.y) < REACH) { P.path = null; P.pending = null; openFind(s); return; } if (!P.path) P.pending = null; }
   if (P.pendingCar && nearCar()) { P.pendingCar = false; P.path = null; askEnd(); return; }
   for (const s of world.setas) if (s.oculta && !s.revealed && Math.abs(s.x - P.x) < 1.2 && Math.abs(s.y - P.y) < 1.2 && Math.hypot(s.x - P.x, s.y - P.y) < 1.05) { s.revealed = true; s.glint = 2; }
@@ -2474,15 +2495,96 @@ function slowUpdate() {
   if (game.time > ss + 55 && !game.over) { game.late = true; toast('Se ha hecho de noche. Vuelves al coche guiándote con el móvil.'); endDay(); return; }
   updateHud(); drawMini();
 }
+/* Rastreo: el personaje se agacha y barre con el bastón; una onda recorre el suelo y cada seta
+   escondida se descubre cuando la alcanza. Si no hay nada, una flecha apunta hacia las setas más cercanas. */
+const SCAN_R = 3.6, SCAN_DUR = 1.5;
+let scan = null;
 function doSearch() {
-  if (mode !== 'play' || paused) return;
-  game.time += 6; ripple = { x: P.x, y: P.y, t: 0 }; Snd.rustle();
-  let found = 0, seen = 0;
-  for (const s of world.setas) { if (s.picked) continue; const d = Math.hypot(s.x - P.x, (s.y - P.y) / 0.62); if (d < 3.6) { if (s.oculta && !s.revealed) { s.revealed = true; found++; } seen++; s.glint = 2.5; } }
-  if (found) toast(`Rastreas el suelo con el bastón: <b>${found} ${found === 1 ? 'seta escondida' : 'setas escondidas'}</b>.`);
-  else if (seen) toast('Nada escondido aquí, pero hay setas a la vista cerca de ti.');
-  else { const gi = Math.floor(P.y) * world.W + Math.floor(P.x); toast(world.treeD[gi] > 3 ? 'Nada por aquí. Lejos de los árboles solo salen especies de prado.' : 'Nada por aquí. Prueba bajo otros árboles o donde haya musgo.'); }
-  updateHud();
+  if (mode !== 'play' || paused || scan) return;
+  game.time += 6; P.path = null; P.pending = null;
+  const gi = Math.floor(P.y) * world.W + Math.floor(P.x);
+  scan = { x: P.x, y: P.y, t: 0, hits: [], seen: 0, found: 0, nearTree: world.treeD[gi] <= 3, leaves: [], hint: null, done: false };
+  for (const st of world.setas) {
+    if (st.picked) continue; const d = Math.hypot(st.x - P.x, (st.y - P.y) / 0.62); if (d >= SCAN_R) continue;
+    scan.seen++; scan.hits.push({ s: st, at: 0.12 + (d / SCAN_R) * SCAN_DUR * 0.85, hidden: st.oculta && !st.revealed, fired: false });
+  }
+  scan.hits.sort((p, q) => p.at - q.at);
+  const cols = litterFor(world.ground[gi]);
+  for (let i = 0; i < 26; i++) { const a = Math.random() * TAU, v = 14 + Math.random() * 30; scan.leaves.push({ x: P.x * TILE + Math.cos(a) * 6, y: P.y * TILE + Math.sin(a) * 3, vx: Math.cos(a) * v, vy: Math.sin(a) * v * 0.6 - 18, z: 0, vz: 30 + Math.random() * 30, r: Math.random() * TAU, vr: (Math.random() - 0.5) * 12, c: cols[i % cols.length], life: 0.9 + Math.random() * 0.5 }); }
+  Snd.scanStart();
+}
+function updateScan(dt) {
+  if (!scan) return;
+  scan.t += dt;
+  for (const h of scan.hits) if (!h.fired && scan.t >= h.at) {
+    h.fired = true; h.s.glint = 2.5;
+    if (h.hidden) { h.s.revealed = true; h.s.pop = 1; scan.found++; Snd.ping(scan.found); }
+    else h.s.ring = 1;
+  }
+  for (const l of scan.leaves) { l.life -= dt; l.x += l.vx * dt; l.y += l.vy * dt; l.vz -= 90 * dt; l.z = Math.max(0, l.z + l.vz * dt); if (l.z === 0) { l.vx *= 0.9; l.vy *= 0.9; } l.r += l.vr * dt; }
+  if (!scan.done && scan.t >= SCAN_DUR) {
+    scan.done = true;
+    if (scan.found) toast(`Rastreas el suelo con el bastón: <b>${scan.found} ${scan.found === 1 ? 'seta escondida' : 'setas escondidas'}</b>.`);
+    else if (scan.seen) toast('Nada escondido aquí, pero hay setas a la vista cerca de ti.');
+    else {
+      Snd.scanNothing();
+      // flecha hacia la seta más cercana sin coger (si hay alguna razonablemente cerca)
+      let best = null, bd = 16; for (const st of world.setas) { if (st.picked) continue; const d = Math.hypot(st.x - P.x, st.y - P.y); if (d < bd) { bd = d; best = st; } }
+      if (best) scan.hint = { a: Math.atan2(best.y - P.y, best.x - P.x), d: bd };
+      toast(best ? `Nada por aquí. Hueles a seta hacia <b>${dirName(scan.hint.a)}</b>, a unos ${Math.round(bd * METROS_TILE / 5) * 5} m.` : (scan.nearTree ? 'Nada por aquí. Prueba bajo otros árboles o donde haya musgo.' : 'Nada por aquí. Lejos de los árboles solo salen especies de prado.'));
+    }
+    updateHud();
+  }
+  if (scan.t > SCAN_DUR + (scan.hint ? 3.2 : 0.9)) scan = null;
+}
+function dirName(a) { const k = Math.round(((a + TAU) % TAU) / (TAU / 8)) % 8; return ['el este', 'el sureste', 'el sur', 'el suroeste', 'el oeste', 'el noroeste', 'el norte', 'el noreste'][k]; }
+/* Dibujo del rastreo sobre el suelo (debajo de árboles y setas) */
+function drawScanGround(t) {
+  if (!scan) return;
+  const X = scan.x * TILE, Y = scan.y * TILE, R = SCAN_R * TILE, k = Math.min(1, scan.t / SCAN_DUR), fade = scan.t < SCAN_DUR ? 1 : Math.max(0, 1 - (scan.t - SCAN_DUR) / 0.9);
+  const e = 1 - Math.pow(1 - k, 2.2), rr = R * e, warm = scan.found || !scan.done ? '255,196,92' : '160,200,220';
+  ctx.save(); ctx.translate(X, Y); ctx.scale(1, 0.62);
+  // zona barrida: luz cálida suave
+  const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, Math.max(1, rr));
+  gr.addColorStop(0, `rgba(${warm},${0.05 * fade})`); gr.addColorStop(0.85, `rgba(${warm},${0.16 * fade})`); gr.addColorStop(1, `rgba(${warm},0)`);
+  ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(0, 0, rr, 0, TAU); ctx.fill();
+  // barrido tipo radar
+  if (scan.t < SCAN_DUR && ctx.createConicGradient) {
+    const ang = -Math.PI / 2 + k * TAU * 1.25, cg = ctx.createConicGradient(ang - 0.9, 0, 0);
+    cg.addColorStop(0, `rgba(${warm},0)`); cg.addColorStop(0.14, `rgba(${warm},${0.28 * fade})`); cg.addColorStop(0.145, `rgba(${warm},0)`); cg.addColorStop(1, `rgba(${warm},0)`);
+    ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(0, 0, rr, 0, TAU); ctx.fill();
+  }
+  // frente de onda y dos ecos
+  for (let i = 0; i < 3; i++) {
+    const kk = Math.max(0, e - i * 0.16), r2 = R * kk; if (r2 <= 2) continue;
+    const a = (i === 0 ? 0.85 : 0.35 / i) * fade;
+    ctx.lineWidth = (i === 0 ? 5 : 2.5) / 0.62; ctx.strokeStyle = `rgba(20,14,6,${a * 0.35})`; ctx.beginPath(); ctx.arc(0, 0, r2, 0, TAU); ctx.stroke();
+    ctx.lineWidth = (i === 0 ? 2.4 : 1.3) / 0.62; ctx.strokeStyle = `rgba(${warm},${a})`; ctx.stroke();
+  }
+  // borde del alcance
+  ctx.setLineDash([6, 9]); ctx.lineDashOffset = -t * 20; ctx.lineWidth = 1.2 / 0.62; ctx.strokeStyle = `rgba(240,231,211,${0.25 * fade})`; ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+  ctx.restore();
+  // flecha "huele a setas"
+  if (scan.hint) {
+    const h = scan.hint, ha = Math.min(1, (scan.t - SCAN_DUR) * 3) * Math.max(0, Math.min(1, (SCAN_DUR + 3.2 - scan.t) / 0.6)), bob = Math.sin(t * 6) * 4;
+    const dx = Math.cos(h.a), dy = Math.sin(h.a) * 0.62, ax = X + dx * (R * 0.55 + bob), ay = Y + dy * (R * 0.55 + bob);
+    ctx.save(); ctx.translate(ax, ay); ctx.rotate(Math.atan2(dy, dx)); ctx.globalAlpha = ha;
+    ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(-4, -11); ctx.lineTo(1, 0); ctx.lineTo(-4, 11); ctx.closePath();
+    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(20,14,6,0.6)'; ctx.stroke(); ctx.fillStyle = '#ffb84d'; ctx.fill();
+    for (let i = 1; i <= 3; i++) { ctx.globalAlpha = ha * (0.5 - i * 0.12); ctx.beginPath(); ctx.arc(-6 - i * 9, 0, 2.6, 0, TAU); ctx.fill(); }
+    ctx.restore();
+  }
+}
+/* Encima de todo: hojas que salen volando, bastón y avisos de las setas descubiertas */
+function drawScanTop(t) {
+  if (!scan) return;
+  for (const l of scan.leaves) { if (l.life <= 0) continue; ctx.save(); ctx.globalAlpha = Math.min(1, l.life * 2); ctx.translate(l.x, l.y - l.z); ctx.rotate(l.r); ctx.fillStyle = l.c; ctx.beginPath(); ctx.ellipse(0, 0, 3.2, 1.5, 0, 0, TAU); ctx.fill(); ctx.restore(); }
+  if (scan.t < SCAN_DUR) { // bastón barriendo delante del personaje
+    const sw = Math.sin(scan.t * 9) * 0.9, px = P.x * TILE, py = P.y * TILE, side = P.dir === 'left' ? -1 : 1;
+    ctx.save(); ctx.translate(px + side * 6, py - 14); ctx.rotate(side * (0.9 + sw * 0.5));
+    ctx.lineCap = 'round'; ctx.lineWidth = 3.6; ctx.strokeStyle = 'rgba(20,14,6,0.55)'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 24); ctx.stroke();
+    ctx.lineWidth = 2; ctx.strokeStyle = '#8a6036'; ctx.stroke(); ctx.restore();
+  }
 }
 function interact() {
   if (mode !== 'play' || paused) return;
@@ -2511,31 +2613,90 @@ function onHover(e) { if (mode !== 'play' || paused) { cv.style.cursor = 'defaul
 /* =========================================================
    Sonido ambiente (Web Audio, sin archivos)
    ========================================================= */
+/* Sonido: todo sintetizado con Web Audio (sin archivos). Ambiente según tiempo, hora y estación;
+   pasos según el suelo; rastreo, hallazgos, aciertos y fallos; botones y paneles. */
 const Snd = {
-  ac: null, on: false, nodes: null, stepAcc: 0,
+  ac: null, on: store.get('setero.sound', true), nodes: null, stepAcc: 0, master: null,
   init() {
     if (this.ac) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    const ac = this.ac = new AC(); const len = ac.sampleRate * 2, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+    const ac = this.ac = new AC(); this.master = ac.createGain(); this.master.gain.value = 0.9; this.master.connect(ac.destination);
+    const len = ac.sampleRate * 2, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
     let last = 0; for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5 * 0.5 + w * 0.5; }
     this.buf = buf;
-    const mk2 = (type, f, q) => { const src = ac.createBufferSource(); src.buffer = buf; src.loop = true; const fl = ac.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const g = ac.createGain(); g.gain.value = 0; src.connect(fl); fl.connect(g); g.connect(ac.destination); src.start(); return g; };
-    this.nodes = { wind: mk2('lowpass', 420, 0.7), rain: mk2('bandpass', 2600, 0.6) };
+    const loop = (type, f, q) => { const src = ac.createBufferSource(); src.buffer = buf; src.loop = true; src.playbackRate.value = 0.7 + Math.random() * 0.3; const fl = ac.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const g = ac.createGain(); g.gain.value = 0; src.connect(fl); fl.connect(g); g.connect(this.master); src.start(); return g; };
+    this.nodes = { wind: loop('lowpass', 420, 0.7), rain: loop('bandpass', 2600, 0.6), water: loop('bandpass', 900, 0.9), leaves: loop('highpass', 3800, 0.5) };
   },
-  set(on) { this.on = on; if (on) { this.init(); if (this.ac && this.ac.state === 'suspended') this.ac.resume(); } this.weather(); },
+  unlock() { if (!this.on) return; this.init(); if (this.ac && this.ac.state === 'suspended') this.ac.resume(); },
+  set(on) { this.on = on; store.set('setero.sound', on); if (on) this.unlock(); this.weather(); },
   weather() {
-    if (!this.nodes) return; const wx = WEATHER[cfg.weather], t = this.ac.currentTime, on = this.on && mode === 'play';
-    this.nodes.wind.gain.setTargetAtTime(on ? (cfg.weather === 'tormenta' ? 0.22 : 0.09) : 0, t, 0.5);
-    this.nodes.rain.gain.setTargetAtTime(on ? (wx.rain ? Math.min(0.28, wx.rain / 2400) : 0) : 0, t, 0.5);
+    if (!this.nodes) return; const wx = WEATHER[cfg.weather], t = this.ac.currentTime, on = this.on && mode === 'play' && !launching;
+    this.nodes.wind.gain.setTargetAtTime(on ? (cfg.weather === 'tormenta' ? 0.22 : cfg.weather === 'nieve' ? 0.12 : 0.08) : 0, t, 0.6);
+    this.nodes.rain.gain.setTargetAtTime(on ? (wx.rain ? Math.min(0.28, wx.rain / 2400) : 0) : 0, t, 0.6);
+    this.nodes.leaves.gain.setTargetAtTime(on && ['sol', 'nubes', 'tormenta'].includes(cfg.weather) ? 0.018 : 0, t, 1);
+    if (!on) this.nodes.water.gain.setTargetAtTime(0, t, 0.4);
   },
-  blip(f0, f1, dur, vol, type = 'sine') { if (!this.on || !this.ac) return; const ac = this.ac, o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime; o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur + 0.02); },
-  noise(dur, vol, f) { if (!this.on || !this.ac) return; const ac = this.ac, s = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(), t = ac.currentTime; s.buffer = this.buf; fl.type = 'lowpass'; fl.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(fl); fl.connect(g); g.connect(ac.destination); s.start(t, Math.random()); s.stop(t + dur); },
-  step(m) { this.stepAcc += m; if (this.stepAcc > 0.55) { this.stepAcc = 0; this.noise(0.08, 0.05, 900); } },
+  near() { // agua: más fuerte cerca del río o arroyo
+    if (!this.nodes || !world || mode !== 'play') return; const gi = Math.floor(P.y) * world.W + Math.floor(P.x), d = world.dWater[gi];
+    const v = this.on && !paused && world.sw ? clamp(1 - (d - world.sw / 2) / 9, 0, 1) * (world.sw > 2 ? 0.2 : 0.12) : 0; this.nodes.water.gain.setTargetAtTime(v, this.ac.currentTime, 0.5);
+  },
+  tone(f0, f1, dur, vol, type = 'sine', delay = 0) {
+    if (!this.on || !this.ac) return; const ac = this.ac, o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + delay;
+    o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + Math.min(0.02, dur / 4)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(this.master); o.start(t); o.stop(t + dur + 0.05);
+  },
+  blip(f0, f1, dur, vol, type = 'sine') { this.tone(f0, f1, dur, vol, type); },
+  noise(dur, vol, f, type = 'lowpass', delay = 0, q = 0.7) {
+    if (!this.on || !this.ac) return; const ac = this.ac, src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(), t = ac.currentTime + delay;
+    src.buffer = this.buf; src.playbackRate.value = 0.8 + Math.random() * 0.4; fl.type = type; fl.frequency.value = f; fl.Q.value = q;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + Math.min(0.01, dur / 5)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(fl); fl.connect(g); g.connect(this.master); src.start(t, Math.random()); src.stop(t + dur + 0.05);
+  },
+  // pasos: crujido en pinocha y hojarasca, suave en hierba, grava en el camino, chapoteo en el agua
+  step(m, gt, wet) {
+    this.stepAcc += m; if (this.stepAcc < 0.55) return; this.stepAcc = 0;
+    const snow = (WEATHER[cfg.weather] || {}).snowGround;
+    if (wet) { this.noise(0.22, 0.07, 1100, 'bandpass', 0, 1.2); return; }
+    if (snow) { this.noise(0.14, 0.06, 1400, 'bandpass', 0, 0.8); return; }
+    if (gt === G.HOJARASCA || gt === G.PINOCHA) { this.noise(0.09, 0.07, 3200, 'highpass'); this.noise(0.05, 0.04, 1600, 'bandpass', 0.03); }
+    else if (gt === G.CAMINO || gt === G.GRAVA || gt === G.ROCA) this.noise(0.07, 0.06, 2400, 'bandpass', 0, 1.5);
+    else if (gt === G.BARRO) this.noise(0.16, 0.06, 500, 'lowpass');
+    else if (gt === G.MUSGO) this.noise(0.08, 0.03, 700, 'lowpass');
+    else if (gt === G.BREZO) this.noise(0.1, 0.05, 2600, 'highpass');
+    else this.noise(0.09, 0.045, 1000, 'lowpass');
+  },
+  scanStart() { this.noise(0.6, 0.1, 1900, 'bandpass'); for (let i = 0; i < 4; i++) this.noise(0.04, 0.09, 2600, 'highpass', 0.12 + i * 0.28); this.tone(320, 640, 1.3, 0.025, 'sine'); },
+  ping(n) { const f = 660 * Math.pow(1.122, Math.min(n - 1, 8)); this.tone(f, f * 1.01, 0.32, 0.09, 'sine'); this.tone(f * 2, f * 2, 0.18, 0.03, 'sine', 0.02); },
+  scanNothing() { this.tone(300, 200, 0.35, 0.05, 'triangle'); },
   rustle() { this.noise(0.5, 0.12, 1800); },
-  pick() { this.blip(520, 880, 0.12, 0.08, 'triangle'); },
-  bird() { if (!this.on || mode !== 'play' || paused) return; const wx = cfg.weather; if (!['sol', 'nubes'].includes(wx)) return; const f = 2400 + Math.random() * 1600; this.blip(f, f * 1.3, 0.09, 0.03); setTimeout(() => this.blip(f * 1.2, f * 0.9, 0.08, 0.025), 120); },
-  thunder() { if (!this.on) return; setTimeout(() => this.noise(2.2, 0.35, 160), 400 + Math.random() * 900); },
+  pick() { this.tone(520, 880, 0.12, 0.08, 'triangle'); this.noise(0.12, 0.08, 260, 'lowpass', 0.08); },
+  right() { [784, 988, 1175].forEach((f, i) => this.tone(f, f, 0.35, 0.07, 'triangle', i * 0.09)); },
+  wrong() { this.tone(260, 210, 0.32, 0.06, 'square'); this.tone(247, 196, 0.36, 0.04, 'square', 0.05); },
+  danger() { this.tone(180, 120, 0.6, 0.08, 'sawtooth'); this.tone(185, 125, 0.6, 0.05, 'sawtooth', 0.02); },
+  click() { this.noise(0.03, 0.05, 3500, 'bandpass', 0, 2); },
+  open() { this.noise(0.22, 0.05, 1200, 'bandpass', 0, 0.6); },
+  car() { this.noise(0.08, 0.16, 300, 'lowpass'); this.noise(0.18, 0.12, 180, 'lowpass', 0.25); },
+  thunder() { if (!this.on) return; const d = 0.4 + Math.random() * 0.9; this.noise(2.4, 0.35, 160, 'lowpass', d); this.noise(1.2, 0.2, 90, 'lowpass', d + 0.3); },
+  // ambiente: pájaros de día, cuco en primavera, pájaro carpintero en el bosque, grillos en verano, búho al anochecer
+  ambient() {
+    if (!this.on || !this.ac || mode !== 'play' || paused || !game) return;
+    const wx = cfg.weather, tm = game.time, ss = SUNSET[cfg.season], dusk = tm > ss - 40, quiet = ['tormenta', 'nieve', 'llovizna'].includes(wx), r = Math.random();
+    this.near();
+    if (dusk) {
+      if (r < 0.35) { this.tone(390, 360, 0.45, 0.05, 'sine'); this.tone(390, 350, 0.7, 0.05, 'sine', 0.6); }
+      if (cfg.season === 'ver' && r > 0.3) for (let i = 0; i < 6; i++) this.tone(4600, 4500, 0.04, 0.012, 'sine', i * 0.07);
+      return;
+    }
+    if (quiet) return;
+    if (r < 0.45) { const f = 2400 + Math.random() * 1600, n = 2 + (Math.random() * 3 | 0); for (let i = 0; i < n; i++) this.tone(f * (1 + (Math.random() - 0.5) * 0.3), f * (0.9 + Math.random() * 0.4), 0.08 + Math.random() * 0.05, 0.025, 'sine', i * 0.13); }
+    else if (r < 0.55 && cfg.season === 'pri') { this.tone(720, 700, 0.28, 0.04, 'sine'); this.tone(580, 560, 0.4, 0.04, 'sine', 0.36); }
+    else if (r < 0.62 && world.S.cover > 0.3) { for (let i = 0; i < 12; i++) this.noise(0.025, 0.05 * (1 - i / 14), 1800, 'bandpass', i * 0.055, 3); }
+    else if (r < 0.75 && cfg.season === 'ver') for (let i = 0; i < 8; i++) this.tone(4600, 4500, 0.035, 0.008, 'sine', i * 0.06);
+  },
 };
-setInterval(() => { if (Math.random() < 0.5) Snd.bird(); }, 3200);
+setInterval(() => Snd.ambient(), 2800);
+// clic suave en todos los botones
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('button')) { Snd.unlock(); Snd.click(); } }, true);
 
 /* =========================================================
    Interfaz: menú y pronóstico
@@ -2641,7 +2802,7 @@ function loadAssets(c, onProg) {
 }
 let launching = false;
 async function startGame() {
-  if (launching) return; launching = true;
+  if (launching) return; launching = true; scan = null; Snd.unlock();
   const leave = $('menu'); leave.classList.add('leaving');
   const ld = $('loader'); ld.classList.remove('fading'); ld.hidden = false; $('loadTitle').textContent = SCEN[cfg.esc].n;
   setLoad(0.02, 'Buscando sitio para aparcar…');
@@ -2718,7 +2879,7 @@ function drawMini() {
 
 /* ---------- Capas ---------- */
 const LAYERS = ['mFind', 'mGuide', 'mBasket', 'mMap', 'mPause', 'mEnd'];
-function openLayer(id) { for (const l of LAYERS) { $(l).classList.remove('closing'); if (l !== id) $(l).hidden = true; } $(id).hidden = false; paused = mode === 'play'; for (const k in keys) keys[k] = false; const f = $(id).querySelector('button, input'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 30); }
+function openLayer(id) { Snd.open(); for (const l of LAYERS) { $(l).classList.remove('closing'); if (l !== id) $(l).hidden = true; } $(id).hidden = false; paused = mode === 'play'; for (const k in keys) keys[k] = false; const f = $(id).querySelector('button, input'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 30); }
 function closeLayer(id) { const el = $(id); if (el.hidden || el.classList.contains('closing')) return; el.classList.add('closing'); setTimeout(() => { if (!el.classList.contains('closing')) return; el.hidden = true; el.classList.remove('closing'); if (LAYERS.every(l => $(l).hidden)) paused = false; cv.focus && cv.focus(); }, reduceMotion ? 0 : 170); }
 function closeAll() { for (const l of LAYERS) $(l).hidden = true; paused = false; }
 function topLayer() { for (const l of ['mFind', 'mEnd', 'mPause', 'mGuide', 'mBasket', 'mMap']) if (!$(l).hidden) return l; return null; }
@@ -2776,6 +2937,7 @@ function renderIdq(s, known) {
   const ch = SPI[s.choice], right = s.choice === sp.id, believedEd = isEd(ch);
   if ($('findTitle')) $('findTitle').textContent = learn || known ? sp.n : 'Crees que es ' + ch.n.toLowerCase();
   let verdict = '';
+  if (learn && !known && s.sndFor !== s.choice) { s.sndFor = s.choice; if (right) Snd.right(); else if (sp.ed === 'mortal') Snd.danger(); else Snd.wrong(); }
   if (known) verdict = `<div class="verdict good">La reconoces al momento: <b>${esc(sp.n)}</b> <span class="sci">${esc(sp.sci)}</span>. <span class="pill ${ED[sp.ed].cls}">${ED[sp.ed].t}</span></div>`;
   else if (learn) verdict = right ? `<div class="verdict good"><b>Correcto.</b> Es ${esc(sp.n)} (en catalán, ${esc(sp.ca)}), <span class="sci">${esc(sp.sci)}</span>. <span class="pill ${ED[sp.ed].cls}">${ED[sp.ed].t}</span><br><span class="keys">${esc(sp.nota)}</span></div>` : `<div class="verdict bad"><b>No es ${esc(ch.n)}.</b> Es ${esc(sp.n)} (en catalán, ${esc(sp.ca)}), <span class="sci">${esc(sp.sci)}</span>. <span class="pill ${ED[sp.ed].cls}">${ED[sp.ed].t}</span><br><span class="keys">${esc(sp.nota)}</span></div>`;
   else verdict = `<div class="verdict">Crees que es <b>${esc(ch.n)}</b> <span class="sci">${esc(ch.sci)}</span>. <span class="pill ${ED[ch.ed].cls}">${ED[ch.ed].t}</span><br><span class="keys">El micólogo lo comprobará al final de la jornada.</span></div>`;
@@ -2976,7 +3138,7 @@ function endDay() {
   <div class="row-actions"><button class="btn primary" type="button" id="eAgain">Otra jornada</button><button class="btn" type="button" id="eGuide">Abrir la guía</button></div>`;
   $('eAgain').onclick = backToMenu;
   $('eGuide').onclick = () => { openGuide(); guideState.back = 'mEnd'; };
-  paused = true; openLayer('mEnd'); Snd.weather();
+  paused = true; Snd.car(); openLayer('mEnd'); Snd.weather();
 }
 
 /* =========================================================
@@ -3068,7 +3230,9 @@ $('bBasket').onclick = openBasket; $('hBasket').onclick = openBasket;
 $('bMap').onclick = openMap; $('mini').onclick = openMap;
 $('bPause').onclick = openPause;
 $('prompt').onclick = interact;
-$('bSound').onclick = e => { Snd.set(!Snd.on); e.currentTarget.setAttribute('aria-pressed', String(Snd.on)); e.currentTarget.textContent = Snd.on ? 'Sonido sí' : 'Sonido no'; e.currentTarget.blur(); };
+const syncSoundBtn = () => { const b = $('bSound'); b.setAttribute('aria-pressed', String(Snd.on)); b.textContent = Snd.on ? 'Sonido sí' : 'Sonido no'; };
+$('bSound').onclick = e => { Snd.set(!Snd.on); syncSoundBtn(); e.currentTarget.blur(); };
+syncSoundBtn();
 addEventListener('resize', resize);
 
 /* =========================================================
@@ -3093,6 +3257,6 @@ function boot(data) {
 }
 try { window.claude && window.claude.hot && window.claude.hot.snapshot && window.claude.hot.snapshot(() => ({ cfg })); } catch (e) { /* visor sin recarga en caliente */ }
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot); else boot((window.claude && window.claude.hot && window.claude.hot.data) || {});
-window.__setero = { SP, SPI, factorG, cfg, get world() { return world; }, get game() { return game; }, P, startGame, regen, render, update, paintGroundSteps, assetsFor, spriteCache, get ground() { return ground; }, keys };
+window.__setero = { SP, SPI, factorG, cfg, updateFx, doSearch, get scan() { return scan; }, get world() { return world; }, get game() { return game; }, P, startGame, regen, render, update, paintGroundSteps, assetsFor, spriteCache, get ground() { return ground; }, keys };
 })();
 </script>
