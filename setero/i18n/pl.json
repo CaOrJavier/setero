@@ -1254,6 +1254,9 @@
     "árbol": "drzewo",
     "−30 puntos por volver de noche.": "−30 pkt za powrót po zmroku.",
     "Volumen": "Głośność",
-    "Sonidos": "Dźwięki"
+    "Sonidos": "Dźwięki",
+    "Pantalla completa": "Pełny ekran",
+    "Salir de pantalla completa": "Zamknij pełny ekran",
+    "Este navegador no deja poner la pantalla completa.": "Ta przeglądarka nie pozwala włączyć pełnego ekranu."
   }
 }

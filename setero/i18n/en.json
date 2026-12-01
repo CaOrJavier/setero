@@ -1254,6 +1254,9 @@
     "árbol": "tree",
     "−30 puntos por volver de noche.": "−30 points for coming back after dark.",
     "Volumen": "Volume",
-    "Sonidos": "Sounds"
+    "Sonidos": "Sounds",
+    "Pantalla completa": "Full screen",
+    "Salir de pantalla completa": "Exit full screen",
+    "Este navegador no deja poner la pantalla completa.": "This browser does not allow full screen."
   }
 }

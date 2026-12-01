@@ -1254,6 +1254,9 @@
     "árbol": "arbre",
     "−30 puntos por volver de noche.": "−30 points pour être rentré de nuit.",
     "Volumen": "Volume",
-    "Sonidos": "Sons"
+    "Sonidos": "Sons",
+    "Pantalla completa": "Plein écran",
+    "Salir de pantalla completa": "Quitter le plein écran",
+    "Este navegador no deja poner la pantalla completa.": "Ce navigateur ne permet pas le plein écran."
   }
 }

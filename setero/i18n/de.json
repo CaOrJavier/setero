@@ -1254,6 +1254,9 @@
     "árbol": "Baum",
     "−30 puntos por volver de noche.": "−30 Punkte für die Rückkehr bei Nacht.",
     "Volumen": "Lautstärke",
-    "Sonidos": "Geräusche"
+    "Sonidos": "Geräusche",
+    "Pantalla completa": "Vollbild",
+    "Salir de pantalla completa": "Vollbild beenden",
+    "Este navegador no deja poner la pantalla completa.": "Dieser Browser erlaubt keinen Vollbildmodus."
   }
 }
