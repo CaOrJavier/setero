@@ -56,7 +56,9 @@ kbd{font-family:var(--f-data);font-size:.7rem;padding:.05rem .32rem;border:1px s
 
 /* ---------- Menú de preparación ---------- */
 /* Fondo fijo del menú: foto del escenario elegido, oscurecida. Tapa el lienzo, que no se dibuja en el menú */
-#menuBg{position:fixed;inset:0;z-index:15;background-color:var(--suelo);background-size:cover;background-position:center;transition:background-image .6s ease}
+#menuBg{position:fixed;inset:0;z-index:15;background-color:var(--suelo);overflow:hidden}
+#menuBg .bgl{position:absolute;inset:-2%;background-size:cover;background-position:center;opacity:0;transition:opacity .8s ease,transform 6s ease-out;transform:scale(1.04)}
+#menuBg .bgl.on{opacity:1;transform:scale(1)}
 #menuBg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%, rgba(14,22,17,.55), rgba(10,16,12,.9) 75%);backdrop-filter:blur(3px)}
 #menu{position:fixed;z-index:20;inset:0;margin:auto;width:min(1120px,calc(100% - 40px));height:fit-content;max-height:calc(100% - 40px);background:rgba(27,43,33,.96);border:1px solid var(--borde);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:16px;padding:22px 24px 18px;overflow:hidden}
 .menu-cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;overflow:auto;overscroll-behavior:contain;min-height:0}
@@ -349,7 +351,7 @@ td.r,th.r{text-align:right}
 <canvas id="cv" aria-label="Mapa del monte" data-i18n-attr="aria-label:Mapa del monte"></canvas>
 <div id="lente" aria-hidden="true"></div>
 
-<div id="menuBg" aria-hidden="true"></div>
+<div id="menuBg" aria-hidden="true"><i class="bgl"></i><i class="bgl"></i></div>
 <section id="menu" aria-label="Preparar la jornada" data-i18n-attr="aria-label:Preparar la jornada">
   <div class="menu-head">
     <div class="brand">
@@ -2154,9 +2156,20 @@ function menuChanged() {
   const fotos = Object.keys(SCEN).map(k2 => `gfx/escenarios/${k2}_${cfg.season}.jpg`);
   if (!fotos.every(imgReady)) Promise.all(fotos.map(loadImg)).then(() => { for (const b of $('scenList').children) drawScenThumb(b.querySelector('canvas'), b.dataset.v); updateMenuBg(); });
 }
+/* Fondo del menú: dos capas. La foto nueva se carga antes y entra con un fundido sobre la anterior,
+   así nunca se ve el fondo vacío ni un salto brusco. */
+let menuBgSrc = '', menuBgTok = 0;
 function updateMenuBg() {
-  const src = `gfx/escenarios/${cfg.esc}_${cfg.season}.jpg`, css = imgReady(src) ? `url("${src}")` : 'none';
-  $('menuBg').style.backgroundImage = css; $('loader').style.backgroundImage = css;
+  const src = `gfx/escenarios/${cfg.esc}_${cfg.season}.jpg`;
+  if (src === menuBgSrc) return;
+  menuBgSrc = src; const tok = ++menuBgTok;
+  loadImg(src).then(im => {
+    if (!im || tok !== menuBgTok) return; // llegó tarde: ya se pidió otra foto
+    const css = `url("${src}")`, layers = $('menuBg').querySelectorAll('.bgl'), cur = [...layers].find(l => l.classList.contains('on')), next = layers[0] === cur ? layers[1] : layers[0];
+    next.style.backgroundImage = css; void next.offsetWidth;
+    next.classList.add('on'); if (cur) cur.classList.remove('on');
+    $('loader').style.backgroundImage = css;
+  });
 }
 
 /* =========================================================
