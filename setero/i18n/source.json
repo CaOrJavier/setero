@@ -1,0 +1,1219 @@
+{
+  "data": {
+    "ARB": {
+      "abedul": {
+        "corteza": "Blanca con marcas negras; se pela en tiras finas como papel.",
+        "fruto": "Amentos colgantes, como pequeños gusanos.",
+        "hoja": "Pequeña y triangular, con doble dentado; dorada en otoño.",
+        "n": "Abedul",
+        "porte": "Esbelto, con ramillas finas y colgantes."
+      },
+      "abeto": {
+        "corteza": "Gris plateada y lisa; se agrieta en los árboles viejos.",
+        "fruto": "Piñas erguidas sobre las ramas, que se deshacen en el propio árbol.",
+        "hoja": "Agujas planas y sueltas, verde oscuro por encima con dos bandas blancas por debajo.",
+        "n": "Abeto blanco",
+        "porte": "Cónico, con pisos de ramas horizontales."
+      },
+      "castano": {
+        "corteza": "Pardo grisácea, con grietas que giran en espiral.",
+        "fruto": "Castañas dentro de erizos muy pinchudos.",
+        "hoja": "Grande y alargada (hasta 25 cm), con dientes puntiagudos en el borde.",
+        "n": "Castaño",
+        "porte": "Tronco muy grueso y copa amplia."
+      },
+      "chopo": {
+        "corteza": "Gris; lisa de joven y con grietas profundas de vieja.",
+        "fruto": "Pelusa blanca como algodón a finales de primavera.",
+        "hoja": "Triangular o romboidal, con un rabillo largo y aplanado que hace temblar las hojas con el viento.",
+        "n": "Chopo",
+        "porte": "Alto; las variedades de las alamedas son columnares."
+      },
+      "encina": {
+        "corteza": "Gris oscura, agrietada en cuadraditos.",
+        "fruto": "Bellotas, dulces o amargas.",
+        "hoja": "Perenne, pequeña y dura; verde oscuro por encima y gris blanquecina por debajo, a veces con pinchos.",
+        "n": "Encina",
+        "porte": "Copa redondeada y densa, verde todo el año."
+      },
+      "haya": {
+        "corteza": "Gris claro y muy lisa, como la piel de un elefante.",
+        "fruto": "Hayucos: frutillos triangulares dentro de una cúpula erizada.",
+        "hoja": "Ovalada, de borde ondulado con pelillos, brillante; cobriza en otoño.",
+        "n": "Haya",
+        "porte": "Copa amplia y tan densa que bajo ella apenas crece nada."
+      },
+      "pino": {
+        "corteza": "Gris en la base y naranja rojiza en la parte alta, que se desprende en placas finas.",
+        "fruto": "Piñas pequeñas (3–7 cm), cónicas y colgantes.",
+        "hoja": "Agujas en parejas, cortas (4–7 cm), verde azulado y algo retorcidas.",
+        "n": "Pino silvestre",
+        "porte": "Tronco alto y recto; copa irregular y aplanada en los ejemplares viejos."
+      },
+      "roble": {
+        "corteza": "Pardo grisácea, con grietas profundas.",
+        "fruto": "Bellotas que cuelgan de un rabillo largo.",
+        "hoja": "Lobulada, con lóbulos redondeados y un rabillo muy corto.",
+        "n": "Roble común",
+        "porte": "Copa ancha con ramas gruesas y tortuosas."
+      },
+      "sauce": {
+        "corteza": "Gris, con grietas en forma de red.",
+        "fruto": "Amentos y semillas algodonosas.",
+        "hoja": "Estrecha y alargada como una lanza, plateada por debajo.",
+        "n": "Sauce blanco",
+        "porte": "Ramas largas y flexibles, a menudo colgantes, siempre cerca del agua."
+      }
+    },
+    "ED": {
+      "buena": {
+        "t": "Buen comestible"
+      },
+      "comestible": {
+        "t": "Comestible"
+      },
+      "excelente": {
+        "t": "Comestible excelente"
+      },
+      "mortal": {
+        "t": "Mortal"
+      },
+      "muybuena": {
+        "t": "Muy buen comestible"
+      },
+      "precaucion": {
+        "t": "Comestible con precaución"
+      },
+      "sinvalor": {
+        "t": "Sin valor: muy amarga"
+      },
+      "toxica": {
+        "t": "Tóxica"
+      }
+    },
+    "ESTADO_T": {
+      "adulta": "Adulta",
+      "boton": "Botón: muy pequeña",
+      "joven": "Joven",
+      "pasada": "Pasada: vieja y con gusanos"
+    },
+    "GNAME": {
+      "agua": "agua",
+      "barro": "barro",
+      "brezo": "brezo",
+      "camino": "camino",
+      "grava": "grava",
+      "hierba": "hierba",
+      "hojarasca": "hojarasca",
+      "musgo": "musgo",
+      "pasto": "pasto",
+      "pinocha": "pinocha",
+      "roca": "roca"
+    },
+    "PJS": {
+      "pj1": {
+        "d": "Chaqueta verde y gorro rojo"
+      },
+      "pj2": {
+        "d": "Chubasquero amarillo"
+      },
+      "pj3": {
+        "d": "Boina y chaleco de lana"
+      },
+      "pj4": {
+        "d": "Forro rojo y sombrero"
+      },
+      "pj5": {
+        "d": "Forro azul y gorra"
+      },
+      "pj6": {
+        "d": "Chubasquero rosa"
+      }
+    },
+    "SCEN": {
+      "castanar": {
+        "desc": "Castaños centenarios mezclados con robles. Erizos por el suelo en otoño.",
+        "lugar": "750 m · ladera",
+        "n": "Castañar"
+      },
+      "encinar": {
+        "desc": "Encinas dispersas sobre pasto, algún roble y pino. Calor en verano y tormentas.",
+        "lugar": "650 m · clima continental",
+        "n": "Dehesa de encinas"
+      },
+      "hayedo": {
+        "desc": "Hayas viejas, musgo, rocas y troncos caídos. La niebla es habitual.",
+        "lugar": "900 m · umbría húmeda",
+        "n": "Hayedo atlántico"
+      },
+      "pinar": {
+        "desc": "Pino silvestre con algún abeto y abedul. Pinocha, brezo y arroyos fríos.",
+        "lugar": "1.400 m · suelo ácido",
+        "n": "Pinar de montaña"
+      },
+      "prados": {
+        "desc": "Pastos abiertos con corros de brujas, rocas y bosquetes de pino y abedul.",
+        "lugar": "1.800 m · pastos y rocas",
+        "n": "Prados de alta montaña"
+      },
+      "ribera": {
+        "desc": "Chopos y sauces junto a un río ancho. Suelo fértil y húmedo.",
+        "lugar": "400 m · vega del río",
+        "n": "Bosque de ribera"
+      }
+    },
+    "SEASON_N": {
+      "inv": "Invierno",
+      "oto": "Otoño",
+      "pri": "Primavera",
+      "ver": "Verano"
+    },
+    "SP": {
+      "agaricus_campestris": {
+        "alt": "Seta de campo",
+        "n": "Champiñón silvestre",
+        "nota": "Prados con ganado después de las lluvias. Si las láminas son blancas, no es un champiñón.",
+        "r": {
+          "c": "Blanca, rosada al corte, olor a champiñón.",
+          "h": "Láminas libres, rosa en las jóvenes y chocolate en las adultas. Nunca blancas.",
+          "p": "Blanco, corto, con un anillo fino. Sin volva.",
+          "s": "Blanco sedoso, a veces con pequeñas escamas."
+        }
+      },
+      "agrocybe_aegerita": {
+        "alt": "Pholiota del chopo",
+        "n": "Seta de chopo",
+        "nota": "En tocones y heridas de chopos y sauces. Crece en matas y vuelve a salir en el mismo sitio.",
+        "r": {
+          "c": "Blanca, olor afrutado.",
+          "h": "Láminas crema que se vuelven pardo tabaco.",
+          "p": "Blanco, fibroso, con un anillo membranoso.",
+          "s": "Pardo avellana, más oscuro en el centro, a menudo agrietado."
+        }
+      },
+      "amanita_caesarea": {
+        "alt": "Amanita de los césares",
+        "n": "Oronja",
+        "nota": "Una de las setas más apreciadas. Necesita el calor y las tormentas de final de verano.",
+        "r": {
+          "c": "Blanquecina, amarilla bajo la piel.",
+          "h": "Láminas amarillas.",
+          "p": "Amarillo, con anillo amarillo y volva blanca en forma de saco en la base.",
+          "s": "Naranja vivo, liso, con el borde estriado. Nace de un «huevo» blanco."
+        }
+      },
+      "amanita_muscaria": {
+        "alt": "Falsa oronja",
+        "n": "Matamoscas",
+        "nota": "La seta de los cuentos: tóxica y alucinógena. Sin verrugas se parece a la oronja, pero sus láminas y su pie son blancos.",
+        "r": {
+          "c": "Blanca, amarillo anaranjada bajo la piel.",
+          "h": "Láminas blancas.",
+          "p": "Blanco, con anillo y base bulbosa rodeada de anillos de verrugas.",
+          "s": "Rojo intenso con verrugas blancas de algodón (la lluvia puede quitarlas)."
+        }
+      },
+      "amanita_pantherina": {
+        "alt": "Amanita pantera",
+        "n": "Pantera",
+        "nota": "Más tóxica que la matamoscas. Se confunde con la amanita vinosa, que enrojece al rozarla.",
+        "r": {
+          "c": "Blanca, no cambia de color.",
+          "h": "Láminas blancas.",
+          "p": "Blanco, anillo liso y bulbo con un rodete de volva.",
+          "s": "Pardo con pequeñas verrugas blancas y el borde estriado."
+        }
+      },
+      "amanita_phalloides": {
+        "alt": "Cicuta verde",
+        "n": "Oronja verde",
+        "nota": "Causa la mayoría de muertes por setas: una sola puede matar a un adulto. Saca siempre la seta entera para ver la volva.",
+        "r": {
+          "c": "Blanca. Olor suave. Sabor agradable: no avisa.",
+          "h": "Láminas blancas, siempre blancas.",
+          "p": "Blanco, con anillo colgante y volva blanca en forma de saco en la base.",
+          "s": "Verde oliva a amarillento, con fibras radiales finas."
+        }
+      },
+      "amanita_rubescens": {
+        "alt": "Oronja vinosa",
+        "n": "Amanita vinosa",
+        "nota": "Tóxica en crudo y comestible bien cocinada. Solo para expertos: se confunde con la pantera, que no enrojece.",
+        "r": {
+          "c": "Blanca; se vuelve rojo vino al cortarla o donde comen las larvas.",
+          "h": "Láminas blancas que se manchan de rojo vinoso.",
+          "p": "Con anillo estriado y bulbo; todo enrojece al rozarlo.",
+          "s": "Pardo rojizo con verrugas grisáceas o rosadas."
+        }
+      },
+      "amanita_verna": {
+        "alt": "Amanita primaveral",
+        "n": "Oronja blanca",
+        "nota": "Primavera bajo encinas y robles. Tan mortal como la oronja verde. Seta blanca con volva: no se toca.",
+        "r": {
+          "c": "Blanca, sin olor destacable.",
+          "h": "Láminas blancas.",
+          "p": "Blanco, con anillo y volva membranosa en la base.",
+          "s": "Totalmente blanco, liso y sedoso."
+        }
+      },
+      "armillaria_mellea": {
+        "alt": "Seta de miel",
+        "n": "Armilaria",
+        "nota": "Parásito de árboles: forma matas enormes sobre troncos y raíces. Comestible solo bien cocinada.",
+        "r": {
+          "c": "Blanca y amarga. Tóxica cruda: solo bien cocinada y solo los sombreros.",
+          "h": "Láminas blanquecinas que bajan un poco por el pie.",
+          "p": "Largo y fibroso, con anillo algodonoso amarillento.",
+          "s": "Amarillo miel con pequeñas escamas oscuras en el centro."
+        }
+      },
+      "auricularia_auricula": {
+        "alt": "Oreja de madera",
+        "n": "Oreja de Judas",
+        "nota": "Muy común en saúcos y ramas muertas, incluso en invierno. Muy usada en la cocina asiática.",
+        "r": {
+          "c": "Gelatinosa y elástica; al secarse se queda dura y vuelve a hincharse con la lluvia.",
+          "h": "Sin láminas: lisa o con venas por dentro.",
+          "p": "Sin pie, pegada a la madera.",
+          "s": "Con forma de oreja, pardo rojizo, gelatinosa y translúcida a contraluz."
+        }
+      },
+      "boletus_aereus": {
+        "alt": "Cabeza de negro",
+        "n": "Boletus negro",
+        "nota": "Le gusta el calor de final de verano y principio de otoño en encinares, castañares y robledales.",
+        "r": {
+          "c": "Blanca, muy firme, no cambia de color.",
+          "h": "Poros blancos que amarillean con la edad.",
+          "p": "Robusto, pardo avellana con redecilla marrón.",
+          "s": "Bronce oscuro, casi negro, aterciopelado y seco."
+        }
+      },
+      "boletus_edulis": {
+        "alt": "Hongo, calabaza",
+        "n": "Boletus",
+        "nota": "El rey del bosque. Sale tras lluvias abundantes seguidas de un bajón de temperatura, en claros con musgo y hojarasca.",
+        "r": {
+          "c": "Blanca y firme, no azulea al cortarla. Olor agradable.",
+          "h": "Poros blancos de joven y verde oliva al madurar. No cambian de color al tocarlos.",
+          "p": "Grueso y panzudo, blanquecino, con una redecilla blanca en la parte alta.",
+          "s": "Pardo, de color castaña con el borde más claro. Liso, algo graso con humedad."
+        }
+      },
+      "boletus_pinophilus": {
+        "alt": "Hongo de pino",
+        "n": "Boletus pinícola",
+        "nota": "Pinares de montaña en primavera tardía y otoño, muchas veces medio tapado por el musgo.",
+        "r": {
+          "c": "Blanca, con tonos vinosos bajo la piel.",
+          "h": "Poros blancos, luego amarillo verdosos.",
+          "p": "Muy grueso, crema rojizo con redecilla.",
+          "s": "Rojo granate a caoba, de aspecto granulado."
+        }
+      },
+      "boletus_reticulatus": {
+        "alt": "Hongo de verano",
+        "n": "Boletus de verano",
+        "nota": "El primer boletus del año: sale tras las tormentas de final de primavera y verano.",
+        "r": {
+          "c": "Blanca, no azulea, olor agradable.",
+          "h": "Poros blancos, luego amarillo verdosos.",
+          "p": "Grueso, pardo claro, con redecilla marcada hasta la base.",
+          "s": "Pardo claro, seco y aterciopelado; con calor se agrieta."
+        }
+      },
+      "calocybe_gambosa": {
+        "alt": "Seta de San Jorge",
+        "n": "Perrechico",
+        "nota": "Seta de primavera que sale en corros en prados y junto a espinos. Muy buscada en el norte.",
+        "r": {
+          "c": "Blanca y gruesa; fuerte olor a harina fresca.",
+          "h": "Láminas blancas, muy apretadas.",
+          "p": "Blanco, grueso y corto, sin anillo ni volva.",
+          "s": "Blanco crema, carnoso, con el borde enrollado."
+        }
+      },
+      "calvatia_gigantea": {
+        "alt": "Cuesco de lobo gigante",
+        "n": "Bejín gigante",
+        "nota": "Sale en prados y bordes de huertos con nitrógeno. Una sola puede pesar varios kilos.",
+        "r": {
+          "c": "Blanca como un queso fresco; solo se come mientras está toda blanca.",
+          "h": "Por dentro, carne blanca y maciza que al madurar se vuelve polvo pardo.",
+          "p": "Sin pie.",
+          "s": "Una bola blanca enorme, lisa como el cuero, del tamaño de un balón."
+        }
+      },
+      "cantharellus_cibarius": {
+        "alt": "Cantarela",
+        "n": "Rebozuelo",
+        "nota": "Grupos entre el musgo de hayedos y robledales, en verano y otoño. Nunca crece en matas sobre madera.",
+        "r": {
+          "c": "Blanca amarillenta, olor afrutado a albaricoque.",
+          "h": "Pliegues gruesos y ramificados que bajan por el pie. No son láminas verdaderas.",
+          "p": "Del mismo color que el sombrero, macizo.",
+          "s": "Amarillo yema, en forma de embudo con el borde ondulado."
+        }
+      },
+      "clathrus_ruber": {
+        "alt": "Clatro rojo",
+        "n": "Jaula roja",
+        "nota": "Imposible de confundir de adulta. Su huevo blanco sí puede parecerse al de una amanita: córtalo siempre. No se come.",
+        "r": {
+          "c": "Esponjosa y frágil; huele a carne podrida para atraer moscas.",
+          "h": "Sin láminas: una masa verde oliva pegajosa dentro de la red.",
+          "p": "Sale de un huevo blanco gelatinoso que queda en la base.",
+          "s": "Una jaula o red esférica de color rojo coral, hueca por dentro."
+        }
+      },
+      "clitocybe_nebularis": {
+        "alt": "Clitocibe nebular",
+        "n": "Pardilla",
+        "nota": "Sale a finales de otoño en grandes corros. Indigesta para algunas personas: hay que escaldarla.",
+        "r": {
+          "c": "Blanca, olor fuerte y dulzón.",
+          "h": "Láminas crema que bajan algo por el pie.",
+          "p": "Grueso, blanco grisáceo, ensanchado en la base.",
+          "s": "Gris ceniza, carnoso, como cubierto de escarcha."
+        }
+      },
+      "clitocybe_odora": {
+        "alt": "Seta de anís",
+        "n": "Clitocibe anisada",
+        "nota": "Su olor a anís se nota a metros. Se usa en poca cantidad como condimento.",
+        "r": {
+          "c": "Blanca, con un olor fortísimo a anís.",
+          "h": "Láminas blanquecinas a verdosas que bajan por el pie.",
+          "p": "Corto, verdoso pálido.",
+          "s": "Verde azulado o verde agua, una rareza entre las setas."
+        }
+      },
+      "clitocybe_rivulosa": {
+        "alt": "Clitocibe de los prados",
+        "n": "Clitocibe blanca",
+        "nota": "Crece en los mismos corros que la senderuela. Contiene muscarina: sudores, vómitos y bajada de tensión.",
+        "r": {
+          "c": "Blanca, olor harinoso.",
+          "h": "Láminas apretadas, blanquecinas, que bajan por el pie.",
+          "p": "Corto y blanco. No es correoso.",
+          "s": "Pequeño, blanco como escarchado, un poco hundido."
+        }
+      },
+      "coprinus_comatus": {
+        "alt": "Matacandil",
+        "n": "Barbuda",
+        "nota": "Bordes de caminos, prados abonados y riberas. Hay que cocinarla el mismo día.",
+        "r": {
+          "c": "Blanca y tierna. Solo se come mientras las láminas son blancas.",
+          "h": "Láminas blancas, luego rosas y al final negras.",
+          "p": "Blanco, hueco, con un anillo móvil.",
+          "s": "Alargado como un huevo, blanco con escamas lanosas. El borde se vuelve negro y se deshace en tinta."
+        }
+      },
+      "cortinarius_orellanus": {
+        "alt": "Cortinario anaranjado",
+        "n": "Cortinario de montaña",
+        "nota": "Una de las setas más peligrosas: destruye los riñones y los síntomas tardan hasta dos semanas en aparecer.",
+        "r": {
+          "c": "Amarillenta, olor a rábano.",
+          "h": "Láminas gruesas y espaciadas, color óxido.",
+          "p": "Amarillo anaranjado, fibroso, sin anillo.",
+          "s": "Naranja rojizo, seco y fibroso, con un mamelón."
+        }
+      },
+      "craterellus_cornucopioides": {
+        "alt": "Cuerno de la abundancia",
+        "n": "Trompeta de los muertos",
+        "nota": "Muy difícil de ver sobre la hojarasca oscura. Crece en grupos grandes en zonas húmedas.",
+        "r": {
+          "c": "Fina y elástica, olor afrutado agradable.",
+          "h": "Exterior casi liso, gris ceniza.",
+          "p": "No tiene pie separado: toda la seta es un tubo hueco.",
+          "s": "Trompeta hueca negra o gris oscura, con el borde vuelto hacia fuera."
+        }
+      },
+      "craterellus_lutescens": {
+        "alt": "Rebozuelo atrompetado",
+        "n": "Angula de monte",
+        "nota": "Sale en grupos enormes en zonas húmedas con musgo, a menudo junto a arroyos. Muy apreciada en Cataluña.",
+        "r": {
+          "c": "Fina y elástica, olor afrutado.",
+          "h": "Por fuera, liso o con pliegues suaves, amarillo anaranjado.",
+          "p": "Hueco, amarillo anaranjado intenso.",
+          "s": "Trompeta pardo oscura, con el borde ondulado."
+        }
+      },
+      "entoloma_sinuatum": {
+        "alt": "Pérfido",
+        "n": "Entoloma lívido",
+        "nota": "Causa intoxicaciones graves. La pista: láminas que se vuelven rosas.",
+        "r": {
+          "c": "Blanca, olor a harina rancia.",
+          "h": "Láminas amarillentas de joven y rosa salmón de adulta.",
+          "p": "Blanco, fibroso, sin anillo.",
+          "s": "Gris crema, grande, con el borde ondulado."
+        }
+      },
+      "fistulina_hepatica": {
+        "alt": "Lengua de vaca",
+        "n": "Hígado de buey",
+        "nota": "Crece en troncos de castaños y robles viejos. Su carne veteada y roja parece un filete.",
+        "r": {
+          "c": "Roja, jugosa y veteada como la carne; sabor ácido.",
+          "h": "Tubos pequeños de color crema que se manchan de rojo.",
+          "p": "Corto y lateral, unido al tronco.",
+          "s": "Como una lengua o un trozo de hígado, rojo sangre, húmedo y gelatinoso."
+        }
+      },
+      "galerina_marginata": {
+        "alt": "Galerina",
+        "n": "Galerina marginada",
+        "nota": "Contiene las mismas toxinas que la oronja verde. Crece en matas sobre madera muerta, como algunas setas comestibles.",
+        "r": {
+          "c": "Escasa, olor harinoso.",
+          "h": "Láminas pardo ocre.",
+          "p": "Fino, con un anillo membranoso pardo y fibrillas plateadas debajo.",
+          "s": "Pequeño, pardo miel; se aclara al secarse."
+        }
+      },
+      "gyromitra_esculenta": {
+        "alt": "Bonete",
+        "n": "Falsa colmenilla",
+        "nota": "Primavera en pinares arenosos y quemados. Contiene giromitrina: puede ser mortal.",
+        "r": {
+          "c": "Frágil, con cámaras internas.",
+          "h": "Sobre la superficie del sombrero.",
+          "p": "Blanquecino y corto, con varias cavidades por dentro.",
+          "s": "Pardo rojizo, lobulado y retorcido como un cerebro, sin alveolos."
+        }
+      },
+      "helvella_crispa": {
+        "alt": "Helvela crespa",
+        "n": "Oreja de gato",
+        "nota": "Tóxica en crudo y sin interés culinario. Sale en bordes de caminos y claros húmedos.",
+        "r": {
+          "c": "Frágil, elástica, hueca.",
+          "h": "Por debajo, gris claro.",
+          "p": "Blanco, con costillas y surcos profundos a lo largo.",
+          "s": "Un sombrero blanco crema retorcido en lóbulos irregulares, como una silla de montar."
+        }
+      },
+      "hericium_erinaceus": {
+        "alt": "Hericio",
+        "n": "Melena de león",
+        "nota": "Muy rara y protegida en varias regiones. Crece en heridas de hayas y robles viejos.",
+        "r": {
+          "c": "Blanca, tierna, sabor que recuerda al marisco.",
+          "h": "Púas blandas de hasta 4 cm que cuelgan hacia abajo.",
+          "p": "Sin pie: pegada a heridas del tronco.",
+          "s": "Una bola blanca de largas púas colgantes, como una barba o una cascada de hielo."
+        }
+      },
+      "hydnum_repandum": {
+        "alt": "Gamuza",
+        "n": "Lengua de gato",
+        "nota": "Fácil de reconocer por sus púas. Sale tarde en otoño y aguanta las primeras heladas.",
+        "r": {
+          "c": "Blanca y quebradiza; amarga un poco de vieja.",
+          "h": "Pequeños aguijones como púas bajo el sombrero, no láminas.",
+          "p": "Corto, blanquecino, a veces descentrado.",
+          "s": "Crema anaranjado, irregular y abollado, tacto de gamuza."
+        }
+      },
+      "hygrophorus_latitabundus": {
+        "alt": "Babosa",
+        "n": "Llanega negra",
+        "nota": "La llenega es una seta de invierno muy buscada en los pinares calizos de Cataluña. Sale tarde, con el frío.",
+        "r": {
+          "c": "Blanca, firme, sabor suave.",
+          "h": "Láminas blancas, gruesas y espaciadas.",
+          "p": "Blanco con la parte baja viscosa y gris.",
+          "s": "Pardo oscuro casi negro en el centro, muy viscoso y pegajoso con la humedad."
+        }
+      },
+      "hygrophorus_marzuolus": {
+        "alt": "Seta de marzo",
+        "n": "Marzuelo",
+        "nota": "Sale al fundirse la nieve, medio enterrado bajo la pinocha: hay que buscar los bultos del suelo.",
+        "r": {
+          "c": "Blanca y firme, sabor suave.",
+          "h": "Láminas gruesas y espaciadas, blancas a grises.",
+          "p": "Grueso, blanquecino grisáceo.",
+          "s": "Gris plomo a negruzco, irregular, muchas veces cubierto de tierra y pinocha."
+        }
+      },
+      "hypholoma_fasciculare": {
+        "alt": "Falsa armilaria",
+        "n": "Hifoloma",
+        "nota": "Muy común en tocones casi todo el año. Su sabor amargo y las láminas verdosas la delatan.",
+        "r": {
+          "c": "Amarilla y muy amarga.",
+          "h": "Láminas amarillo verdosas, luego oliváceas a negruzcas.",
+          "p": "Amarillo, delgado, en matas densas.",
+          "s": "Amarillo azufre con el centro anaranjado."
+        }
+      },
+      "imleria_badia": {
+        "alt": "Boleto castaño",
+        "n": "Boleto bayo",
+        "nota": "Un buen boleto de coníferas. A diferencia del boletus, su pie no tiene redecilla blanca y sus poros azulean.",
+        "r": {
+          "c": "Blanca amarillenta; azulea un poco al cortarla.",
+          "h": "Poros amarillo pálido que se vuelven azules al presionarlos.",
+          "p": "Delgado, pardo con fibras, sin redecilla.",
+          "s": "Castaño oscuro, como una castaña, aterciopelado en seco y viscoso con lluvia."
+        }
+      },
+      "inocybe_erubescens": {
+        "alt": "Inocibe rojiza",
+        "n": "Inocibe de Patouillard",
+        "nota": "Sale en primavera, a la vez que el perrechico. Su muscarina puede ser mortal.",
+        "r": {
+          "c": "Blanca, olor afrutado.",
+          "h": "Láminas blanquecinas a grises.",
+          "p": "Blanco y fibroso; también enrojece.",
+          "s": "Blanquecino, cónico, fibroso y agrietado. Se mancha de rojo al rozarlo o con la edad."
+        }
+      },
+      "lactarius_deliciosus": {
+        "alt": "Rovellón, robellón",
+        "n": "Níscalo",
+        "nota": "La seta de pinar por excelencia. Sale en hileras y corros, muchas veces en zonas soleadas con hierba.",
+        "r": {
+          "c": "Al cortarla suelta una leche naranja zanahoria.",
+          "h": "Láminas apretadas, naranja vivo.",
+          "p": "Corto y hueco, naranja con hoyitos más oscuros.",
+          "s": "Naranja con círculos concéntricos más oscuros. Centro hundido; se mancha de verde al envejecer."
+        }
+      },
+      "lactarius_sanguifluus": {
+        "alt": "Rovellón vinoso",
+        "n": "Níscalo de sangre",
+        "nota": "Pariente del níscalo que prefiere los suelos calizos. Su leche color vino lo distingue.",
+        "r": {
+          "c": "Suelta leche rojo vino oscuro, no naranja.",
+          "h": "Láminas rosa vinoso.",
+          "p": "Corto, con hoyitos de color vino.",
+          "s": "Anaranjado con tonos vinosos y manchas verdes, centro hundido."
+        }
+      },
+      "lactarius_torminosus": {
+        "alt": "Lactario barbudo",
+        "n": "Falso níscalo",
+        "nota": "Vive siempre con abedules. Su leche blanca la distingue del níscalo, que la tiene naranja.",
+        "r": {
+          "c": "Suelta leche blanca muy picante.",
+          "h": "Láminas crema rosado.",
+          "p": "Rosado pálido y hueco.",
+          "s": "Rosa salmón con zonas concéntricas y el borde con pelos largos, como una barba."
+        }
+      },
+      "laetiporus_sulphureus": {
+        "alt": "Políporo azufrado",
+        "n": "Pollo del bosque",
+        "nota": "Solo se come joven y bien cocinada, y nunca la que crece en tejo o eucalipto. A algunas personas les sienta mal.",
+        "r": {
+          "c": "Jugosa y blanda de joven, luego seca y quebradiza como tiza.",
+          "h": "Poros diminutos de color amarillo azufre por debajo.",
+          "p": "Sin pie: sale directamente del tronco.",
+          "s": "Repisas superpuestas, carnosas, naranja intenso con el borde amarillo azufre."
+        }
+      },
+      "lepiota_brunneoincarnata": {
+        "alt": "Lepiota pardo rosada",
+        "n": "Lepiota mortal",
+        "nota": "Contiene las mismas toxinas que la oronja verde. Por eso nunca se recogen parasoles pequeños.",
+        "r": {
+          "c": "Blanca, olor afrutado.",
+          "h": "Láminas blancas, libres.",
+          "p": "Corto, con bandas de escamas rosadas bajo una zona anular.",
+          "s": "Pequeño (menos de 6 cm), crema con escamas pardo rosadas, más densas en el centro."
+        }
+      },
+      "lepista_nuda": {
+        "alt": "Lepista desnuda",
+        "n": "Pie azul",
+        "nota": "Sale tarde en otoño, incluso con heladas. Tóxica cruda. Cuidado con los cortinarios violetas, que tienen cortina y esporas pardas.",
+        "r": {
+          "c": "Lila, olor afrutado.",
+          "h": "Láminas lilas apretadas.",
+          "p": "Violeta, fibroso, algo ensanchado en la base.",
+          "s": "Violeta lila, liso y algo graso, con el borde enrollado."
+        }
+      },
+      "lycoperdon_perlatum": {
+        "alt": "Bejín perlado",
+        "n": "Pedo de lobo",
+        "nota": "De viejo suelta una nube de esporas al pisarlo. Córtalo siempre: si dentro se ve la silueta de una seta, es el huevo de una amanita.",
+        "r": {
+          "c": "Blanca y compacta de joven; solo se come mientras está toda blanca.",
+          "h": "Sin láminas: por dentro es blanco y macizo, y al madurar se vuelve polvo pardo.",
+          "p": "Base estrecha, sin pie separado.",
+          "s": "En forma de pera, blanco, cubierto de pequeños pinchos que se caen."
+        }
+      },
+      "macrolepiota_procera": {
+        "alt": "Galamperna",
+        "n": "Parasol",
+        "nota": "Claros, bordes de bosque y prados. Nunca recojas parasoles de menos de 10 cm: pueden ser lepiotas mortales.",
+        "r": {
+          "c": "Blanca, olor a nuez.",
+          "h": "Láminas blancas, libres.",
+          "p": "Alto y delgado, con dibujo de piel de serpiente y un anillo doble que se desliza.",
+          "s": "Grande, hasta 30 cm, con escamas pardas sobre fondo crema y un pezón central."
+        }
+      },
+      "marasmius_oreades": {
+        "alt": "Carrerilla",
+        "n": "Senderuela",
+        "nota": "Forma corros de brujas en los prados: un anillo de hierba más verde la delata.",
+        "r": {
+          "c": "Escasa, olor a almendra.",
+          "h": "Láminas espaciadas, crema.",
+          "p": "Delgado y muy correoso: se retuerce sin romperse.",
+          "s": "Pequeño, crema ocre, con un mamelón central."
+        }
+      },
+      "morchella_esculenta": {
+        "alt": "Cagarria, morilla",
+        "n": "Colmenilla",
+        "nota": "Primavera en riberas, choperas y zonas quemadas. Cortada a lo largo es completamente hueca.",
+        "r": {
+          "c": "Frágil y elástica. Tóxica cruda: siempre bien cocinada.",
+          "h": "Dentro de los alveolos del sombrero.",
+          "p": "Blanquecino, granuloso, hueco y unido al sombrero en una sola cavidad.",
+          "s": "Cónico, con alveolos como un panal de abejas, ocre a pardo."
+        }
+      },
+      "mycena_pura": {
+        "alt": "Micena rosa",
+        "n": "Micena pura",
+        "nota": "Contiene muscarina, como algunas clitocibes. Su olor a rábano ayuda a reconocerla.",
+        "r": {
+          "c": "Escasa, con olor fuerte a rábano.",
+          "h": "Láminas blanco rosadas.",
+          "p": "Fino, hueco y del mismo color.",
+          "s": "Pequeña, lila o rosada, con el borde estriado por transparencia."
+        }
+      },
+      "omphalotus_olearius": {
+        "alt": "Falso rebozuelo",
+        "n": "Seta del olivo",
+        "nota": "Crece en matas sobre tocones y raíces de encina, roble y olivo. El rebozuelo nunca crece en matas sobre madera.",
+        "r": {
+          "c": "Amarillo anaranjada, olor fuerte.",
+          "h": "Láminas verdaderas, finas y apretadas, que bajan por el pie.",
+          "p": "Largo, naranja, unido a otros en la base.",
+          "s": "Naranja intenso, en forma de embudo, crece en matas."
+        }
+      },
+      "paxillus_involutus": {
+        "alt": "Enrollado",
+        "n": "Paxilo enrollado",
+        "nota": "Durante años se comió cocinada, hasta que se vio que puede provocar una reacción del sistema inmunitario que destruye la sangre, a veces mortal.",
+        "r": {
+          "c": "Amarillenta, se oscurece al cortarla.",
+          "h": "Láminas amarillo pardas que bajan por el pie y se manchan de marrón al tocarlas.",
+          "p": "Corto, pardo, sin anillo.",
+          "s": "Pardo oliváceo, con el centro hundido y el borde muy enrollado hacia dentro."
+        }
+      },
+      "pleurotus_eryngii": {
+        "alt": "Seta de cardo corredor",
+        "n": "Seta de cardo",
+        "nota": "Crece en prados y eriales sobre las raíces muertas del cardo corredor. Muy apreciada.",
+        "r": {
+          "c": "Blanca y firme, sabor suave.",
+          "h": "Láminas blanquecinas que bajan por el pie.",
+          "p": "Blanco, grueso y a menudo descentrado.",
+          "s": "Pardo grisáceo, carnoso, con el centro algo hundido y forma irregular."
+        }
+      },
+      "pleurotus_ostreatus": {
+        "alt": "Gírgola",
+        "n": "Seta de ostra",
+        "nota": "En troncos muertos o debilitados de chopo, haya y sauce. Aguanta el frío: es seta de invierno.",
+        "r": {
+          "c": "Blanca, tierna, olor suave.",
+          "h": "Láminas blancas que bajan hasta la base.",
+          "p": "Muy corto y lateral, o sin pie.",
+          "s": "En forma de concha u ostra, gris azulado a pardo, en grupos superpuestos."
+        }
+      },
+      "rubroboletus_satanas": {
+        "alt": "Pie rojo",
+        "n": "Boleto de Satanás",
+        "nota": "Le gusta el calor y los suelos calizos bajo encinas y robles. Provoca fuertes trastornos digestivos.",
+        "r": {
+          "c": "Amarillenta, azulea al cortarla. Los ejemplares viejos huelen mal.",
+          "h": "Poros rojos que azulean al tocarlos.",
+          "p": "Muy panzudo, rojo con redecilla roja y amarillo arriba.",
+          "s": "Blanquecino grisáceo, grande y macizo."
+        }
+      },
+      "russula_cyanoxantha": {
+        "alt": "Rúsula azul",
+        "n": "Carbonera",
+        "nota": "La rúsula más popular. Comprueba siempre que no tenga anillo ni volva: las verdes se confunden con la oronja verde.",
+        "r": {
+          "c": "Blanca, sabor suave.",
+          "h": "Láminas blancas, flexibles y grasientas: no se rompen al rozarlas.",
+          "p": "Blanco y duro, sin anillo ni volva.",
+          "s": "Violeta, verde o gris, a menudo mezclados. Centro algo hundido."
+        }
+      },
+      "russula_emetica": {
+        "alt": "Rúsula vomitiva",
+        "n": "Rúsula emética",
+        "nota": "Provoca vómitos. Su pie blanco sin anillo ni volva y su sabor picante la distinguen de la matamoscas.",
+        "r": {
+          "c": "Blanca, frágil, sabor muy picante.",
+          "h": "Láminas blancas y quebradizas.",
+          "p": "Blanco puro, frágil, sin anillo.",
+          "s": "Rojo cereza brillante, liso y algo viscoso; la piel se pela fácil."
+        }
+      },
+      "russula_virescens": {
+        "alt": "Rúsula verde",
+        "n": "Gorro verde",
+        "nota": "Una de las mejores rúsulas. Su piel agrietada en mosaico la distingue de la oronja verde, que además tiene anillo y volva.",
+        "r": {
+          "c": "Blanca, sabor suave a avellana.",
+          "h": "Láminas blancas y quebradizas.",
+          "p": "Blanco y duro, sin anillo ni volva.",
+          "s": "Verde grisáceo, con la piel agrietada en pequeñas placas."
+        }
+      },
+      "scleroderma_citrinum": {
+        "alt": "Bejín amarillo",
+        "n": "Falsa trufa",
+        "nota": "Provoca vómitos fuertes. Se distingue del pedo de lobo porque por dentro es oscura desde muy joven.",
+        "r": {
+          "c": "Dura, oscura por dentro, olor fuerte.",
+          "h": "Por dentro es negro violáceo y marmoleado, nunca blanco.",
+          "p": "Sin pie, sujeta al suelo por cordones.",
+          "s": "Bola amarillenta de piel gruesa y dura, agrietada en escamas."
+        }
+      },
+      "sparassis_crispa": {
+        "alt": "Seta coliflor",
+        "n": "Coliflor de pino",
+        "nota": "Sale al pie de pinos vivos o en sus tocones. Puede pesar varios kilos. Se corta dejando la base para que vuelva a salir.",
+        "r": {
+          "c": "Blanca, elástica, olor agradable a nuez.",
+          "h": "Sin láminas ni poros: las propias cintas rizadas.",
+          "p": "Una base gruesa común, hundida junto a la raíz del pino.",
+          "s": "Una bola enorme de láminas onduladas y rizadas, como una coliflor o una esponja de mar, color crema."
+        }
+      },
+      "suillus_luteus": {
+        "alt": "Babosa",
+        "n": "Boleto anillado",
+        "nota": "Muy común en pinares jóvenes. Comestible discreto: retira la piel y los tubos.",
+        "r": {
+          "c": "Amarillenta y blanda. Se le quita la piel babosa antes de cocinar.",
+          "h": "Poros pequeños amarillos.",
+          "p": "Amarillo con granulitos, y un anillo membranoso violáceo.",
+          "s": "Pardo chocolate, muy viscoso con humedad y brillante."
+        }
+      },
+      "trametes_versicolor": {
+        "alt": "Yesquero multicolor",
+        "n": "Cola de pavo",
+        "nota": "Muy común todo el año en troncos muertos. Demasiado dura para comer.",
+        "r": {
+          "c": "Coriácea, como cuero fino.",
+          "h": "Poros blancos diminutos por debajo.",
+          "p": "Sin pie.",
+          "s": "Repisas finas y duras con bandas de colores: gris, azul, pardo y crema, como la cola de un pavo."
+        }
+      },
+      "tricholoma_equestre": {
+        "alt": "Tricoloma ecuestre",
+        "n": "Seta de los caballeros",
+        "nota": "Se comió durante siglos, hasta que se demostró que en cantidad destruye los músculos (rabdomiólisis). Hoy está prohibida su venta.",
+        "r": {
+          "c": "Blanca algo amarillenta, olor a harina.",
+          "h": "Láminas amarillo azufre, escotadas.",
+          "p": "Amarillo, robusto, sin anillo.",
+          "s": "Amarillo verdoso, con el centro más pardo y escamoso; suele salir medio enterrado en la arena."
+        }
+      },
+      "tricholoma_terreum": {
+        "alt": "Ratón",
+        "n": "Negrilla",
+        "nota": "Sale tarde, con frío, en grupos bajo los pinos. Muy apreciada en Cataluña. Ojo con otras setas grises de láminas, algunas tóxicas.",
+        "r": {
+          "c": "Fina y blanca, sin olor ni sabor fuertes.",
+          "h": "Láminas grises, espaciadas.",
+          "p": "Blanco, frágil y sin anillo.",
+          "s": "Gris ratón, fibroso y sedoso, con un mamelón en el centro."
+        }
+      },
+      "tylopilus_felleus": {
+        "alt": "Boleto de hiel",
+        "n": "Boleto amargo",
+        "nota": "No es tóxico, pero su amargor no se va al cocinarlo. Las pistas: poros rosados y redecilla oscura.",
+        "r": {
+          "c": "Blanca y amarguísima: una sola estropea todo el guiso.",
+          "h": "Poros blancos que se vuelven rosados.",
+          "p": "Con una redecilla oscura y muy marcada.",
+          "s": "Pardo avellana, liso y seco."
+        }
+      }
+    },
+    "TREES": {
+      "abedul": {
+        "hint": "Abedules: aquí viven la amanita matamoscas y el falso níscalo de leche blanca.",
+        "n": "abedul"
+      },
+      "abeto": {
+        "hint": "Abetos: suelo ácido y fresco. Boletus en otoño y marzuelos al fundirse la nieve.",
+        "n": "abeto"
+      },
+      "castano": {
+        "hint": "Castaños: entre los erizos salen boletus y oronjas a principios de otoño.",
+        "n": "castaño"
+      },
+      "chopo": {
+        "hint": "Chopos: setas de chopo en los tocones y colmenillas en primavera cerca del agua.",
+        "n": "chopo"
+      },
+      "encina": {
+        "hint": "Encinas: con calor y tormentas salen el boletus negro y la oronja. Cuidado con el boleto de Satanás.",
+        "n": "encina"
+      },
+      "haya": {
+        "hint": "Hayedo: rebozuelos en el musgo y trompetas de los muertos en las zonas húmedas. Ojo con la oronja verde.",
+        "n": "haya"
+      },
+      "pino": {
+        "hint": "Bajo los pinos: níscalos en la pinocha, a menudo en hileras, y boletus pinícolas donde hay musgo.",
+        "n": "pino silvestre"
+      },
+      "roble": {
+        "hint": "Robles: boletus, rebozuelos y carboneras. También es territorio de las amanitas mortales.",
+        "n": "roble"
+      },
+      "sauce": {
+        "hint": "Sauces: en sus troncos viejos crecen setas de ostra cuando hace frío.",
+        "n": "sauce"
+      }
+    },
+    "WEATHER": {
+      "helada": {
+        "n": "Helada"
+      },
+      "llovizna": {
+        "n": "Llovizna"
+      },
+      "niebla": {
+        "n": "Niebla"
+      },
+      "nieve": {
+        "n": "Nieve"
+      },
+      "nubes": {
+        "n": "Nublado"
+      },
+      "sol": {
+        "n": "Soleado"
+      },
+      "tormenta": {
+        "n": "Tormenta"
+      }
+    }
+  },
+  "ui": {
+    "+{n} puntos por dejar en el monte setas tóxicas y botones pequeños.": "+{n} puntos por dejar en el monte setas tóxicas y botones pequeños.",
+    "1 día": "1 día",
+    "1 seta": "1 seta",
+    "<b>+{g} g</b> de {especie} a la cesta.": "<b>+{g} g</b> de {especie} a la cesta.",
+    "<b>Cesta desechada.</b> Había una seta mortal ({especies}). Sus restos pueden contaminar el resto, así que el micólogo tira toda la cesta.": "<b>Cesta desechada.</b> Había una seta mortal ({especies}). Sus restos pueden contaminar el resto, así que el micólogo tira toda la cesta.",
+    "<b>Cesta desechada.</b> Había {n} setas mortales ({especies}). Sus restos pueden contaminar el resto, así que el micólogo tira toda la cesta.": "<b>Cesta desechada.</b> Había {n} setas mortales ({especies}). Sus restos pueden contaminar el resto, así que el micólogo tira toda la cesta.",
+    "<b>Correcto.</b> Es {especie}{regional}, {sci}.": "<b>Correcto.</b> Es {especie}{regional}, {sci}.",
+    "<b>No es {elegida}.</b> Es {especie}{regional}, {sci}.": "<b>No es {elegida}.</b> Es {especie}{regional}, {sci}.",
+    "<b>Queda una hora de luz.</b> Ve pensando en volver al coche.": "<b>Queda una hora de luz.</b> Ve pensando en volver al coche.",
+    "<b>Se ha puesto el sol.</b> Vuelve al coche antes de que sea noche cerrada.": "<b>Se ha puesto el sol.</b> Vuelve al coche antes de que sea noche cerrada.",
+    "<b>{lugar}.</b> Has aparcado junto a la pista. El sol se pone a las {hora}: vuelve al coche antes de que anochezca.": "<b>{lugar}.</b> Has aparcado junto a la pista. El sol se pone a las {hora}: vuelve al coche antes de que anochezca.",
+    "<kbd>C</kbd> Cesta": "<kbd>C</kbd> Cesta",
+    "<kbd>E</kbd> Examinar la seta": "<kbd>E</kbd> Examinar la seta",
+    "<kbd>E</kbd> Examinar otra vez la seta": "<kbd>E</kbd> Examinar otra vez la seta",
+    "<kbd>E</kbd> Terminar la jornada en el coche": "<kbd>E</kbd> Terminar la jornada en el coche",
+    "<kbd>Esc</kbd> Pausa": "<kbd>Esc</kbd> Pausa",
+    "<kbd>Espacio</kbd> Rastrear": "<kbd>Espacio</kbd> Rastrear",
+    "<kbd>G</kbd> Guía": "<kbd>G</kbd> Guía",
+    "<kbd>M</kbd> Mapa": "<kbd>M</kbd> Mapa",
+    "A la cesta (+{g} g)": "A la cesta (+{g} g)",
+    "Abandonar y volver al menú": "Abandonar y volver al menú",
+    "Abrir la guía": "Abrir la guía",
+    "Abrir mapa (M)": "Abrir mapa (M)",
+    "Acaba de llover": "Acaba de llover",
+    "Acercar": "Acercar",
+    "Acercar (+)": "Acercar (+)",
+    "Acércate a su tronco y pulsa «Ver árbol» para ver fotos y cómo reconocerlo.": "Acércate a su tronco y pulsa «Ver árbol» para ver fotos y cómo reconocerlo.",
+    "Al identificar una seta sabrás en el momento si has acertado. Las especies que ya conoces se reconocen solas.": "Al identificar una seta sabrás en el momento si has acertado. Las especies que ya conoces se reconocen solas.",
+    "Alejar": "Alejar",
+    "Alejar (−)": "Alejar (−)",
+    "Amarga: se retira": "Amarga: se retira",
+    "Andarás algo más lento, pero las setas lucen frescas.": "Andarás algo más lento, pero las setas lucen frescas.",
+    "Andarás más lento y verás menos. Hay relámpagos.": "Andarás más lento y verás menos. Hay relámpagos.",
+    "Aprendiz": "Aprendiz",
+    "Así se ve en el juego": "Así se ve en el juego",
+    "Atribución": "Atribución",
+    "Autor sin identificar": "Autor sin identificar",
+    "Bajo un {arbol}, a {m} m del tronco, en {suelo}": "Bajo un {arbol}, a {m} m del tronco, en {suelo}",
+    "Bajo {arboles}": "Bajo {arboles}",
+    "Bajo {arboles}, cerca del agua": "Bajo {arboles}, cerca del agua",
+    "Bien hecho: era <b>{especie}</b>, {comestible}.": "Bien hecho: era <b>{especie}</b>, {comestible}.",
+    "Brezal: suelo pobre y seco. Los parasoles prefieren los bordes entre el brezo y el bosque.": "Brezal: suelo pobre y seco. Los parasoles prefieren los bordes entre el brezo y el bosque.",
+    "Buena jornada": "Buena jornada",
+    "Buena visibilidad para buscar.": "Buena visibilidad para buscar.",
+    "Buscando sitio para aparcar…": "Buscando sitio para aparcar…",
+    "Buscar especie": "Buscar especie",
+    "Buscar por nombre…": "Buscar por nombre…",
+    "Calor": "Calor",
+    "Cambiar identificación": "Cambiar identificación",
+    "Camina con WASD o flechas, o toca el mapa. <kbd>E</kbd> examinar · <kbd>Espacio</kbd> rastrear · <kbd>G</kbd> guía · <kbd>M</kbd> mapa": "Camina con WASD o flechas, o toca el mapa. <kbd>E</kbd> examinar · <kbd>Espacio</kbd> rastrear · <kbd>G</kbd> guía · <kbd>M</kbd> mapa",
+    "Camina con WASD o flechas, o toca el mapa. Rueda o <kbd>+</kbd>/<kbd>−</kbd>: zoom. <kbd>E</kbd> examinar · <kbd>Espacio</kbd> rastrear · <kbd>G</kbd> guía · <kbd>M</kbd> mapa": "Camina con WASD o flechas, o toca el mapa. Rueda o <kbd>+</kbd>/<kbd>−</kbd>: zoom. <kbd>E</kbd> examinar · <kbd>Espacio</kbd> rastrear · <kbd>G</kbd> guía · <kbd>M</kbd> mapa",
+    "Cargando árboles, suelo y personaje…": "Cargando árboles, suelo y personaje…",
+    "Cargando…": "Cargando…",
+    "Carne": "Carne",
+    "Cerrar": "Cerrar",
+    "Cesta": "Cesta",
+    "Cesta vacía": "Cesta vacía",
+    "Claros, bordes de bosque y prados": "Claros, bordes de bosque y prados",
+    "Clima": "Clima",
+    "Clima de las dos últimas semanas": "Clima de las dos últimas semanas",
+    "Coche": "Coche",
+    "Coche a {m} m": "Coche a {m} m",
+    "Comestibles": "Comestibles",
+    "Compara los rasgos con la guía si dudas. Ante la duda, mejor no cogerla.": "Compara los rasgos con la guía si dudas. Ante la duda, mejor no cogerla.",
+    "Con estas condiciones no saldrá prácticamente nada. Prueba con más lluvia o con otra estación.": "Con estas condiciones no saldrá prácticamente nada. Prueba con más lluvia o con otra estación.",
+    "Confusión: era {especie}": "Confusión: era {especie}",
+    "Correcta": "Correcta",
+    "Correcta, pero desechada": "Correcta, pero desechada",
+    "Corteza": "Corteza",
+    "Crees que es <b>{especie}</b> {sci}.": "Crees que es <b>{especie}</b> {sci}.",
+    "Crees que es {especie}": "Crees que es {especie}",
+    "Cálido": "Cálido",
+    "Dañada por la helada": "Dañada por la helada",
+    "Debajo": "Debajo",
+    "Decidiste no identificarla. Puedes volver a intentarlo.": "Decidiste no identificarla. Puedes volver a intentarlo.",
+    "Dejarla": "Dejarla",
+    "Demasiada agua": "Demasiada agua",
+    "Dibujando el terreno…": "Dibujando el terreno…",
+    "Dibujo": "Dibujo",
+    "Dominio público": "Dominio público",
+    "Día al azar": "Día al azar",
+    "Días desde la última lluvia": "Días desde la última lluvia",
+    "El micólogo lo comprobará al final de la jornada.": "El micólogo lo comprobará al final de la jornada.",
+    "El suelo está cubierto: busca bultos bajo los árboles.": "El suelo está cubierto: busca bultos bajo los árboles.",
+    "Empiezan a salir": "Empiezan a salir",
+    "En el coche": "En el coche",
+    "En el tronco de un árbol vivo de {arbol}": "En el tronco de un árbol vivo de {arbol}",
+    "En este escenario": "En este escenario",
+    "En tu cuaderno ×{n}": "En tu cuaderno ×{n}",
+    "En {suelo} abierto, lejos de los árboles": "En {suelo} abierto, lejos de los árboles",
+    "Es un botón muy pequeño: mejor dejarlo crecer.": "Es un botón muy pequeño: mejor dejarlo crecer.",
+    "Escenario": "Escenario",
+    "Especie real": "Especie real",
+    "Especies": "Especies",
+    "Estación": "Estación",
+    "Está pasada: pesa, pero vale poco y puede estar agusanada.": "Está pasada: pesa, pero vale poco y puede estar agusanada.",
+    "Examinar seta": "Examinar seta",
+    "Experto": "Experto",
+    "Final de la salida": "Final de la salida",
+    "Foto real": "Foto real",
+    "Foto {n}": "Foto {n}",
+    "Foto:": "Foto:",
+    "Fotografía de {arbol}": "Fotografía de {arbol}",
+    "Fotografía real": "Fotografía real",
+    "Fresco": "Fresco",
+    "Fruto": "Fruto",
+    "Frío": "Frío",
+    "Guía de campo": "Guía de campo",
+    "Hace mucho que no llueve": "Hace mucho que no llueve",
+    "Hace {d} días que llovió: es el mejor momento.": "Hace {d} días que llovió: es el mejor momento.",
+    "Hace {d} días que llovió: hay muchos botones pequeños.": "Hace {d} días que llovió: hay muchos botones pequeños.",
+    "Hace {d} días que llovió: muchas estarán pasadas.": "Hace {d} días que llovió: muchas estarán pasadas.",
+    "Hallazgo": "Hallazgo",
+    "Helada hoy": "Helada hoy",
+    "Hoja": "Hoja",
+    "Hábitat": "Hábitat",
+    "Identificarla": "Identificarla",
+    "Idioma": "Idioma",
+    "Jornada en blanco": "Jornada en blanco",
+    "Jornada en curso": "Jornada en curso",
+    "Jornada escasa": "Jornada escasa",
+    "Jornada excelente": "Jornada excelente",
+    "Jornada regular": "Jornada regular",
+    "Junto al coche": "Junto al coche",
+    "La cesta está vacía. Aún te quedan horas de luz.": "La cesta está vacía. Aún te quedan horas de luz.",
+    "La dejas en su sitio. Ante la duda, siempre es buena decisión.": "La dejas en su sitio. Ante la duda, siempre es buena decisión.",
+    "La reconoces al momento: <b>{especie}</b> {sci}.": "La reconoces al momento: <b>{especie}</b> {sci}.",
+    "Las setas tardan casi una semana en salir tras la lluvia.": "Las setas tardan casi una semana en salir tras la lluvia.",
+    "Las tóxicas no se recogen: se dejan en el monte, que también cumplen su papel.": "Las tóxicas no se recogen: se dejan en el monte, que también cumplen su papel.",
+    "Llevas 1 seta ({kg}). El micólogo de la sociedad revisará la cesta.": "Llevas 1 seta ({kg}). El micólogo de la sociedad revisará la cesta.",
+    "Llevas 1 seta en la cesta. Si abandonas ahora, la jornada no se revisa.": "Llevas 1 seta en la cesta. Si abandonas ahora, la jornada no se revisa.",
+    "Llevas {n} setas ({kg}). El micólogo de la sociedad revisará la cesta.": "Llevas {n} setas ({kg}). El micólogo de la sociedad revisará la cesta.",
+    "Llevas {n} setas en la cesta. Si abandonas ahora, la jornada no se revisa.": "Llevas {n} setas en la cesta. Si abandonas ahora, la jornada no se revisa.",
+    "Llovizna hoy": "Llovizna hoy",
+    "Lluvia acumulada": "Lluvia acumulada",
+    "Lluvia suficiente": "Lluvia suficiente",
+    "Lo que crees que es": "Lo que crees que es",
+    "Luz que queda": "Luz que queda",
+    "Madera muerta de cualquier árbol": "Madera muerta de cualquier árbol",
+    "Madera muerta de {arboles}": "Madera muerta de {arboles}",
+    "Mapa": "Mapa",
+    "Mapa de la zona": "Mapa de la zona",
+    "Mapa del monte": "Mapa del monte",
+    "Mejor con la guía en la mano": "Mejor con la guía en la mano",
+    "Micólogo de campo": "Micólogo de campo",
+    "Modo": "Modo",
+    "Modo experto: los aciertos valen un 50 % más.": "Modo experto: los aciertos valen un 50 % más.",
+    "Mortal": "Mortal",
+    "Muchas setas estarán dañadas por el frío y valdrán menos.": "Muchas setas estarán dañadas por el frío y valdrán menos.",
+    "Musgo: guarda la humedad. Rebozuelos y trompetas lo adoran; mira con calma.": "Musgo: guarda la humedad. Rebozuelos y trompetas lo adoran; mira con calma.",
+    "Muy seco": "Muy seco",
+    "Música": "Música",
+    "Música no": "Música no",
+    "Música sí": "Música sí",
+    "Nada escondido aquí, pero hay setas a la vista cerca de ti.": "Nada escondido aquí, pero hay setas a la vista cerca de ti.",
+    "Nada por aquí. Hueles a seta hacia <b>{dir}</b>, a unos {m} m.": "Nada por aquí. Hueles a seta hacia <b>{dir}</b>, a unos {m} m.",
+    "Nada por aquí. Lejos de los árboles solo salen especies de prado.": "Nada por aquí. Lejos de los árboles solo salen especies de prado.",
+    "Nada por aquí. Prueba bajo otros árboles o donde haya musgo.": "Nada por aquí. Prueba bajo otros árboles o donde haya musgo.",
+    "Nadie te corrige hasta que el micólogo revisa la cesta al final. Los aciertos puntúan más.": "Nadie te corrige hasta que el micólogo revisa la cesta al final. Los aciertos puntúan más.",
+    "Niebla hoy": "Niebla hoy",
+    "Nieve hoy": "Nieve hoy",
+    "Ninguna especie coincide con la búsqueda.": "Ninguna especie coincide con la búsqueda.",
+    "Ningún árbol coincide con la búsqueda.": "Ningún árbol coincide con la búsqueda.",
+    "No encuentras paso hasta esa seta.": "No encuentras paso hasta esa seta.",
+    "No hay foto de esta especie.": "No hay foto de esta especie.",
+    "No la conozco, la dejo": "No la conozco, la dejo",
+    "Orilla del agua: suelo húmedo. En primavera, colmenillas; en los troncos, setas de chopo y de ostra.": "Orilla del agua: suelo húmedo. En primavera, colmenillas; en los troncos, setas de chopo y de ostra.",
+    "Otra jornada": "Otra jornada",
+    "Otro monte": "Otro monte",
+    "Otro monte: el mapa será distinto, con las mismas condiciones.": "Otro monte: el mapa será distinto, con las mismas condiciones.",
+    "Paseante del monte": "Paseante del monte",
+    "Pausa": "Pausa",
+    "Personaje": "Personaje",
+    "Peso": "Peso",
+    "Peso aprovechable": "Peso aprovechable",
+    "Pie": "Pie",
+    "Plena salida": "Plena salida",
+    "Poca lluvia": "Poca lluvia",
+    "Porte": "Porte",
+    "Prado abierto: busca anillos de hierba más verde. Ahí salen senderuelas, champiñones y, en primavera, perrechicos.": "Prado abierto: busca anillos de hierba más verde. Ahí salen senderuelas, champiñones y, en primavera, perrechicos.",
+    "Prados y pastos": "Prados y pastos",
+    "Prados y pastos, en corros": "Prados y pastos, en corros",
+    "Precio orientativo": "Precio orientativo",
+    "Preparando el monte": "Preparando el monte",
+    "Preparando lo que verás al llegar…": "Preparando lo que verás al llegar…",
+    "Preparar la jornada": "Preparar la jornada",
+    "Pronóstico micológico": "Pronóstico micológico",
+    "Puntos": "Puntos",
+    "Qué sale con este tiempo y estos árboles": "Qué sale con este tiempo y estos árboles",
+    "Rastrear": "Rastrear",
+    "Rastreas el suelo con el bastón: <b>1 seta escondida</b>.": "Rastreas el suelo con el bastón: <b>1 seta escondida</b>.",
+    "Rastreas el suelo con el bastón: <b>{n} setas escondidas</b>.": "Rastreas el suelo con el bastón: <b>{n} setas escondidas</b>.",
+    "Revisar la cesta": "Revisar la cesta",
+    "Revisión de la cesta": "Revisión de la cesta",
+    "Revisión del micólogo": "Revisión del micólogo",
+    "Sal al monte, encuentra setas y aprende a distinguirlas.": "Sal al monte, encuentra setas y aprende a distinguirlas.",
+    "Salir al monte": "Salir al monte",
+    "Se confunde con": "Se confunde con",
+    "Se ha hecho de noche. Vuelves al coche guiándote con el móvil.": "Se ha hecho de noche. Vuelves al coche guiándote con el móvil.",
+    "Seguir buscando": "Seguir buscando",
+    "Setas que viven con este árbol": "Setas que viven con este árbol",
+    "Setas recogidas": "Setas recogidas",
+    "Setero aficionado": "Setero aficionado",
+    "Setero curtido": "Setero curtido",
+    "Si dudas de alguna, tírala. Una sola seta mortal obliga a desechar toda la cesta.": "Si dudas de alguna, tírala. Una sola seta mortal obliga a desechar toda la cesta.",
+    "Si es tóxica, no se recoge.": "Si es tóxica, no se recoge.",
+    "Sin explorar": "Sin explorar",
+    "Sobre un tocón de {arbol}": "Sobre un tocón de {arbol}",
+    "Sobre un tronco caído de {arbol}": "Sobre un tronco caído de {arbol}",
+    "Sombrero": "Sombrero",
+    "Sonido no": "Sonido no",
+    "Sonido sí": "Sonido sí",
+    "También: {nombres}": "También: {nombres}",
+    "Temperatura media en el monte": "Temperatura media en el monte",
+    "Templado": "Templado",
+    "Temporada": "Temporada",
+    "Terminar jornada": "Terminar jornada",
+    "Tiempo hoy": "Tiempo hoy",
+    "Tirar una": "Tirar una",
+    "Toca el mapa para ir a un sitio, o mantén el dedo pulsado y el personaje te sigue. Acerca o aleja con los botones + y − o pellizcando. Toca una seta para examinarla y el botón naranja para rastrear el suelo.": "Toca el mapa para ir a un sitio, o mantén el dedo pulsado y el personaje te sigue. Acerca o aleja con los botones + y − o pellizcando. Toca una seta para examinarla y el botón naranja para rastrear el suelo.",
+    "Todas": "Todas",
+    "Todas las especies": "Todas las especies",
+    "Todavía no has recogido nada. Rastrea bajo los árboles que tocan según la temporada.": "Todavía no has recogido nada. Rastrea bajo los árboles que tocan según la temporada.",
+    "Tormenta hoy": "Tormenta hoy",
+    "Tu cesta de mimbre": "Tu cesta de mimbre",
+    "Tu identificación": "Tu identificación",
+    "Tóxica: se retira": "Tóxica: se retira",
+    "Tóxicas y mortales": "Tóxicas y mortales",
+    "Tú": "Tú",
+    "Uds.": "Uds.",
+    "Una seta": "Una seta",
+    "Uso libre con atribución": "Uso libre con atribución",
+    "Valor": "Valor",
+    "Valor en mercado": "Valor en mercado",
+    "Ver ficha": "Ver ficha",
+    "Ver página del archivo": "Ver página del archivo",
+    "Ver árbol: {arbol}": "Ver árbol: {arbol}",
+    "Veredicto": "Veredicto",
+    "Verás poco hasta media mañana, cuando levante.": "Verás poco hasta media mañana, cuando levante.",
+    "Volver a la guía": "Volver a la guía",
+    "Volver a la seta": "Volver a la seta",
+    "Vuelves con la cesta vacía. Revisa el pronóstico: quizá no era el sitio o el momento.": "Vuelves con la cesta vacía. Revisa el pronóstico: quizá no era el sitio o el momento.",
+    "afecta a la vista y al paso": "afecta a la vista y al paso",
+    "algunas": "algunas",
+    "borde del bosque": "borde del bosque",
+    "cast.": "cast.",
+    "cat.": "cat.",
+    "el este": "el este",
+    "el noreste": "el noreste",
+    "el noroeste": "el noroeste",
+    "el norte": "el norte",
+    "el oeste": "el oeste",
+    "el sur": "el sur",
+    "el sureste": "el sureste",
+    "el suroeste": "el suroeste",
+    "en castellano, {nombre}": "en castellano, {nombre}",
+    "en catalán, {nombre}": "en catalán, {nombre}",
+    "hoy": "hoy",
+    "igual": "igual",
+    "madera muerta": "madera muerta",
+    "muchas": "muchas",
+    "pocas": "pocas",
+    "prado": "prado",
+    "vacía": "vacía",
+    "{d} días sin lluvia: el suelo se ha secado.": "{d} días sin lluvia: el suelo se ha secado.",
+    "{n} comestibles": "{n} comestibles",
+    "{n} de {total} especies en tu cuaderno": "{n} de {total} especies en tu cuaderno",
+    "{n} días": "{n} días",
+    "{n} setas": "{n} setas",
+    "{n} tóxicas": "{n} tóxicas",
+    "{r} l/m² en dos semanas: el suelo está empapado.": "{r} l/m² en dos semanas: el suelo está empapado.",
+    "{r} l/m²: algunas setas se pudren antes de crecer.": "{r} l/m²: algunas setas se pudren antes de crecer.",
+    "{r} l/m²: el micelio no tiene agua para fructificar.": "{r} l/m²: el micelio no tiene agua para fructificar.",
+    "{r} l/m²: saldrán pocas y en zonas húmedas.": "{r} l/m²: saldrán pocas y en zonas húmedas.",
+    "{temp}, desde {lluvia} de lluvia": "{temp}, desde {lluvia} de lluvia",
+    "{tiempo} hoy": "{tiempo} hoy",
+    "{t} °C: bien para boletus negro y oronja; mal para el resto.": "{t} °C: bien para boletus negro y oronja; mal para el resto.",
+    "{t} °C: buena temperatura para la mayoría de especies.": "{t} °C: buena temperatura para la mayoría de especies.",
+    "{t} °C: casi todo parado, salvo las setas de invierno.": "{t} °C: casi todo parado, salvo las setas de invierno.",
+    "{t} °C: el suelo se seca y casi nada fructifica.": "{t} °C: el suelo se seca y casi nada fructifica.",
+    "{t} °C: setas tardías como la pardilla y la lengua de gato.": "{t} °C: setas tardías como la pardilla y la lengua de gato.",
+    "¡Al monte!": "¡Al monte!",
+    "¿Qué especie es?": "¿Qué especie es?",
+    "¿Terminas la jornada?": "¿Terminas la jornada?",
+    "Árbol · identificación": "Árbol · identificación",
+    "Árboles": "Árboles",
+    "Índice {n} sobre 100": "Índice {n} sobre 100",
+    "árbol": "árbol",
+    "−30 puntos por volver de noche.": "−30 puntos por volver de noche."
+  }
+}

@@ -2,6 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Setero</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 30C8 15 19 6 32 6s24 9 24 24c0 3-2 4-5 4H13c-3 0-5-1-5-4z' fill='%238a5a33'/%3E%3Cpath d='M24 34h16l2 20c0 3-4 4-10 4s-10-1-10-4z' fill='%23efe6c5'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,6 +62,14 @@ kbd{font-family:var(--f-data);font-size:.7rem;padding:.05rem .32rem;border:1px s
 .menu-cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;overflow:auto;overscroll-behavior:contain;min-height:0}
 .menu-col{display:flex;flex-direction:column;gap:18px;min-width:0}
 .menu-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.menu-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.langbox{position:relative;display:inline-flex;align-items:center;border-radius:10px;transition:transform .15s,box-shadow .2s}
+.langbox:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.langbox svg{position:absolute;left:.75rem;width:18px;height:18px;color:var(--liquen);pointer-events:none}
+.langbox:focus-within svg,.langbox:hover svg{color:var(--hueso)}
+.langsel{appearance:none;-webkit-appearance:none;background:var(--panel-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a9b89d' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .7rem center;border:1px solid var(--borde);border-radius:10px;padding:.55rem 2rem .55rem 2.25rem;font:inherit;font-weight:700;color:var(--hueso);min-height:40px;cursor:pointer;transition:background-color .15s,border-color .15s}
+.langsel:hover{background-color:#2e4535;border-color:#4d6a55}
+.langsel option{background:var(--panel);color:var(--hueso)}
 .menu-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid var(--borde);padding-top:14px}
 .menu-foot .actions{flex:1 1 auto;justify-content:flex-end}
 .menu-foot .actions .primary{flex:0 0 auto;min-width:220px}
@@ -79,6 +88,10 @@ kbd{font-family:var(--f-data);font-size:.7rem;padding:.05rem .32rem;border:1px s
 #loader{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background-color:var(--suelo);background-size:cover;background-position:center;transition:opacity .45s ease}
 #loader::before{content:"";position:absolute;inset:0;background:rgba(10,16,12,.82);backdrop-filter:blur(4px)}
 #loader.fading{opacity:0;pointer-events:none}
+#loader:not([hidden]):not(.revealing){animation:ovIn .35s ease both}
+#loader:not([hidden]) .load-card{animation:riseIn .5s .1s cubic-bezier(.2,.8,.2,1) both}
+/* Velo para fundidos entre pantallas */
+#veil{position:fixed;inset:0;z-index:60;background:#0b120e;opacity:0;pointer-events:none}
 .load-card{position:relative;width:min(420px,calc(100% - 40px));display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 .load-card canvas{width:84px;height:84px;animation:bob 1.6s ease-in-out infinite}
 .load-card h2{font-size:1.6rem}
@@ -96,6 +109,8 @@ kbd{font-family:var(--f-data);font-size:.7rem;padding:.05rem .32rem;border:1px s
 .pj-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .pj{background:var(--panel-2);border:1px solid var(--borde);border-radius:12px;padding:12px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;font-size:.72rem;font-weight:700;overflow:hidden}
 .pj img{height:62px;width:100%;object-fit:contain;object-position:center bottom;display:block;transition:transform .25s ease;transform-origin:center bottom}
+/* Lucía lleva la cesta muy separada y su imagen es más ancha: se compensa para que el cuerpo quede centrado */
+.pj[data-v="pj2"] img{object-position:calc(50% + 7.5px) bottom}
 .pj:hover img{transform:scale(1.07)}
 .pj[aria-pressed="true"]{border-color:var(--rebozuelo);box-shadow:0 0 0 1px var(--rebozuelo) inset;background:#2d3f2a}
 @media (max-width:420px){.pj-grid{grid-template-columns:repeat(3,1fr)}}
@@ -178,7 +193,8 @@ body.touch #bSearch,body.touch .toolbar kbd,body.touch .prompt kbd{display:none}
 @media (max-width:760px){.hud-meta{display:none}.clockbox{padding:7px 10px;gap:4px}.basketchip{padding:6px 10px;gap:6px}.basketchip>span:first-child{display:none}}
 body.touch .toolbar{flex-wrap:nowrap;width:100%;justify-content:space-between;padding:5px;gap:4px}
 body.touch .toolbar .btn{flex:1 1 0;padding:.35rem .2rem;font-size:.78rem;min-height:44px;min-width:0;line-height:1.1}
-#bSound[aria-pressed="true"]{border-color:var(--rebozuelo);color:var(--rebozuelo)}
+.icon-btn{width:42px;padding:0}.icon-btn svg{width:19px;height:19px}
+#bMusicMenu[aria-pressed="true"],#bMusic[aria-pressed="true"],#bSound[aria-pressed="true"]{border-color:var(--rebozuelo);color:var(--rebozuelo)}
 .toolbar{pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;background:rgba(22,35,27,.86);border:1px solid var(--borde);border-radius:14px;padding:6px;backdrop-filter:blur(4px);max-width:100%}
 .toolbar .btn{min-height:38px;padding:.4rem .7rem;font-size:.88rem}
 .toast{position:fixed;z-index:30;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translateX(-50%);width:min(520px,calc(100% - 32px));background:rgba(24,38,29,.95);border:1px solid var(--borde);border-left:4px solid var(--rebozuelo);border-radius:12px;padding:10px 14px;font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:opacity .3s,transform .3s;pointer-events:none}
@@ -245,7 +261,7 @@ body.touch .toolbar .btn{flex:1 1 0;padding:.35rem .2rem;font-size:.78rem;min-he
 .foto figcaption{font-size:.72rem;color:var(--liquen);line-height:1.3}
 .foto a{color:var(--liquen)}
 .ca{font-size:.78rem;color:var(--rebozuelo);font-weight:700}
-.ca::before{content:"cat. ";font-weight:400;color:var(--liquen)}
+.ca .pre{font-weight:400;color:var(--liquen)}
 .pictabs{display:flex;gap:6px}
 .pictabs button{flex:1;background:var(--panel-2);border:1px solid var(--borde);border-radius:8px;padding:.3rem .5rem;font-size:.8rem;font-weight:700;min-height:32px}
 .pictabs button[aria-pressed="true"]{background:var(--hueso);color:var(--tinta);border-color:var(--hueso)}
@@ -325,48 +341,63 @@ td.r,th.r{text-align:right}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
-<canvas id="cv" aria-label="Mapa del monte"></canvas>
+<canvas id="cv" aria-label="Mapa del monte" data-i18n-attr="aria-label:Mapa del monte"></canvas>
 <div id="lente" aria-hidden="true"></div>
 
 <div id="menuBg" aria-hidden="true"></div>
-<section id="menu" aria-label="Preparar la jornada">
+<section id="menu" aria-label="Preparar la jornada" data-i18n-attr="aria-label:Preparar la jornada">
   <div class="menu-head">
     <div class="brand">
       <canvas id="logo" width="116" height="116" aria-hidden="true"></canvas>
-      <div><h1>Setero</h1><p>Sal al monte, encuentra setas y aprende a distinguirlas.</p></div>
+      <div><h1>Setero</h1><p data-i18n="Sal al monte, encuentra setas y aprende a distinguirlas.">Sal al monte, encuentra setas y aprende a distinguirlas.</p></div>
     </div>
-    <button class="btn" id="bGuideMenu" type="button">Guía de campo</button>
+    <div class="menu-tools">
+      <label class="langbox"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9"/></svg>
+      <select class="langsel" id="langSel" aria-label="Idioma" data-i18n-attr="aria-label:Idioma">
+        <option value="es">Español</option>
+        <option value="ca">Català</option>
+        <option value="en">English</option>
+        <option value="eu">Euskara</option>
+        <option value="gl">Galego</option>
+        <option value="fr">Français</option>
+        <option value="it">Italiano</option>
+        <option value="de">Deutsch</option>
+        <option value="pl">Polski</option>
+      </select></label>
+      <button class="btn icon-btn" id="bMusicMenu" type="button" aria-pressed="false" aria-label="Música" data-i18n-attr="aria-label:Música;title:Música" title="Música"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button>
+      <button class="btn" id="bGuideMenu" type="button" data-i18n="Guía de campo">Guía de campo</button>
+    </div>
   </div>
 
   <div class="menu-cols">
     <div class="menu-col">
   <div class="step">
-    <h2>Escenario <small id="scenLugar"></small></h2>
+    <h2><span data-i18n="Escenario">Escenario</span> <small id="scenLugar"></small></h2>
     <div class="scen-grid" id="scenList"></div>
   </div>
 
   <div class="step">
-    <h2>Estación</h2>
+    <h2 data-i18n="Estación">Estación</h2>
     <div class="seg" id="segSeason"></div>
   </div>
 
   <div class="step">
-    <h2>Tiempo hoy <small>afecta a la vista y al paso</small></h2>
+    <h2><span data-i18n="Tiempo hoy">Tiempo hoy</span> <small data-i18n="afecta a la vista y al paso">afecta a la vista y al paso</small></h2>
     <div class="seg" id="segWeather"></div>
   </div>
 
   <div class="step">
-    <h2>Clima de las dos últimas semanas</h2>
+    <h2 data-i18n="Clima de las dos últimas semanas">Clima de las dos últimas semanas</h2>
     <div class="slider">
-      <label for="inRain">Lluvia acumulada</label><output id="oRain" for="inRain"></output>
+      <label for="inRain" data-i18n="Lluvia acumulada">Lluvia acumulada</label><output id="oRain" for="inRain"></output>
       <input type="range" id="inRain" min="0" max="160" step="5">
     </div>
     <div class="slider">
-      <label for="inDays">Días desde la última lluvia</label><output id="oDays" for="inDays"></output>
+      <label for="inDays" data-i18n="Días desde la última lluvia">Días desde la última lluvia</label><output id="oDays" for="inDays"></output>
       <input type="range" id="inDays" min="0" max="40" step="1">
     </div>
     <div class="slider">
-      <label for="inTemp">Temperatura media en el monte</label><output id="oTemp" for="inTemp"></output>
+      <label for="inTemp" data-i18n="Temperatura media en el monte">Temperatura media en el monte</label><output id="oTemp" for="inTemp"></output>
       <input type="range" id="inTemp" min="-4" max="32" step="1">
     </div>
   </div>
@@ -376,15 +407,15 @@ td.r,th.r{text-align:right}
   <div class="forecast" id="forecast" aria-live="polite"></div>
 
   <div class="step">
-    <h2>Personaje <small id="pjName"></small></h2>
+    <h2><span data-i18n="Personaje">Personaje</span> <small id="pjName"></small></h2>
     <div class="pj-grid" id="pjList"></div>
   </div>
 
   <div class="step">
-    <h2>Modo</h2>
+    <h2 data-i18n="Modo">Modo</h2>
     <div class="seg" id="segMode">
-      <button type="button" data-v="aprendiz">Aprendiz</button>
-      <button type="button" data-v="experto">Experto</button>
+      <button type="button" data-v="aprendiz" data-i18n="Aprendiz">Aprendiz</button>
+      <button type="button" data-v="experto" data-i18n="Experto">Experto</button>
     </div>
     <p class="keys" id="modeHelp"></p>
   </div>
@@ -392,22 +423,23 @@ td.r,th.r{text-align:right}
   </div>
 
   <div class="menu-foot">
-    <p class="keys" id="menuKeys">Camina con WASD o flechas, o toca el mapa. <kbd>E</kbd> examinar · <kbd>Espacio</kbd> rastrear · <kbd>G</kbd> guía · <kbd>M</kbd> mapa</p>
+    <p class="keys" id="menuKeys" data-i18n="Camina con WASD o flechas, o toca el mapa. <kbd>E</kbd> examinar · <kbd>Espacio</kbd> rastrear · <kbd>G</kbd> guía · <kbd>M</kbd> mapa">Camina con WASD o flechas, o toca el mapa. <kbd>E</kbd> examinar · <kbd>Espacio</kbd> rastrear · <kbd>G</kbd> guía · <kbd>M</kbd> mapa</p>
     <div class="actions">
-      <button class="btn" id="bRandom" type="button">Día al azar</button>
-      <button class="btn" id="bNewMap" type="button">Otro monte</button>
-      <button class="btn primary" id="bStart" type="button">Salir al monte</button>
+      <button class="btn" id="bRandom" type="button" data-i18n="Día al azar">Día al azar</button>
+      <button class="btn" id="bNewMap" type="button" data-i18n="Otro monte">Otro monte</button>
+      <button class="btn primary" id="bStart" type="button" data-i18n="Salir al monte">Salir al monte</button>
     </div>
   </div>
 </section>
 <div class="mapcap" id="mapcap" hidden></div>
 
+<div id="veil" hidden aria-hidden="true"></div>
 <div id="loader" hidden role="status" aria-live="polite">
   <div class="load-card">
     <canvas id="loadLogo" width="168" height="168" aria-hidden="true"></canvas>
-    <h2 id="loadTitle">Preparando el monte</h2>
+    <h2 id="loadTitle" data-i18n="Preparando el monte">Preparando el monte</h2>
     <div class="load-bar"><i id="loadBar"></i></div>
-    <p id="loadMsg">Cargando…</p>
+    <p id="loadMsg" data-i18n="Cargando…">Cargando…</p>
   </div>
 </div>
 
@@ -415,28 +447,29 @@ td.r,th.r{text-align:right}
   <div class="hud-top">
     <div class="hud-box clockbox">
       <div class="clock-row"><span id="hWx"></span><span class="clock" id="hClock">08:30</span></div>
-      <div class="sunbar" title="Luz que queda"><i id="hSun"></i></div>
+      <div class="sunbar" title="Luz que queda" data-i18n-attr="title:Luz que queda"><i id="hSun"></i></div>
       <div class="hud-meta" id="hMeta"></div>
-      <div class="compass"><svg viewBox="0 0 24 24" id="hArrow" aria-hidden="true"><path d="M12 2l6 18-6-4-6 4z" fill="currentColor"/></svg><span id="hCar">Coche</span></div>
+      <div class="compass"><svg viewBox="0 0 24 24" id="hArrow" aria-hidden="true"><path d="M12 2l6 18-6-4-6 4z" fill="currentColor"/></svg><span id="hCar" data-i18n="Coche">Coche</span></div>
     </div>
     <div class="hud-right">
-      <div class="hud-box" style="padding:5px"><canvas id="mini" width="336" height="252" title="Abrir mapa (M)"></canvas></div>
-      <button class="hud-box basketchip" id="hBasket" type="button"><span>Cesta</span><span class="num" id="hKg">0,00 kg</span><small id="hCount">vacía</small></button>
+      <div class="hud-box" style="padding:5px"><canvas id="mini" width="336" height="252" title="Abrir mapa (M)" data-i18n-attr="title:Abrir mapa (M)"></canvas></div>
+      <button class="hud-box basketchip" id="hBasket" type="button"><span data-i18n="Cesta">Cesta</span><span class="num" id="hKg">0,00 kg</span><small id="hCount" data-i18n="vacía">vacía</small></button>
     </div>
   </div>
-  <div class="zoombar"><button type="button" id="zIn" aria-label="Acercar" title="Acercar (+)">+</button><button type="button" id="zOut" aria-label="Alejar" title="Alejar (−)">−</button></div>
+  <div class="zoombar"><button type="button" id="zIn" aria-label="Acercar" title="Acercar (+)" data-i18n-attr="aria-label:Acercar;title:Acercar (+)">+</button><button type="button" id="zOut" aria-label="Alejar" title="Alejar (−)" data-i18n-attr="aria-label:Alejar;title:Alejar (−)">−</button></div>
   <div class="hud-bottom">
     <button class="prompt" id="prompt" type="button" hidden></button>
     <div class="touchrow" id="touchrow">
-      <button class="bigbtn" id="tSearch" type="button">Rastrear</button>
+      <button class="bigbtn" id="tSearch" type="button" data-i18n="Rastrear">Rastrear</button>
     </div>
     <div class="toolbar">
-      <button class="btn" id="bSearch" type="button"><kbd>Espacio</kbd> Rastrear</button>
-      <button class="btn" id="bGuide" type="button"><kbd>G</kbd> Guía</button>
-      <button class="btn" id="bBasket" type="button"><kbd>C</kbd> Cesta</button>
-      <button class="btn" id="bMap" type="button"><kbd>M</kbd> Mapa</button>
+      <button class="btn" id="bSearch" type="button" data-i18n="<kbd>Espacio</kbd> Rastrear"><kbd>Espacio</kbd> Rastrear</button>
+      <button class="btn" id="bGuide" type="button" data-i18n="<kbd>G</kbd> Guía"><kbd>G</kbd> Guía</button>
+      <button class="btn" id="bBasket" type="button" data-i18n="<kbd>C</kbd> Cesta"><kbd>C</kbd> Cesta</button>
+      <button class="btn" id="bMap" type="button" data-i18n="<kbd>M</kbd> Mapa"><kbd>M</kbd> Mapa</button>
       <button class="btn" id="bSound" type="button" aria-pressed="false">Sonido no</button>
-      <button class="btn" id="bPause" type="button"><kbd>Esc</kbd> Pausa</button>
+      <button class="btn" id="bMusic" type="button" aria-pressed="false">Música no</button>
+      <button class="btn" id="bPause" type="button" data-i18n="<kbd>Esc</kbd> Pausa"><kbd>Esc</kbd> Pausa</button>
     </div>
   </div>
 </div>
@@ -444,12 +477,13 @@ td.r,th.r{text-align:right}
 <div class="toast" id="toast" role="status" aria-live="polite" data-off="1"></div>
 
 <div class="overlay" id="mFind" hidden><div class="card" id="findCard" role="dialog" aria-modal="true" aria-labelledby="findTitle"></div></div>
-<div class="overlay" id="mGuide" hidden><div class="card" id="guideCard" role="dialog" aria-modal="true" aria-label="Guía de campo"></div></div>
-<div class="overlay" id="mBasket" hidden><div class="card" id="basketCard" role="dialog" aria-modal="true" aria-label="Cesta"></div></div>
-<div class="overlay" id="mMap" hidden><div class="card" id="mapCard" role="dialog" aria-modal="true" aria-label="Mapa"></div></div>
-<div class="overlay" id="mPause" hidden><div class="card" id="pauseCard" role="dialog" aria-modal="true" aria-label="Pausa" style="width:min(460px,100%)"></div></div>
-<div class="overlay" id="mEnd" hidden><div class="card" id="endCard" role="dialog" aria-modal="true" aria-label="Revisión de la cesta"></div></div>
+<div class="overlay" id="mGuide" hidden><div class="card" id="guideCard" role="dialog" aria-modal="true" aria-label="Guía de campo" data-i18n-attr="aria-label:Guía de campo"></div></div>
+<div class="overlay" id="mBasket" hidden><div class="card" id="basketCard" role="dialog" aria-modal="true" aria-label="Cesta" data-i18n-attr="aria-label:Cesta"></div></div>
+<div class="overlay" id="mMap" hidden><div class="card" id="mapCard" role="dialog" aria-modal="true" aria-label="Mapa" data-i18n-attr="aria-label:Mapa"></div></div>
+<div class="overlay" id="mPause" hidden><div class="card" id="pauseCard" role="dialog" aria-modal="true" aria-label="Pausa" data-i18n-attr="aria-label:Pausa" style="width:min(460px,100%)"></div></div>
+<div class="overlay" id="mEnd" hidden><div class="card" id="endCard" role="dialog" aria-modal="true" aria-label="Revisión de la cesta" data-i18n-attr="aria-label:Revisión de la cesta"></div></div>
 
+<script src="musica.js"></script>
 <script>
 (() => {
 'use strict';
@@ -481,13 +515,55 @@ function rgba(c, a) { const r = h2r(c); return `rgba(${r[0]},${r[1]},${r[2]},${a
 function mk(w, h) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; }
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const fmtKg = g => (g / 1000).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' kg';
-const fmtEur = e => e.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+const fmtKg = g => (g / 1000).toLocaleString(loc(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' kg';
+const fmtEur = e => e.toLocaleString(loc(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
 const fmtTime = m => { m = Math.max(0, Math.floor(m)); return String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } }
 };
+
+/* =========================================================
+   Idiomas (i18n)
+   El texto fuente está en castellano dentro del código. Cada idioma es un paquete
+   i18n/<lang>.js que se registra en window.SETERO_I18N[lang] = { ui: {...}, data: {...} }.
+   - ui: clave = texto castellano exacto (estilo gettext) → traducción. Se llama a t con un literal y,
+     si hace falta, un objeto de variables que sustituyen los {marcadores}.
+   - data: traducciones de los campos de texto de las tablas de datos (ver I18N_TABLES más abajo).
+   Flujo: editar el HTML → node tools/extract_i18n.js → traducir i18n/<lang>.json → node tools/build_i18n.js
+   ========================================================= */
+const LANGS = ['es', 'ca', 'en', 'eu', 'gl', 'fr', 'it', 'de', 'pl'];
+const LOCALES = { es: 'es-ES', ca: 'ca-ES', en: 'en-GB', eu: 'eu-ES', gl: 'gl-ES', fr: 'fr-FR', it: 'it-IT', de: 'de-DE', pl: 'pl-PL' };
+const pickLang = () => { const s = store.get('setero.lang', null); if (LANGS.includes(s)) return s; const n = String((navigator.language || 'es')).slice(0, 2).toLowerCase(); return LANGS.includes(n) ? n : 'es'; };
+let LANG = pickLang();
+let PACK = null; // paquete activo ({ ui, data }) o null en castellano
+const SELF_SCRIPT = document.currentScript; // para i18nSource()
+const STATIC_KEYS = (() => { const ks = []; document.querySelectorAll('[data-i18n]').forEach(el => ks.push(el.getAttribute('data-i18n'))); document.querySelectorAll('[data-i18n-attr]').forEach(el => el.getAttribute('data-i18n-attr').split(';').forEach(p => { const i = p.indexOf(':'); if (i > 0) ks.push(p.slice(i + 1)); })); return ks; })();
+const packOf = l => (window.SETERO_I18N && window.SETERO_I18N[l]) || null;
+/* t: (texto castellano literal, { var: valor }) → traducción del paquete activo o el propio texto.
+   Llamar siempre con un literal como primer argumento para que tools/extract_i18n.js lo encuentre. */
+function t(es, vars) { return translate(es, vars); }
+/* Igual que t, para claves que no son literales (solo los atributos data-i18n del HTML) */
+function translate(es, vars) {
+  let s = PACK && PACK.ui && typeof PACK.ui[es] === 'string' && PACK.ui[es] !== '' ? PACK.ui[es] : es;
+  if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+  return s;
+}
+/* Minúsculas para nombres dentro de frases (en alemán los sustantivos van en mayúscula) */
+const lc = s => (LANG === 'de' ? String(s) : String(s).toLowerCase());
+const loc = () => LOCALES[LANG] || 'es-ES';
+/* Carga el paquete con una etiqueta <script> (funciona por http y por file://). Si falla, castellano. */
+function loadLang(l, cb) {
+  if (!LANGS.includes(l)) l = 'es';
+  let done = false;
+  const fin = ok => { if (done) return; done = true; LANG = ok ? l : 'es'; PACK = ok && l !== 'es' ? packOf(l) : null; cb(); };
+  if (l === 'es') return fin(true);
+  if (packOf(l)) return fin(true);
+  const sc = document.createElement('script'); sc.src = `i18n/${l}.js`; sc.async = true;
+  sc.onload = () => fin(!!packOf(l)); sc.onerror = () => fin(false);
+  setTimeout(() => fin(!!packOf(l)), 4000);
+  document.head.appendChild(sc);
+}
 
 /* =========================================================
    Datos: árboles, suelos, escenarios, tiempo
@@ -883,7 +959,18 @@ const ARB = {
   chopo: { n: 'Chopo', ca: 'pollancre', sci: 'Populus nigra', foto: ['Kenraiz', 'CC BY-SA 3.0'], hoja: 'Triangular o romboidal, con un rabillo largo y aplanado que hace temblar las hojas con el viento.', corteza: 'Gris; lisa de joven y con grietas profundas de vieja.', fruto: 'Pelusa blanca como algodón a finales de primavera.', porte: 'Alto; las variedades de las alamedas son columnares.' },
   sauce: { n: 'Sauce blanco', ca: 'salze', sci: 'Salix alba', foto: ['MPF', 'CC BY-SA 3.0'], hoja: 'Estrecha y alargada como una lanza, plateada por debajo.', corteza: 'Gris, con grietas en forma de red.', fruto: 'Amentos y semillas algodonosas.', porte: 'Ramas largas y flexibles, a menudo colgantes, siempre cerca del agua.' },
 };
-function arbFotoHtml(k) { const a = ARB[k]; return `<figure class="foto"><div class="foto-main"><img src="arboles/${k}.jpg" alt="Fotografía de ${esc(a.n.toLowerCase())}" loading="lazy"></div><figcaption>Foto: ${esc(a.foto[0])} · ${esc(a.foto[1])} · <a href="https://commons.wikimedia.org/wiki/Category:${encodeURIComponent(a.sci.replace(/ /g, '_'))}" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>`; }
+/* Los créditos no se traducen, salvo estos textos genéricos */
+function creditTxt(s) {
+  switch (s) {
+    case 'Autor sin identificar': return t('Autor sin identificar');
+    case 'Dominio público': return t('Dominio público');
+    case 'Ver página del archivo': return t('Ver página del archivo');
+    case 'Uso libre con atribución': return t('Uso libre con atribución');
+    case 'Atribución': return t('Atribución');
+    default: return s;
+  }
+}
+function arbFotoHtml(k) { const a = ARB[k]; return `<figure class="foto"><div class="foto-main"><img src="arboles/${k}.jpg" alt="${esc(t('Fotografía de {arbol}', { arbol: lc(a.n) }))}" loading="lazy"></div><figcaption>${t('Foto:')} ${esc(creditTxt(a.foto[0]))} · ${esc(creditTxt(a.foto[1]))} · <a href="https://commons.wikimedia.org/wiki/Category:${encodeURIComponent(a.sci.replace(/ /g, '_'))}" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>`; }
 const SPI = {}; SP.forEach(s => SPI[s.id] = s);
 const FOTO_EXTRA = {"boletus_edulis":[["ReddishClover","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Boletus_edulis_IT.jpg"],["Tocekas","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Boletus_edulis2.jpg"]],"boletus_aereus":[["Emiliano Burzagli","Public domain","https://commons.wikimedia.org/wiki/File:Aereus.JPG"],["Björn S...","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Boletus_aereus_(29105181796).jpg"]],"boletus_pinophilus":[["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2008-11-05_Boletus_pinophilus_Pil%C3%A1t_%26_Dermek_27980_crop.jpg"]],"lactarius_deliciosus":[["2009-09-28_Lactarius_deliciosus.jpg: fur","CC BY 2.0","https://commons.wikimedia.org/wiki/File:2009-09-28_Lactarius_deliciosus_cropped.jpg"],["furtwangl from West Seattle","CC BY 2.0","https://commons.wikimedia.org/wiki/File:2009-09-28_Lactarius_deliciosus.jpg"]],"cantharellus_cibarius":[["Andreas Kunze","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:2007-07-14_Cantharellus_cibarius_cropped.jpg"],["Björn S...","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Botanical_Garden_Gothenburg_and_Angg%C3%A5rdsbergen_13.08.2017_Chanterelle_-_Cantharellus_cibarius_(37248583152).jpg"]],"craterellus_cornucopioides":[["Jean-Pol GRANDMONT","CC BY 3.0","https://commons.wikimedia.org/wiki/File:0_Craterellus_cornucopioides_-_Trompette_de_la_mort_(1).JPG"],["Jean-Pol GRANDMONT","CC BY 3.0","https://commons.wikimedia.org/wiki/File:0_Craterellus_cornucopioides_-_Trompette_de_la_mort_(2).JPG"]],"hydnum_repandum":[["Scott Darbey from Canada","CC BY 2.0","https://commons.wikimedia.org/wiki/File:%22Sweet_Tooth%22,_Dentinum_repandum_(10190099594).jpg"],["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2012-08-29_Hydnum_repandum_L_256175_crop.jpg"]],"amanita_caesarea":[["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2008-06-29_Amanita_caesarea_(Scop._-_Fr.)_Pers_37595.jpg"],["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2010-10-30_Amanita_caesarea_(Scop._-_Fr.)_Pers_119383.jpg"]],"calocybe_gambosa":[["Andreas Kunze","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2010-05-27_Calocybe_gambosa.jpg"]],"agaricus_campestris":[["Andreas Kunze","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2010-08-07_Agaricus_campestris_cropped.jpg"],["Ak ccm","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2010-08-07_Agaricus_campestris_gills.jpg"]],"macrolepiota_procera":[["Fredy.00","Public domain","https://commons.wikimedia.org/wiki/File:1_-_Macrolepiota_procera_(St%C5%AFl).JPG"]],"marasmius_oreades":[["Emőke Dénes","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:1_Gomba_L2.jpg"],["Emőke Dénes","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:1_Gomba_L5.jpg"]],"morchella_esculenta":[["Andreas Kunze","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2011-04-30_Morchella_esculenta.jpg"],["Achim Lammerts (Syntaxys)","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:2026-04-04_Z5-3750E_Achim-Lammerts_Morchella-esculenta.jpg"]],"pleurotus_ostreatus":[["Jac. Janssen from Baarlo lb, NL","CC BY 2.0","https://commons.wikimedia.org/wiki/File:20031108_Kessel_Paddestoelen_op_boomstronk_01_(9947425113).jpg"],["Jac. Janssen from Baarlo lb, NL","CC BY 2.0","https://commons.wikimedia.org/wiki/File:20031108_Kessel_Paddestoelen_op_boomstronk_02_(9947295865).jpg"]],"agrocybe_aegerita":[["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2010-10-22_Agrocybe_cylindrica_(DC_1815_-_Fr.)_Maire_1938_113767.jpg"],["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2010-10-22_Agrocybe_cylindrica_(DC_1815_-_Fr.)_Maire_1938_113768.jpg"]],"armillaria_mellea":[["Jac. Janssen from Baarlo lb, NL","CC BY 2.0","https://commons.wikimedia.org/wiki/File:20021102_Neer_Mussenberg_Paddenstoelen_06_(9929023436).jpg"]],"clitocybe_nebularis":[["Clitocybe Nebularis.JPG: Archenzo*deriva","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2008-11-22_Clitocybe_nebularis.jpg"],["Donar Reiskoffer","CC BY 3.0","https://commons.wikimedia.org/wiki/File:20111120_Drongengoedbos_(4).jpg"]],"coprinus_comatus":[["gailhampshire from Cradley, Malvern, U.K","CC BY 2.0","https://commons.wikimedia.org/wiki/File:%27Lawyers_Wig%27._Coprinus_comatus_-_Flickr_-_gailhampshire.jpg"],["User:Nino Barbieri","CC BY 2.5","https://commons.wikimedia.org/wiki/File:-_Coprinus_comatus_-.jpg"]],"suillus_luteus":[["Suillus_luteus_2.jpg: Jerzy Opioła","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2005-09-12_Suillus_luteus_cropped.jpg"]],"russula_cyanoxantha":[["Jean-Pol GRANDMONT","CC BY 3.0","https://commons.wikimedia.org/wiki/File:0_Russula_cyanoxantha_1.jpg"],["Jean-Pol GRANDMONT","CC BY 3.0","https://commons.wikimedia.org/wiki/File:0_Russula_cyanoxantha_2.jpg"]],"hygrophorus_marzuolus":[["Sporulator","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Hygrophorus_marzuolus_(1).jpg"],["Sporulator","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Hygrophorus_marzuolus_(2).jpg"]],"amanita_phalloides":[["Krzysztof Ślusarczyk (upload by Marek Śl","CC BY 3.0","https://commons.wikimedia.org/wiki/File:01_Amanita_phalloides_in_Zalas,_Poland.jpg"],["Krzysztof Ślusarczyk (upload by Marek Śl","CC BY 3.0","https://commons.wikimedia.org/wiki/File:02_Amanita_phalloides_in_Zalas,_Poland.jpg"]],"amanita_verna":[["Roberto Petruzzo","CC BY-SA 2.5","https://commons.wikimedia.org/wiki/File:100_6289.JPG"]],"amanita_muscaria":[["Alberto Cemborain","CC BY 3.0","https://commons.wikimedia.org/wiki/File:Amanita_muscaria_en_long%C3%A1s.jpg"],["Scott Darbey from Canada","CC BY 2.0","https://commons.wikimedia.org/wiki/File:%27Fly_Agaric%27,_Amanita_muscaria_var._muscaria.jpg"]],"amanita_pantherina":[["European_Panther.jpg: ccfarmer (Prst)","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2008-10_Amanita_pantherina_cropped.jpg"],["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2014-03-18_Amanita_pantherina_group_621833.jpg"]],"rubroboletus_satanas":[["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:1999-09-20_Boletus_satanas_Lenz_60561.jpg"]],"hypholoma_fasciculare":[["Scott Darbey from Canada","CC BY 2.0","https://commons.wikimedia.org/wiki/File:%22Sulpher_Tuft%22,_Naematoloma_fasciculare_(10118844846).jpg"],["Scott Darbey from Canada","CC BY 2.0","https://commons.wikimedia.org/wiki/File:%22Sulpher_Tuft%22,_Naematoloma_fasciculare_(9875911505).jpg"]],"entoloma_sinuatum":[["Entoloma_Sinuatum_1.JPG: Archenzo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2005-09-25_Entoloma_sinuatum_cropped.jpg"],["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2013-11-02_Entoloma_sinuatum_(Bull.)_P._Kumm_393808.jpg"]],"clitocybe_rivulosa":[["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2016-09-14_Clitocybe_rivulosa_(Pers.)_P._Kumm_688616.jpg"]],"gyromitra_esculenta":[["Giftlorchel.jpg: Lebrac","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2007-04-02_Gyromitra_esculenta_cropped.jpg"],["Scott Darbey from Canada","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Conifer_false_morel-_Gyromitra_esculenta_(7320510562).jpg"]],"inocybe_erubescens":[["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2008-11-05_Inocybe_erubescens_A._Blytt_50957.jpg"]],"lepiota_brunneoincarnata":[["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2015-10-11_Lepiota_brunneoincarnata_Chodat_%26_C._Mart%C3%ADn_564314.jpg"]],"lactarius_sanguifluus":[["Lactarius_sanguifluus_64507.jpg: Irene A","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2009-11-12_Lactarius_sanguifluus_64507_crop.jpg"],["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2011-11-30_Lactarius_sanguifluus_(Paulet)_Fr_186487.jpg"]],"boletus_reticulatus":[["BoletusAestivalis.JPG: Archenzo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2006-10-07_Boletus_aestivalis_cropped.jpg"],["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2012-08-26_Boletus_reticulatus_Schaeff_254757.jpg"]],"amanita_rubescens":[["Ralf Roletschek (talk) - Fahrradtechnik ","GFDL 1.2","https://commons.wikimedia.org/wiki/File:2010-09-07-pilze-by-RalfR-14.jpg"]],"russula_virescens":[["Danel Solabarrieta","CC BY-SA 2.5","https://commons.wikimedia.org/wiki/File:1476430841_76f14400e8_b.jpg"],["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2015-08-18_Russula_virescens_(Schaeff.)_Fr_570170.jpg"]],"lepista_nuda":[["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2002-12-28_Clitocybe_nuda_(Fr.)_H.E._Bigelow_%26_A.H._Sm_289.jpg"]],"fistulina_hepatica":[["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2008-05-30_Fistulina_hepatica_(Schaeff.)_With_13737_crop.jpg"]],"cortinarius_orellanus":[["Michaelll","CC BY-SA 2.5","https://commons.wikimedia.org/"],["Andreas Kunze","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2013-10-16_Cortinarius_orellanus_1b.jpg"]],"galerina_marginata":[["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2008-11-04_Galerina_marginata_(Batsch)_K%C3%BChner_27991.jpg"]],"lycoperdon_perlatum":[["Tocekas","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Lycoperdon_perlatum1.jpg"]],"scleroderma_citrinum":[["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2009-09-03_Scleroderma_citrinum_Pers_55647_crop.jpg"]],"craterellus_lutescens":[["Scott Darbey from Canada","CC BY 2.0","https://commons.wikimedia.org/wiki/File:%22Yellow-footed_Chanterelle%22,_Cantharellus_xanthopus_(10247558596).jpg"]],"sparassis_crispa":[["Scott Darbey from Canada","CC BY 2.0","https://commons.wikimedia.org/wiki/File:%27Rooting_Cauliflower_Mushroom%27,_Sparassis_radicata_(10495968025).jpg"],["Gerda Arendt","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Cauliflower_fungus,_Ehrenbach.jpg"]],"laetiporus_sulphureus":[["Chicken_of_the_Woods.jpg: User:Shizhao/FlickrLickr1\nderivati","CC BY 2.0","https://commons.wikimedia.org/wiki/File:2007-06-27_Laetiporus_sulphureus_crop.jpg"],["Natur og Miljø","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Bilde_4-foto-Linda-Myhre-Fylkesmannen.jpg"]],"clathrus_ruber":[["Christian Le Minoux","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Champignon_jardin_01.jpg"],["Pierre Bona","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Clathre_rouge.jpg"]],"hericium_erinaceus":[["This image was created by user Christine Braaten (wintersbef","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2012-10-03_Hericium_erinaceus_(Bull.)_Pers_268392.jpg"],["This image was created by user Christine Braaten (wintersbef","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2012-10-02_Hericium_erinaceus_(Bull.)_Pers_268395_crop.jpg"]],"tricholoma_equestre":[["Thomas Pruß","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Gruenling02.jpg"]],"russula_emetica":[["Bëhnn3153","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:20170810_150417_Russula_Emetica.jpg"],["RomkeHoekstra","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Braaktuolle_((Russula_emetica).jpg"]],"paxillus_involutus":[["Achim Lammerts (Syntaxys)","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:2025-10-18_D500-1105_Achim-Lammerts_Paxillus-involutus.jpg"],["Gouwenaar","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:20201015_gewone_krulzoom2.jpeg"]],"trametes_versicolor":[["A.BourgeoisP","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:2015-11_-_Terril_Sainte-Pauline_-_22.JPG"],["AnRo0002","CC0","https://commons.wikimedia.org/wiki/File:20130803Trametes_versicolor.jpg"]],"calvatia_gigantea":[["Oberator","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:1_Euro-M%C3%BCnze_auf_Riesenbovist.JPG"],["AnRo0002","CC0","https://commons.wikimedia.org/wiki/File:20120629Calvatia_gigantea5.jpg"]],"helvella_crispa":[["Herbstlorchel-Helvella_crispa.jpg: H. Krisp\nderivative work:","CC BY 3.0","https://commons.wikimedia.org/wiki/File:2011-11-06_Helvella_crispa_crop.jpg"],["Jean-Pol GRANDMONT","CC BY 3.0","https://commons.wikimedia.org/wiki/File:0_Helvella_crispa_-_Havr%C3%A9_(5).JPG"]],"auricularia_auricula":[["Björn S...","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Auricularia_auricula-judae_(24357811648).jpg"],["Rudolphous","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:20180113_Leeuwenhorstbos_-_Echt_judasoor_(Auricularia_auricula-judae)_v2.jpg"]],"hygrophorus_latitabundus":[["Paffka","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Hygrophorus_latitabundus2.JPG"],["Holger Krisp","CC BY 4.0","https://commons.wikimedia.org/wiki/File:Gro%C3%9Fe_Kiefern-Schneckling_Hygrophorus_latitabundus.jpg"]],"imleria_badia":[["Jean-Pol GRANDMONT","CC BY 3.0","https://commons.wikimedia.org/wiki/File:Boletus_badius_JPG1.jpg"],["Ude","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Boletus_badius_stem.jpg"]],"mycena_pura":[["Dr. Hans-Günter Wagner","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Agaricales_(30054540456).jpg"],["Thomas Pruß","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:JPGRettichhelmling_(1).jpg"]],"clitocybe_odora":[["Dendrofil","CC0","https://commons.wikimedia.org/wiki/File:2014-%C5%99%C3%ADjen_25.JPG"],["Claude PAGE","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Clitocybe_odora_(2009-09-23).jpg"]],"omphalotus_olearius":[["Epitalon","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Clitocybe_trompeur.jpg"],["liz west","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Jack_o_lantern_mushrooms.jpg"]],"tylopilus_felleus":[["Ryan Hodnett","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Bitter_Bolete_(Tylopilus_felleus)_-_Oslo,_Norway_2020-08-24_(01).jpg"],["Gouwenaar","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:20201015_bittere_boleet.jpeg"]],"pleurotus_eryngii":[["Paulu","CC0","https://commons.wikimedia.org/wiki/File:Pleurotus_ferulae1.jpg"]],"lactarius_torminosus":[["Adrien BENOIT à la GUILLAUME","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Lactarius_pubescens_versus_Lactarius_torminosus_(Haute-Loire,_France)_01.jpg"],["Adrien BENOIT à la GUILLAUME","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Lactarius_deliciosus_versus_Lactarius_pubescens_versus_Lactarius_torminosus_(Haute-Loire,_France)_01.jpg"]],"tricholoma_terreum":[["Pere Orga Esteve","CC BY 4.0","https://commons.wikimedia.org/wiki/File:Fredolics_-_Santa_Perp%C3%A8tua_de_Gai%C3%A0_-_2.jpg"],["H. Krisp","CC BY 3.0","https://commons.wikimedia.org/wiki/File:Erd-Ritterling_Tricholoma_terreum_(cropped).jpg"]]};
 function fotoList(id) {
@@ -893,16 +980,16 @@ function fotoList(id) {
   return out;
 }
 function fotoHtml(id, withCredit = true) {
-  const list = fotoList(id); if (!list.length) return '<p class="empty">No hay foto de esta especie.</p>';
-  const cap = p => `Foto: ${esc(p.autor)} · ${esc(p.lic)} · <a href="${esc(p.url)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
-  return `<figure class="foto" data-fotos='${esc(JSON.stringify(list))}'><div class="foto-main"><img src="${list[0].src}" alt="Fotografía real" loading="lazy"></div>${list.length > 1 ? `<div class="foto-th">${list.map((p, k) => `<button type="button" class="th" data-k="${k}" aria-pressed="${k === 0}" aria-label="Foto ${k + 1}"><img src="${p.src}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}${withCredit ? `<figcaption>${cap(list[0])}</figcaption>` : ''}</figure>`;
+  const list = fotoList(id); if (!list.length) return `<p class="empty">${t('No hay foto de esta especie.')}</p>`;
+  const cap = p => `${t('Foto:')} ${esc(creditTxt(p.autor))} · ${esc(creditTxt(p.lic))} · <a href="${esc(p.url)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
+  return `<figure class="foto" data-fotos='${esc(JSON.stringify(list))}'><div class="foto-main"><img src="${list[0].src}" alt="${esc(t('Fotografía real'))}" loading="lazy"></div>${list.length > 1 ? `<div class="foto-th">${list.map((p, k) => `<button type="button" class="th" data-k="${k}" aria-pressed="${k === 0}" aria-label="${esc(t('Foto {n}', { n: k + 1 }))}"><img src="${p.src}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}${withCredit ? `<figcaption>${cap(list[0])}</figcaption>` : ''}</figure>`;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('.foto .th'); if (!b) return;
   const fig = b.closest('.foto'), list = JSON.parse(fig.dataset.fotos), p = list[+b.dataset.k], img = fig.querySelector('.foto-main img');
   img.classList.remove('swap'); void img.offsetWidth; img.classList.add('swap'); img.src = p.src;
   fig.querySelectorAll('.th').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-  const fc = fig.querySelector('figcaption'); if (fc) fc.innerHTML = `Foto: ${esc(p.autor)} · ${esc(p.lic)} · <a href="${esc(p.url)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
+  const fc = fig.querySelector('figcaption'); if (fc) fc.innerHTML = `${t('Foto:')} ${esc(creditTxt(p.autor))} · ${esc(creditTxt(p.lic))} · <a href="${esc(p.url)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
 });
 const isEd = sp => ED[sp.ed].ok;
 
@@ -2048,6 +2135,7 @@ function regen(full) {
    El suelo, las texturas y los árboles se preparan una sola vez al pulsar «Salir al monte». */
 let menuWorldKey = '';
 function menuChanged() {
+  if (window.SeteroMusic) SeteroMusic.mood({ menu: true, season: cfg.season, weather: cfg.weather, night: 0 });
   const k = cfg.esc + '|' + cfg.seed;
   if (!world || menuWorldKey !== k) { world = genWorld(cfg); ground = null; menuWorldKey = k; }
   world.setas = spawnSetas(world, cfg);
@@ -2476,6 +2564,7 @@ function update(dt) {
   if (tick > 0.25) { tick = 0; slowUpdate(); }
 }
 function slowUpdate() {
+  if (window.SeteroMusic) { const ss = SUNSET[cfg.season]; SeteroMusic.mood({ menu: false, season: cfg.season, weather: cfg.weather, night: smooth(ss - 50, ss + 30, game.time) }); }
   const W = world.W, H = world.H, r = Math.min(visionTiles(), 7), r2 = r * r;
   for (let y = Math.max(0, Math.floor(P.y - r)); y <= Math.min(H - 1, Math.ceil(P.y + r)); y++) for (let x = Math.max(0, Math.floor(P.x - r)); x <= Math.min(W - 1, Math.ceil(P.x + r)); x++) {
     const i = y * W + x; if (world.explored[i]) continue; const dx = x + 0.5 - P.x, dy = y + 0.5 - P.y; if (dx * dx + dy * dy <= r2) { world.explored[i] = 1; fogG.clearRect(x, y, 1, 1); }
@@ -2486,13 +2575,13 @@ function slowUpdate() {
   else { const gt = world.ground[gi]; if (gt === G.PASTO || gt === G.HIERBA) hk = 'prado'; else if (gt === G.BREZO) hk = 'brezo'; else if (gt === G.MUSGO) hk = 'musgo'; else if (world.dWater[gi] < world.sw / 2 + 2) hk = 'agua'; }
   if (hk && !game.hints.has(hk)) {
     game.hints.add(hk);
-    const H2 = { prado: 'Prado abierto: busca anillos de hierba más verde. Ahí salen senderuelas, champiñones y, en primavera, perrechicos.', brezo: 'Brezal: suelo pobre y seco. Los parasoles prefieren los bordes entre el brezo y el bosque.', musgo: 'Musgo: guarda la humedad. Rebozuelos y trompetas lo adoran; mira con calma.', agua: 'Orilla del agua: suelo húmedo. En primavera, colmenillas; en los troncos, setas de chopo y de ostra.' };
-    toast(TREES[hk] ? `<b>${esc(ARB[hk].n)}</b> (${esc(ARB[hk].ca)}). ${esc(TREES[hk].hint)} <br><span style="color:var(--liquen)">Acércate a su tronco y pulsa «Ver árbol» para ver fotos y cómo reconocerlo.</span>` : H2[hk]);
+    const H2 = { prado: t('Prado abierto: busca anillos de hierba más verde. Ahí salen senderuelas, champiñones y, en primavera, perrechicos.'), brezo: t('Brezal: suelo pobre y seco. Los parasoles prefieren los bordes entre el brezo y el bosque.'), musgo: t('Musgo: guarda la humedad. Rebozuelos y trompetas lo adoran; mira con calma.'), agua: t('Orilla del agua: suelo húmedo. En primavera, colmenillas; en los troncos, setas de chopo y de ostra.') };
+    toast(TREES[hk] ? `<b>${esc(ARB[hk].n)}</b>${regionalParen('ARB', hk, false)}. ${esc(TREES[hk].hint)} <br><span style="color:var(--liquen)">${t('Acércate a su tronco y pulsa «Ver árbol» para ver fotos y cómo reconocerlo.')}</span>` : H2[hk]);
   }
   const ss = SUNSET[cfg.season];
-  if (game.time > ss - 60 && !game.warn1) { game.warn1 = true; toast('<b>Queda una hora de luz.</b> Ve pensando en volver al coche.'); }
-  if (game.time > ss && !game.warn2) { game.warn2 = true; toast('<b>Se ha puesto el sol.</b> Vuelve al coche antes de que sea noche cerrada.'); }
-  if (game.time > ss + 55 && !game.over) { game.late = true; toast('Se ha hecho de noche. Vuelves al coche guiándote con el móvil.'); endDay(); return; }
+  if (game.time > ss - 60 && !game.warn1) { game.warn1 = true; toast(t('<b>Queda una hora de luz.</b> Ve pensando en volver al coche.')); }
+  if (game.time > ss && !game.warn2) { game.warn2 = true; toast(t('<b>Se ha puesto el sol.</b> Vuelve al coche antes de que sea noche cerrada.')); }
+  if (game.time > ss + 55 && !game.over) { game.late = true; toast(t('Se ha hecho de noche. Vuelves al coche guiándote con el móvil.')); endDay(); return; }
   updateHud(); drawMini();
 }
 /* Rastreo: el personaje se agacha y barre con el bastón; una onda recorre el suelo y cada seta
@@ -2524,20 +2613,20 @@ function updateScan(dt) {
   for (const l of scan.leaves) { l.life -= dt; l.x += l.vx * dt; l.y += l.vy * dt; l.vz -= 90 * dt; l.z = Math.max(0, l.z + l.vz * dt); if (l.z === 0) { l.vx *= 0.9; l.vy *= 0.9; } l.r += l.vr * dt; }
   if (!scan.done && scan.t >= SCAN_DUR) {
     scan.done = true;
-    if (scan.found) toast(`Rastreas el suelo con el bastón: <b>${scan.found} ${scan.found === 1 ? 'seta escondida' : 'setas escondidas'}</b>.`);
-    else if (scan.seen) toast('Nada escondido aquí, pero hay setas a la vista cerca de ti.');
+    if (scan.found) toast(scan.found === 1 ? t('Rastreas el suelo con el bastón: <b>1 seta escondida</b>.') : t('Rastreas el suelo con el bastón: <b>{n} setas escondidas</b>.', { n: scan.found }));
+    else if (scan.seen) toast(t('Nada escondido aquí, pero hay setas a la vista cerca de ti.'));
     else {
       Snd.scanNothing();
       // flecha hacia la seta más cercana sin coger (si hay alguna razonablemente cerca)
       let best = null, bd = 16; for (const st of world.setas) { if (st.picked) continue; const d = Math.hypot(st.x - P.x, st.y - P.y); if (d < bd) { bd = d; best = st; } }
       if (best) scan.hint = { a: Math.atan2(best.y - P.y, best.x - P.x), d: bd };
-      toast(best ? `Nada por aquí. Hueles a seta hacia <b>${dirName(scan.hint.a)}</b>, a unos ${Math.round(bd * METROS_TILE / 5) * 5} m.` : (scan.nearTree ? 'Nada por aquí. Prueba bajo otros árboles o donde haya musgo.' : 'Nada por aquí. Lejos de los árboles solo salen especies de prado.'));
+      toast(best ? t('Nada por aquí. Hueles a seta hacia <b>{dir}</b>, a unos {m} m.', { dir: dirName(scan.hint.a), m: Math.round(bd * METROS_TILE / 5) * 5 }) : (scan.nearTree ? t('Nada por aquí. Prueba bajo otros árboles o donde haya musgo.') : t('Nada por aquí. Lejos de los árboles solo salen especies de prado.')));
     }
     updateHud();
   }
   if (scan.t > SCAN_DUR + (scan.hint ? 3.2 : 0.9)) scan = null;
 }
-function dirName(a) { const k = Math.round(((a + TAU) % TAU) / (TAU / 8)) % 8; return ['el este', 'el sureste', 'el sur', 'el suroeste', 'el oeste', 'el noroeste', 'el norte', 'el noreste'][k]; }
+function dirName(a) { const k = Math.round(((a + TAU) % TAU) / (TAU / 8)) % 8; return [t('el este'), t('el sureste'), t('el sur'), t('el suroeste'), t('el oeste'), t('el noroeste'), t('el norte'), t('el noreste')][k]; }
 /* Dibujo del rastreo sobre el suelo (debajo de árboles y setas) */
 function drawScanGround(t) {
   if (!scan) return;
@@ -2603,7 +2692,7 @@ function onPointer(e) {
   const [wxp, wyp] = screenToWorld(e.clientX, e.clientY);
   let best = null, bd = 0.75;
   for (const s of world.setas) { if (!visibleSeta(s)) continue; const d = Math.hypot(s.x - wxp, (s.y - (s.elev || 0) / TILE - 0.3) - wyp); if (d < bd) { bd = d; best = s; } }
-  if (best) { if (Math.hypot(best.x - P.x, best.y - P.y) < REACH) { openFind(best); return; } const p = findPath(Math.floor(best.x), Math.floor(best.y)); if (p) { P.path = p; P.pending = best; } else toast('No encuentras paso hasta esa seta.'); return; }
+  if (best) { if (Math.hypot(best.x - P.x, best.y - P.y) < REACH) { openFind(best); return; } const p = findPath(Math.floor(best.x), Math.floor(best.y)); if (p) { P.path = p; P.pending = best; } else toast(t('No encuentras paso hasta esa seta.')); return; }
   if (Math.hypot(wxp - world.car.x, wyp - world.car.y) < 1.8) { if (nearCar()) askEnd(); else { const p = findPath(Math.floor(world.car.x + 2), Math.floor(world.car.y + 1)); if (p) { P.path = p; P.pendingCar = true; } } return; }
   const p = findPath(Math.floor(wxp), Math.floor(wyp)); if (p) { P.path = p; P.pending = null; P.pendingCar = false; }
 }
@@ -2696,7 +2785,8 @@ const Snd = {
 };
 setInterval(() => Snd.ambient(), 2800);
 // clic suave en todos los botones
-document.addEventListener('click', e => { if (e.target.closest && e.target.closest('button')) { Snd.unlock(); Snd.click(); } }, true);
+document.addEventListener('click', e => { if (window.SeteroMusic) SeteroMusic.unlock(); if (e.target.closest && e.target.closest('button')) { Snd.unlock(); Snd.click(); } }, true);
+document.addEventListener('keydown', () => { if (window.SeteroMusic) SeteroMusic.unlock(); }, { capture: true, once: true });
 
 /* =========================================================
    Interfaz: menú y pronóstico
@@ -2730,21 +2820,21 @@ function buildMenu() {
   const ss = $('segSeason'); ss.innerHTML = '';
   for (const k of SEASONS) { const b = document.createElement('button'); b.type = 'button'; b.dataset.v = k; b.textContent = SEASON_N[k]; b.onclick = () => { cfg.season = k; cfg.temp = clamp(SEASON_T[k] + SCEN[cfg.esc].tOff, -4, 32); if (!WEATHER_OK[k].includes(cfg.weather)) cfg.weather = 'sol'; syncMenu(); menuChanged(); }; ss.appendChild(b); }
   const sw = $('segWeather'); sw.innerHTML = '';
-  for (const k in WEATHER) { const b = document.createElement('button'); b.type = 'button'; b.dataset.v = k; b.innerHTML = WICON[k] + '<span>' + WEATHER[k].n + '</span>'; b.onclick = () => { cfg.weather = k; if (k === 'nieve') cfg.temp = Math.min(cfg.temp, 2); if (k === 'helada') cfg.temp = Math.min(cfg.temp, 5); syncMenu(); menuChanged(); }; sw.appendChild(b); }
+  for (const k in WEATHER) { const b = document.createElement('button'); b.type = 'button'; b.dataset.v = k; b.innerHTML = WICON[k] + '<span>' + esc(WEATHER[k].n) + '</span>'; b.onclick = () => { cfg.weather = k; if (k === 'nieve') cfg.temp = Math.min(cfg.temp, 2); if (k === 'helada') cfg.temp = Math.min(cfg.temp, 5); syncMenu(); menuChanged(); }; sw.appendChild(b); }
   for (const b of $('segMode').children) b.onclick = () => { cfg.mode = b.dataset.v; syncMenu(); };
   const pl = $('pjList'); pl.innerHTML = PJS.map(p => `<button type="button" class="pj" data-v="${p.id}" aria-label="${esc(p.n)}: ${esc(p.d)}"><img src="gfx/personaje/${p.id}_frente_0.webp" alt="">${esc(p.n)}</button>`).join('');
   for (const b of pl.children) b.onclick = () => { cfg.pj = b.dataset.v; store.set('setero.pj', cfg.pj); syncMenu(); ensureAssets(cfg, () => {}); };
   let deb = 0;
   const onSlide = () => { cfg.rain = +$('inRain').value; cfg.days = +$('inDays').value; cfg.temp = +$('inTemp').value; syncOutputs(); clearTimeout(deb); deb = setTimeout(menuChanged, 120); };
-  ['inRain', 'inDays', 'inTemp'].forEach(id => $(id).addEventListener('input', onSlide));
+  ['inRain', 'inDays', 'inTemp'].forEach(id => { $(id).oninput = onSlide; });
   $('bRandom').onclick = randomDay;
-  $('bNewMap').onclick = () => { cfg.seed = (Math.random() * 1e9) | 0; menuChanged(); toast('Otro monte: el mapa será distinto, con las mismas condiciones.'); };
+  $('bNewMap').onclick = () => { cfg.seed = (Math.random() * 1e9) | 0; menuChanged(); toast(t('Otro monte: el mapa será distinto, con las mismas condiciones.')); };
   $('bStart').onclick = startGame;
   $('bGuideMenu').onclick = () => openGuide();
   const lg = $('logo'); setaPortrait(lg, SPI.boletus_edulis, 'adulta', { bg1: '#2b4231', bg2: '#1d2e22', ground: '#4a3d2c' });
 }
 function syncOutputs() {
-  $('oRain').textContent = cfg.rain + ' l/m²'; $('oDays').textContent = cfg.days === 0 ? 'hoy' : cfg.days === 1 ? '1 día' : cfg.days + ' días'; $('oTemp').textContent = cfg.temp + ' °C';
+  $('oRain').textContent = cfg.rain + ' l/m²'; $('oDays').textContent = cfg.days === 0 ? t('hoy') : cfg.days === 1 ? t('1 día') : t('{n} días', { n: cfg.days }); $('oTemp').textContent = cfg.temp + ' °C';
 }
 function syncMenu() {
   for (const b of $('scenList').children) { b.setAttribute('aria-pressed', String(b.dataset.v === cfg.esc)); drawScenThumb(b.querySelector('canvas'), b.dataset.v); }
@@ -2753,7 +2843,7 @@ function syncMenu() {
   for (const b of $('segMode').children) b.setAttribute('aria-pressed', String(b.dataset.v === cfg.mode));
   for (const b of $('pjList').children) b.setAttribute('aria-pressed', String(b.dataset.v === cfg.pj));
   { const p = PJS.find(x => x.id === cfg.pj) || PJS[0]; $('pjName').textContent = p.d; }
-  $('modeHelp').textContent = cfg.mode === 'aprendiz' ? 'Al identificar una seta sabrás en el momento si has acertado. Las especies que ya conoces se reconocen solas.' : 'Nadie te corrige hasta que el micólogo revisa la cesta al final. Los aciertos puntúan más.';
+  $('modeHelp').textContent = cfg.mode === 'aprendiz' ? t('Al identificar una seta sabrás en el momento si has acertado. Las especies que ya conoces se reconocen solas.') : t('Nadie te corrige hasta que el micólogo revisa la cesta al final. Los aciertos puntúan más.');
   $('scenLugar').textContent = SCEN[cfg.esc].lugar;
   $('inRain').value = cfg.rain; $('inDays').value = cfg.days; $('inTemp').value = cfg.temp; syncOutputs();
 }
@@ -2766,11 +2856,11 @@ function randomDay() {
 }
 function factorRows() {
   const rows = [], R0 = cfg.rain, D = cfg.days, T = cfg.temp;
-  rows.push(R0 < 10 ? ['mal', 'Muy seco', `${R0} l/m²: el micelio no tiene agua para fructificar.`] : R0 < 25 ? ['regular', 'Poca lluvia', `${R0} l/m²: saldrán pocas y en zonas húmedas.`] : R0 <= 100 ? ['bien', 'Lluvia suficiente', `${R0} l/m² en dos semanas: el suelo está empapado.`] : ['regular', 'Demasiada agua', `${R0} l/m²: algunas setas se pudren antes de crecer.`]);
-  rows.push(D <= 2 ? ['regular', 'Acaba de llover', 'Las setas tardan casi una semana en salir tras la lluvia.'] : D <= 5 ? ['regular', 'Empiezan a salir', `Hace ${D} días que llovió: hay muchos botones pequeños.`] : D <= 14 ? ['bien', 'Plena salida', `Hace ${D} días que llovió: es el mejor momento.`] : D <= 21 ? ['regular', 'Final de la salida', `Hace ${D} días que llovió: muchas estarán pasadas.`] : ['mal', 'Hace mucho que no llueve', `${D} días sin lluvia: el suelo se ha secado.`]);
-  rows.push(T < 3 ? ['mal', 'Frío', `${T} °C: casi todo parado, salvo las setas de invierno.`] : T < 8 ? ['regular', 'Fresco', `${T} °C: setas tardías como la pardilla y la lengua de gato.`] : T <= 19 ? ['bien', 'Templado', `${T} °C: buena temperatura para la mayoría de especies.`] : T <= 25 ? ['regular', 'Cálido', `${T} °C: bien para boletus negro y oronja; mal para el resto.`] : ['mal', 'Calor', `${T} °C: el suelo se seca y casi nada fructifica.`]);
+  rows.push(R0 < 10 ? ['mal', t('Muy seco'), t('{r} l/m²: el micelio no tiene agua para fructificar.', { r: R0 })] : R0 < 25 ? ['regular', t('Poca lluvia'), t('{r} l/m²: saldrán pocas y en zonas húmedas.', { r: R0 })] : R0 <= 100 ? ['bien', t('Lluvia suficiente'), t('{r} l/m² en dos semanas: el suelo está empapado.', { r: R0 })] : ['regular', t('Demasiada agua'), t('{r} l/m²: algunas setas se pudren antes de crecer.', { r: R0 })]);
+  rows.push(D <= 2 ? ['regular', t('Acaba de llover'), t('Las setas tardan casi una semana en salir tras la lluvia.')] : D <= 5 ? ['regular', t('Empiezan a salir'), t('Hace {d} días que llovió: hay muchos botones pequeños.', { d: D })] : D <= 14 ? ['bien', t('Plena salida'), t('Hace {d} días que llovió: es el mejor momento.', { d: D })] : D <= 21 ? ['regular', t('Final de la salida'), t('Hace {d} días que llovió: muchas estarán pasadas.', { d: D })] : ['mal', t('Hace mucho que no llueve'), t('{d} días sin lluvia: el suelo se ha secado.', { d: D })]);
+  rows.push(T < 3 ? ['mal', t('Frío'), t('{t} °C: casi todo parado, salvo las setas de invierno.', { t: T })] : T < 8 ? ['regular', t('Fresco'), t('{t} °C: setas tardías como la pardilla y la lengua de gato.', { t: T })] : T <= 19 ? ['bien', t('Templado'), t('{t} °C: buena temperatura para la mayoría de especies.', { t: T })] : T <= 25 ? ['regular', t('Cálido'), t('{t} °C: bien para boletus negro y oronja; mal para el resto.', { t: T })] : ['mal', t('Calor'), t('{t} °C: el suelo se seca y casi nada fructifica.', { t: T })]);
   const wx = WEATHER[cfg.weather];
-  rows.push(cfg.weather === 'niebla' ? ['regular', 'Niebla hoy', 'Verás poco hasta media mañana, cuando levante.'] : cfg.weather === 'tormenta' ? ['mal', 'Tormenta hoy', 'Andarás más lento y verás menos. Hay relámpagos.'] : cfg.weather === 'helada' ? ['regular', 'Helada hoy', 'Muchas setas estarán dañadas por el frío y valdrán menos.'] : cfg.weather === 'nieve' ? ['mal', 'Nieve hoy', 'El suelo está cubierto: busca bultos bajo los árboles.'] : cfg.weather === 'llovizna' ? ['bien', 'Llovizna hoy', 'Andarás algo más lento, pero las setas lucen frescas.'] : ['bien', wx.n + ' hoy', 'Buena visibilidad para buscar.']);
+  rows.push(cfg.weather === 'niebla' ? ['regular', t('Niebla hoy'), t('Verás poco hasta media mañana, cuando levante.')] : cfg.weather === 'tormenta' ? ['mal', t('Tormenta hoy'), t('Andarás más lento y verás menos. Hay relámpagos.')] : cfg.weather === 'helada' ? ['regular', t('Helada hoy'), t('Muchas setas estarán dañadas por el frío y valdrán menos.')] : cfg.weather === 'nieve' ? ['mal', t('Nieve hoy'), t('El suelo está cubierto: busca bultos bajo los árboles.')] : cfg.weather === 'llovizna' ? ['bien', t('Llovizna hoy'), t('Andarás algo más lento, pero las setas lucen frescas.')] : ['bien', t('{tiempo} hoy', { tiempo: wx.n }), t('Buena visibilidad para buscar.')]);
   return rows;
 }
 function updateForecast() {
@@ -2778,18 +2868,18 @@ function updateForecast() {
   const counts = {}; let ed = 0, tox = 0, kg = 0;
   for (const s of world.setas) { counts[s.sp.id] = (counts[s.sp.id] || 0) + 1; if (isEd(s.sp)) { ed++; kg += s.peso; } else tox++; }
   const idx = clamp(Math.round(Math.sqrt(ed / 260) * 100), 0, 100);
-  const label = ed === 0 ? 'Jornada en blanco' : ed < 15 ? 'Jornada escasa' : ed < 50 ? 'Jornada regular' : ed < 120 ? 'Buena jornada' : 'Jornada excelente';
-  const rows = factorRows().map(([k, t, d]) => `<div class="factor"><span class="pill ${k === 'bien' ? 'ok' : k === 'regular' ? 'cuidado' : 'toxica'}">${esc(t)}</span><span>${esc(d)}</span></div>`).join('');
+  const label = ed === 0 ? t('Jornada en blanco') : ed < 15 ? t('Jornada escasa') : ed < 50 ? t('Jornada regular') : ed < 120 ? t('Buena jornada') : t('Jornada excelente');
+  const rows = factorRows().map(([k, lbl, d]) => `<div class="factor"><span class="pill ${k === 'bien' ? 'ok' : k === 'regular' ? 'cuidado' : 'toxica'}">${esc(lbl)}</span><span>${esc(d)}</span></div>`).join('');
   const list = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 8);
   const max = list.length ? list[0][1] : 1;
-  const habTxt = sp => sp.hab === 'prado' ? 'prado' : sp.hab === 'borde' ? 'borde del bosque' : sp.hab === 'madera' ? 'madera muerta' : (sp.trees.filter(t => SCEN[cfg.esc].trees[t]).map(t => TREES[t].n)[0] || sp.trees[0]);
-  const sl = list.map(([id, n]) => { const sp = SPI[id], cls = ED[sp.ed].cls; const word = n >= max * 0.66 ? 'muchas' : n >= max * 0.3 ? 'algunas' : 'pocas'; return `<div class="sprow"><span class="nm">${esc(sp.n)} <em>· ${esc(habTxt(sp))} · ${word}${cls !== 'ok' ? ' · ' + ED[sp.ed].t.toLowerCase() : ''}</em></span><span class="bar"><i class="${cls}" style="width:${Math.max(8, n / max * 100)}%"></i></span></div>`; }).join('');
-  $('forecast').innerHTML = `<div class="fc-head"><div><span class="eyebrow">Pronóstico micológico</span><h3>${label}</h3></div><span class="num">${ed} comestibles<br>${tox} tóxicas</span></div>
-    <div class="meter" role="img" aria-label="Índice ${idx} sobre 100"><i style="width:${idx}%"></i></div>
+  const habTxt = sp => sp.hab === 'prado' ? t('prado') : sp.hab === 'borde' ? t('borde del bosque') : sp.hab === 'madera' ? t('madera muerta') : (sp.trees.filter(tr => SCEN[cfg.esc].trees[tr]).map(tr => TREES[tr].n)[0] || sp.trees[0]);
+  const sl = list.map(([id, n]) => { const sp = SPI[id], cls = ED[sp.ed].cls; const word = n >= max * 0.66 ? t('muchas') : n >= max * 0.3 ? t('algunas') : t('pocas'); return `<div class="sprow"><span class="nm">${esc(sp.n)} <em>· ${esc(habTxt(sp))} · ${esc(word)}${cls !== 'ok' ? ' · ' + esc(lc(ED[sp.ed].t)) : ''}</em></span><span class="bar"><i class="${cls}" style="width:${Math.max(8, n / max * 100)}%"></i></span></div>`; }).join('');
+  $('forecast').innerHTML = `<div class="fc-head"><div><span class="eyebrow">${t('Pronóstico micológico')}</span><h3>${label}</h3></div><span class="num">${t('{n} comestibles', { n: ed })}<br>${t('{n} tóxicas', { n: tox })}</span></div>
+    <div class="meter" role="img" aria-label="${esc(t('Índice {n} sobre 100', { n: idx }))}"><i style="width:${idx}%"></i></div>
     <div class="factors">${rows}</div>
-    ${list.length ? `<div><span class="eyebrow">Qué sale con este tiempo y estos árboles</span></div><div class="splist">${sl}</div>` : '<p class="empty">Con estas condiciones no saldrá prácticamente nada. Prueba con más lluvia o con otra estación.</p>'}`;
+    ${list.length ? `<div><span class="eyebrow">${t('Qué sale con este tiempo y estos árboles')}</span></div><div class="splist">${sl}</div>` : `<p class="empty">${t('Con estas condiciones no saldrá prácticamente nada. Prueba con más lluvia o con otra estación.')}</p>`}`;
 }
-function updateMapcap() { $('mapcap').innerHTML = `<b>${esc(SCEN[cfg.esc].n)}</b> · ${SEASON_N[cfg.season].toLowerCase()} · ${WEATHER[cfg.weather].n.toLowerCase()}, ${cfg.temp} °C`; }
+function updateMapcap() { $('mapcap').innerHTML = `<b>${esc(SCEN[cfg.esc].n)}</b> · ${esc(lc(SEASON_N[cfg.season]))} · ${esc(lc(WEATHER[cfg.weather].n))}, ${cfg.temp} °C`; }
 
 /* =========================================================
    Partida
@@ -2800,21 +2890,48 @@ function loadAssets(c, onProg) {
   const list = assetsFor(c); let done = 0;
   return Promise.all(list.map(src => loadImg(src).then(r => { IMG.get(src).done = true; onProg(++done / list.length); return r; })));
 }
+const wait = ms => new Promise(r => setTimeout(r, reduceMotion ? 0 : ms));
+/* Fundido con un velo oscuro (on = tapar, off = destapar) */
+function veil(on, ms = 380) {
+  const v = $('veil'); v.hidden = false; v.style.transition = `opacity ${ms}ms ease`;
+  v.style.pointerEvents = on ? 'auto' : 'none';
+  requestAnimationFrame(() => { v.style.opacity = on ? '1' : '0'; });
+  return wait(ms + 30).then(() => { if (!on) v.hidden = true; });
+}
+/* Posición del personaje en pantalla (px CSS), con la misma cámara que render() */
+function playerScreen() {
+  const vw = innerWidth / zoom, vh = innerHeight / zoom, Wp = world.W * TILE, Hp = world.H * TILE;
+  const cx = vw >= Wp ? Wp / 2 : clamp(cam.x, vw / 2, Wp - vw / 2), cy = vh >= Hp ? Hp / 2 : clamp(cam.y, vh / 2, Hp - vh / 2);
+  return [(P.x * TILE - (cx - vw / 2)) * zoom, (P.y * TILE - TILE * 0.6 - (cy - vh / 2)) * zoom];
+}
+/* Entrada al monte: la pantalla de carga se abre en un círculo desde el personaje y la cámara se acerca un poco */
+async function irisReveal(el) {
+  const [X, Y] = playerScreen(), maxR = Math.hypot(Math.max(X, innerWidth - X), Math.max(Y, innerHeight - Y)) + 80;
+  if (reduceMotion) { el.hidden = true; return; }
+  el.classList.add('revealing');
+  cv.style.transformOrigin = `${X}px ${Y}px`;
+  if (cv.animate) cv.animate([{ transform: 'scale(1.16)', filter: 'brightness(.75)' }, { transform: 'scale(1)', filter: 'brightness(1)' }], { duration: 1500, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  const t0 = performance.now(), D = 1000;
+  await new Promise(res => { const step = now => { const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3), r = e * maxR;
+    const m = `radial-gradient(circle at ${X}px ${Y}px, transparent ${r}px, #000 ${r + 70}px)`; el.style.webkitMaskImage = m; el.style.maskImage = m;
+    if (k < 1) requestAnimationFrame(step); else res(); }; requestAnimationFrame(step); });
+  el.hidden = true; el.classList.remove('revealing'); el.style.webkitMaskImage = el.style.maskImage = '';
+}
 let launching = false;
 async function startGame() {
   if (launching) return; launching = true; scan = null; Snd.unlock();
   const leave = $('menu'); leave.classList.add('leaving');
   const ld = $('loader'); ld.classList.remove('fading'); ld.hidden = false; $('loadTitle').textContent = SCEN[cfg.esc].n;
-  setLoad(0.02, 'Buscando sitio para aparcar…');
-  await nextFrame();
+  setLoad(0.02, t('Buscando sitio para aparcar…'));
+  await wait(380);
   leave.classList.remove('leaving'); leave.hidden = true; $('menuBg').hidden = true; closeAll();
   try {
     // 1. Mapa definitivo (el mismo que ha servido para el pronóstico)
     if (!world || menuWorldKey !== cfg.esc + '|' + cfg.seed) world = genWorld(cfg);
     world.setas = spawnSetas(world, cfg); menuWorldKey = '';
     // 2. Todas las imágenes antes de dibujar nada, para que no haya un primer dibujo provisional
-    await loadAssets(cfg, k => setLoad(0.05 + k * 0.6, 'Cargando árboles, suelo y personaje…'));
-    setLoad(0.68, 'Dibujando el terreno…'); await nextFrame();
+    await loadAssets(cfg, k => setLoad(0.05 + k * 0.6, t('Cargando árboles, suelo y personaje…')));
+    setLoad(0.68, t('Dibujando el terreno…')); await nextFrame();
     spriteCache.clear();
     ground = prepGround(world, cfg); resetFog(); world.explored.fill(0);
     // 3. Estado de la jornada, todavía en pausa y tapado por la pantalla de carga
@@ -2825,7 +2942,7 @@ async function startGame() {
     cam.x = P.x * TILE; cam.y = P.y * TILE - TILE * 0.5;
     initParticles();
     // 4. Pinta en alta calidad todo lo que se ve al llegar (y alrededor) antes de quitar la pantalla de carga
-    setLoad(0.75, 'Preparando lo que verás al llegar…');
+    setLoad(0.75, t('Preparando lo que verás al llegar…'));
     const t0 = performance.now();
     for (let i = 0; i < 400 && performance.now() - t0 < 8000; i++) {
       render(performance.now() / 1000);
@@ -2834,18 +2951,22 @@ async function startGame() {
       setLoad(0.75 + 0.23 * Math.min(1, i / 40));
       await nextFrame();
     }
-    setLoad(1, '¡Al monte!');
+    setLoad(1, t('¡Al monte!'));
     await nextFrame();
   } catch (err) { console.error(err); }
   $('hud').hidden = false; paused = false; launching = false;
-  ld.classList.add('fading'); setTimeout(() => { ld.hidden = true; ld.classList.remove('fading'); }, reduceMotion ? 0 : 460);
+  irisReveal(ld);
   Snd.weather(); slowUpdate();
-  toast(`<b>${esc(SCEN[cfg.esc].n)}.</b> Has aparcado junto a la pista. El sol se pone a las ${fmtTime(SUNSET[cfg.season])}: vuelve al coche antes de que anochezca.`);
+  toast(t('<b>{lugar}.</b> Has aparcado junto a la pista. El sol se pone a las {hora}: vuelve al coche antes de que anochezca.', { lugar: esc(SCEN[cfg.esc].n), hora: fmtTime(SUNSET[cfg.season]) }));
 }
-function backToMenu() {
+let leavingDay = false;
+async function backToMenu() {
+  if (leavingDay) return; leavingDay = true;
+  await veil(true);
   mode = 'menu'; paused = false; closeAll();
   $('hud').hidden = true; $('menu').classList.remove('leaving'); $('menu').hidden = false; $('menuBg').hidden = false; Snd.weather();
-  menuChanged();
+  menuChanged(); if (window.SeteroMusic) SeteroMusic.mood({ menu: true, night: 0 });
+  await veil(false); leavingDay = false;
 }
 function updateHud() {
   if (!game) return;
@@ -2853,18 +2974,18 @@ function updateHud() {
   $('hClock').textContent = fmtTime(game.time);
   $('hWx').innerHTML = WICON[cfg.weather];
   $('hSun').style.width = clamp((ss - game.time) / (ss - DAY_START), 0, 1) * 100 + '%';
-  $('hMeta').textContent = `${WEATHER[cfg.weather].n} · ${cfg.temp} °C · ${SEASON_N[cfg.season].toLowerCase()}`;
+  $('hMeta').textContent = `${WEATHER[cfg.weather].n} · ${cfg.temp} °C · ${lc(SEASON_N[cfg.season])}`;
   const dx = world.car.x - P.x, dy = world.car.y - P.y, dist = Math.round(Math.hypot(dx, dy) * METROS_TILE / 10) * 10;
   $('hArrow').style.transform = `rotate(${Math.atan2(dy, dx) + Math.PI / 2}rad)`;
-  $('hCar').textContent = dist < 10 ? 'Junto al coche' : `Coche a ${dist} m`;
+  $('hCar').textContent = dist < 10 ? t('Junto al coche') : t('Coche a {m} m', { m: dist });
   const g = game.basket.reduce((a, b) => a + b.peso, 0);
-  $('hKg').textContent = fmtKg(g); $('hCount').textContent = game.basket.length ? game.basket.length + (game.basket.length === 1 ? ' seta' : ' setas') : 'vacía';
+  $('hKg').textContent = fmtKg(g); $('hCount').textContent = game.basket.length ? (game.basket.length === 1 ? t('1 seta') : t('{n} setas', { n: game.basket.length })) : t('vacía');
   const pr = $('prompt'), s = nearestSeta();
   let html = '';
   const tch = document.body.classList.contains('touch');
-  if (s) html = tch ? 'Examinar seta' : `<kbd>E</kbd> Examinar ${s.choice ? 'otra vez ' : ''}la seta`;
-  else if (nearCar()) html = tch ? 'Terminar jornada' : '<kbd>E</kbd> Terminar la jornada en el coche';
-  else { const t = nearestTree(); if (t) html = (tch ? '' : '<kbd>E</kbd> ') + 'Ver árbol: ' + esc(ARB[t.type].n.toLowerCase()); }
+  if (s) html = tch ? t('Examinar seta') : s.choice ? t('<kbd>E</kbd> Examinar otra vez la seta') : t('<kbd>E</kbd> Examinar la seta');
+  else if (nearCar()) html = tch ? t('Terminar jornada') : t('<kbd>E</kbd> Terminar la jornada en el coche');
+  else { const tr = nearestTree(); if (tr) html = (tch ? '' : '<kbd>E</kbd> ') + t('Ver árbol: {arbol}', { arbol: esc(lc(ARB[tr.type].n)) }); }
   if (html) { if (pr.innerHTML !== html) pr.innerHTML = html; pr.hidden = false; } else pr.hidden = true;
 }
 function drawMini() {
@@ -2888,10 +3009,10 @@ for (const l of LAYERS) $(l).addEventListener('pointerdown', e => { if (e.target
 /* ---------- Examinar una seta ---------- */
 function placeText(s) {
   const i = Math.floor(s.y) * world.W + Math.floor(s.x);
-  if (s.wood) { const host = [...world.logs, ...world.stumps, ...world.trees].reduce((b, o) => { const d = Math.hypot((o.k === 'log' ? o.x + o.len / 2 : o.x) - s.x, o.y - s.y); return d < b.d ? { o, d } : b; }, { o: null, d: 99 }).o; const wood = host ? (host.wood || host.type) : 'árbol'; const what = host && host.k === 'log' ? 'Sobre un tronco caído' : host && host.k === 'stump' ? 'Sobre un tocón' : 'En el tronco de un árbol vivo'; return `${what} de ${TREES[wood] ? TREES[wood].n : wood}`; }
+  if (s.wood) { const host = [...world.logs, ...world.stumps, ...world.trees].reduce((b, o) => { const d = Math.hypot((o.k === 'log' ? o.x + o.len / 2 : o.x) - s.x, o.y - s.y); return d < b.d ? { o, d } : b; }, { o: null, d: 99 }).o; const wood = host ? (host.wood || host.type) : ''; const tn = TREES[wood] ? TREES[wood].n : wood || t('árbol'); return host && host.k === 'log' ? t('Sobre un tronco caído de {arbol}', { arbol: tn }) : host && host.k === 'stump' ? t('Sobre un tocón de {arbol}', { arbol: tn }) : t('En el tronco de un árbol vivo de {arbol}', { arbol: tn }); }
   const gt = GNAME[world.ground[i]], td = world.treeD[i];
-  if (td < 4 && world.treeT[i] >= 0) return `Bajo un ${TREES[TREE_KEYS[world.treeT[i]]].n}, a ${Math.max(1, Math.round(td * METROS_TILE))} m del tronco, en ${gt}`;
-  return `En ${gt} abierto, lejos de los árboles`;
+  if (td < 4 && world.treeT[i] >= 0) return t('Bajo un {arbol}, a {m} m del tronco, en {suelo}', { arbol: TREES[TREE_KEYS[world.treeT[i]]].n, m: Math.max(1, Math.round(td * METROS_TILE)), suelo: gt });
+  return t('En {suelo} abierto, lejos de los árboles', { suelo: gt });
 }
 const ESTADO_T = { boton: 'Botón: muy pequeña', joven: 'Joven', adulta: 'Adulta', pasada: 'Pasada: vieja y con gusanos' };
 function optionsFor(s) {
@@ -2906,11 +3027,11 @@ function openFind(s) {
   const sp = s.sp, known = cfg.mode === 'aprendiz' && (cuaderno[sp.id] || 0) > 0;
   if (known && !s.choice) s.choice = sp.id;
   const card = $('findCard');
-  card.innerHTML = `<div class="card-head"><div><span class="eyebrow">Hallazgo · ${fmtTime(game.time)}</span><h2 id="findTitle">${s.choice && (cfg.mode === 'aprendiz' || known) ? esc(SPI[s.choice].n) : 'Una seta'}</h2></div><button class="x" type="button" aria-label="Cerrar" id="fClose">×</button></div>
-  <div class="find"><div class="find-pic"><div class="pictabs"><button type="button" id="tDib" aria-pressed="true">Dibujo</button><button type="button" id="tFoto" aria-pressed="false">Foto real</button></div><canvas id="fPic" width="480" height="480"></canvas><div id="fFoto" hidden>${fotoHtml(sp.id)}</div><p class="caption">${esc(placeText(s))}.</p></div>
+  card.innerHTML = `<div class="card-head"><div><span class="eyebrow">${t('Hallazgo')} · ${fmtTime(game.time)}</span><h2 id="findTitle">${s.choice && (cfg.mode === 'aprendiz' || known) ? esc(SPI[s.choice].n) : t('Una seta')}</h2></div><button class="x" type="button" aria-label="${esc(t('Cerrar'))}" id="fClose">×</button></div>
+  <div class="find"><div class="find-pic"><div class="pictabs"><button type="button" id="tDib" aria-pressed="true">${t('Dibujo')}</button><button type="button" id="tFoto" aria-pressed="false">${t('Foto real')}</button></div><canvas id="fPic" width="480" height="480"></canvas><div id="fFoto" hidden>${fotoHtml(sp.id)}</div><p class="caption">${esc(placeText(s))}.</p></div>
   <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
-    <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="pill neutro">${ESTADO_T[s.estado]}</span><span class="pill neutro num">≈ ${s.peso} g</span>${s.helada ? '<span class="pill neutro">Dañada por la helada</span>' : ''}</div>
-    <dl class="traits"><dt>Sombrero</dt><dd>${esc(sp.r.s)}</dd><dt>Debajo</dt><dd>${esc(sp.r.h)}</dd><dt>Pie</dt><dd>${esc(sp.r.p)}</dd><dt>Carne</dt><dd>${esc(sp.r.c)}</dd></dl>
+    <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="pill neutro">${ESTADO_T[s.estado]}</span><span class="pill neutro num">≈ ${s.peso} g</span>${s.helada ? `<span class="pill neutro">${t('Dañada por la helada')}</span>` : ''}</div>
+    <dl class="traits"><dt>${t('Sombrero')}</dt><dd>${esc(sp.r.s)}</dd><dt>${t('Debajo')}</dt><dd>${esc(sp.r.h)}</dd><dt>${t('Pie')}</dt><dd>${esc(sp.r.p)}</dd><dt>${t('Carne')}</dt><dd>${esc(sp.r.c)}</dd></dl>
   </div></div>
   <div class="idq" id="idq"></div>`;
   const gi = Math.floor(s.y) * world.W + Math.floor(s.x), gcol = GCOL[world.ground[gi]][SEASONS.indexOf(cfg.season)];
@@ -2925,30 +3046,31 @@ function renderIdq(s, known) {
   const sp = s.sp, box = $('idq'), learn = cfg.mode === 'aprendiz';
   if (!s.choice) {
     const opts = optionsFor(s);
-    box.innerHTML = `<h3 style="font-size:1.1rem">¿Qué especie es?</h3><p class="keys">Compara los rasgos con la guía si dudas. Ante la duda, mejor no cogerla.</p>
-      <div class="opts">${opts.map(id => `<button class="opt" type="button" data-id="${id}"><b>${esc(SPI[id].n)}</b><span class="ca">${esc(SPI[id].ca)}</span><span class="sci">${esc(SPI[id].sci)}</span></button>`).join('')}</div>
-      <div class="row-actions"><button class="btn" type="button" id="fUnknown">No la conozco, la dejo</button><button class="btn" type="button" id="fGuide">Abrir la guía</button></div>`;
+    box.innerHTML = `<h3 style="font-size:1.1rem">${t('¿Qué especie es?')}</h3><p class="keys">${t('Compara los rasgos con la guía si dudas. Ante la duda, mejor no cogerla.')}</p>
+      <div class="opts">${opts.map(id => `<button class="opt" type="button" data-id="${id}"><b>${esc(SPI[id].n)}</b>${regionalHtml('SP', id)}<span class="sci">${esc(SPI[id].sci)}</span></button>`).join('')}</div>
+      <div class="row-actions"><button class="btn" type="button" id="fUnknown">${t('No la conozco, la dejo')}</button><button class="btn" type="button" id="fGuide">${t('Abrir la guía')}</button></div>`;
     box.querySelectorAll('.opt').forEach(b => b.onclick = () => { s.choice = b.dataset.id; if (learn && s.choice === sp.id) addCuaderno(sp.id); renderIdq(s, false); });
-    $('fUnknown').onclick = () => { game.respected.push({ sp: sp.id, known: false }); s.choice = '?'; s.left = true; closeLayer('mFind'); toast(isEd(sp) || !learn ? 'La dejas en su sitio. Ante la duda, siempre es buena decisión.' : `Bien hecho: era <b>${esc(sp.n)}</b>, ${ED[sp.ed].t.toLowerCase()}.`); };
+    $('fUnknown').onclick = () => { game.respected.push({ sp: sp.id, known: false }); s.choice = '?'; s.left = true; closeLayer('mFind'); toast(isEd(sp) || !learn ? t('La dejas en su sitio. Ante la duda, siempre es buena decisión.') : t('Bien hecho: era <b>{especie}</b>, {comestible}.', { especie: esc(sp.n), comestible: lc(ED[sp.ed].t) })); };
     $('fGuide').onclick = () => openGuide(null, 'mFind', s);
     return;
   }
-  if (s.choice === '?') { box.innerHTML = '<p class="keys">Decidiste no identificarla. Puedes volver a intentarlo.</p><div class="row-actions"><button class="btn" type="button" id="fRetry">Identificarla</button></div>'; $('fRetry').onclick = () => { s.choice = null; renderIdq(s, false); }; return; }
+  if (s.choice === '?') { box.innerHTML = `<p class="keys">${t('Decidiste no identificarla. Puedes volver a intentarlo.')}</p><div class="row-actions"><button class="btn" type="button" id="fRetry">${t('Identificarla')}</button></div>`; $('fRetry').onclick = () => { s.choice = null; renderIdq(s, false); }; return; }
   const ch = SPI[s.choice], right = s.choice === sp.id, believedEd = isEd(ch);
-  if ($('findTitle')) $('findTitle').textContent = learn || known ? sp.n : 'Crees que es ' + ch.n.toLowerCase();
+  if ($('findTitle')) $('findTitle').textContent = learn || known ? sp.n : t('Crees que es {especie}', { especie: lc(ch.n) });
   let verdict = '';
   if (learn && !known && s.sndFor !== s.choice) { s.sndFor = s.choice; if (right) Snd.right(); else if (sp.ed === 'mortal') Snd.danger(); else Snd.wrong(); }
-  if (known) verdict = `<div class="verdict good">La reconoces al momento: <b>${esc(sp.n)}</b> <span class="sci">${esc(sp.sci)}</span>. <span class="pill ${ED[sp.ed].cls}">${ED[sp.ed].t}</span></div>`;
-  else if (learn) verdict = right ? `<div class="verdict good"><b>Correcto.</b> Es ${esc(sp.n)} (en catalán, ${esc(sp.ca)}), <span class="sci">${esc(sp.sci)}</span>. <span class="pill ${ED[sp.ed].cls}">${ED[sp.ed].t}</span><br><span class="keys">${esc(sp.nota)}</span></div>` : `<div class="verdict bad"><b>No es ${esc(ch.n)}.</b> Es ${esc(sp.n)} (en catalán, ${esc(sp.ca)}), <span class="sci">${esc(sp.sci)}</span>. <span class="pill ${ED[sp.ed].cls}">${ED[sp.ed].t}</span><br><span class="keys">${esc(sp.nota)}</span></div>`;
-  else verdict = `<div class="verdict">Crees que es <b>${esc(ch.n)}</b> <span class="sci">${esc(ch.sci)}</span>. <span class="pill ${ED[ch.ed].cls}">${ED[ch.ed].t}</span><br><span class="keys">El micólogo lo comprobará al final de la jornada.</span></div>`;
+  const sciH = x => `<span class="sci">${esc(x.sci)}</span>`;
+  if (known) verdict = `<div class="verdict good">${t('La reconoces al momento: <b>{especie}</b> {sci}.', { especie: esc(sp.n), sci: sciH(sp) })} <span class="pill ${ED[sp.ed].cls}">${ED[sp.ed].t}</span></div>`;
+  else if (learn) verdict = right ? `<div class="verdict good">${t('<b>Correcto.</b> Es {especie}{regional}, {sci}.', { especie: esc(sp.n), regional: regionalParen('SP', sp.id, true), sci: sciH(sp) })} <span class="pill ${ED[sp.ed].cls}">${ED[sp.ed].t}</span><br><span class="keys">${esc(sp.nota)}</span></div>` : `<div class="verdict bad">${t('<b>No es {elegida}.</b> Es {especie}{regional}, {sci}.', { elegida: esc(ch.n), especie: esc(sp.n), regional: regionalParen('SP', sp.id, true), sci: sciH(sp) })} <span class="pill ${ED[sp.ed].cls}">${ED[sp.ed].t}</span><br><span class="keys">${esc(sp.nota)}</span></div>`;
+  else verdict = `<div class="verdict">${t('Crees que es <b>{especie}</b> {sci}.', { especie: esc(ch.n), sci: sciH(ch) })} <span class="pill ${ED[ch.ed].cls}">${ED[ch.ed].t}</span><br><span class="keys">${t('El micólogo lo comprobará al final de la jornada.')}</span></div>`;
   const realEd = learn ? isEd(sp) : believedEd;
   const small = s.estado === 'boton', old = s.estado === 'pasada';
   let note = '';
-  if (!realEd) note = learn ? 'Las tóxicas no se recogen: se dejan en el monte, que también cumplen su papel.' : 'Si es tóxica, no se recoge.';
-  else if (small) note = 'Es un botón muy pequeño: mejor dejarlo crecer.';
-  else if (old) note = 'Está pasada: pesa, pero vale poco y puede estar agusanada.';
+  if (!realEd) note = learn ? t('Las tóxicas no se recogen: se dejan en el monte, que también cumplen su papel.') : t('Si es tóxica, no se recoge.');
+  else if (small) note = t('Es un botón muy pequeño: mejor dejarlo crecer.');
+  else if (old) note = t('Está pasada: pesa, pero vale poco y puede estar agusanada.');
   box.innerHTML = `${verdict}${note ? `<p class="keys">${esc(note)}</p>` : ''}
-    <div class="row-actions">${realEd ? `<button class="btn primary" type="button" id="fTake">A la cesta (+${s.peso} g)</button>` : ''}<button class="btn" type="button" id="fLeave">Dejarla</button>${learn ? `<button class="btn" type="button" id="fSheet">Ver ficha</button>` : `<button class="btn" type="button" id="fRetry">Cambiar identificación</button>`}</div>`;
+    <div class="row-actions">${realEd ? `<button class="btn primary" type="button" id="fTake">${t('A la cesta (+{g} g)', { g: s.peso })}</button>` : ''}<button class="btn" type="button" id="fLeave">${t('Dejarla')}</button>${learn ? `<button class="btn" type="button" id="fSheet">${t('Ver ficha')}</button>` : `<button class="btn" type="button" id="fRetry">${t('Cambiar identificación')}</button>`}</div>`;
   if ($('fTake')) $('fTake').onclick = () => takeSeta(s);
   $('fLeave').onclick = () => { if (!s.leftCounted) { s.leftCounted = true; game.respected.push({ sp: sp.id, believed: s.choice, boton: small }); } closeLayer('mFind'); };
   if ($('fSheet')) $('fSheet').onclick = () => openGuide(sp.id, 'mFind', s);
@@ -2958,7 +3080,7 @@ function takeSeta(s) {
   s.picked = true; game.time += 2;
   game.basket.push({ sp: s.sp.id, believed: s.choice, peso: s.peso, estado: s.estado, helada: s.helada, x: s.x, y: s.y });
   Snd.pick(); closeLayer('mFind'); const kg = $('hKg'); kg.classList.remove('pop'); void kg.offsetWidth; kg.classList.add('pop');
-  toast(`<b>+${s.peso} g</b> de ${esc(SPI[s.choice].n.toLowerCase())} a la cesta.`);
+  toast(t('<b>+{g} g</b> de {especie} a la cesta.', { g: s.peso, especie: esc(lc(SPI[s.choice].n)) }));
   updateHud();
 }
 function addCuaderno(id) { cuaderno[id] = (cuaderno[id] || 0) + 1; store.set('setero.cuaderno', cuaderno); }
@@ -2972,15 +3094,16 @@ function openGuide(spId, back, ctxSeta) {
 }
 function closeGuide() { if (guideState.back === 'mFind' && guideState.ctx) { $('mGuide').hidden = true; openFind(guideState.ctx); } else closeLayer('mGuide'); }
 function habitatLabel(sp) {
-  if (sp.hab === 'prado') return 'Prados y pastos' + (sp.corro ? ', en corros' : '');
-  if (sp.hab === 'borde') return 'Claros, bordes de bosque y prados';
-  if (sp.hab === 'madera') return 'Madera muerta' + (sp.trees.length ? ' de ' + sp.trees.map(t => TREES[t].n).join(', ') : ' de cualquier árbol');
-  return 'Bajo ' + sp.trees.map(t => TREES[t].n).join(', ') + (sp.agua ? ', cerca del agua' : '');
+  const arboles = sp.trees ? sp.trees.map(tr => TREES[tr].n).join(', ') : '';
+  if (sp.hab === 'prado') return sp.corro ? t('Prados y pastos, en corros') : t('Prados y pastos');
+  if (sp.hab === 'borde') return t('Claros, bordes de bosque y prados');
+  if (sp.hab === 'madera') return sp.trees.length ? t('Madera muerta de {arboles}', { arboles }) : t('Madera muerta de cualquier árbol');
+  return sp.agua ? t('Bajo {arboles}, cerca del agua', { arboles }) : t('Bajo {arboles}', { arboles });
 }
 function renderGuideList() {
   const card = $('guideCard'), total = SP.length, seen = SP.filter(s => cuaderno[s.id]).length;
-  card.innerHTML = `<div class="card-head"><div><span class="eyebrow">Guía de campo</span><h2>${seen} de ${total} especies en tu cuaderno</h2></div><button class="x" type="button" aria-label="Cerrar" id="gClose">×</button></div>
-  <div class="guide-tools"><input id="gQ" type="search" placeholder="Buscar por nombre…" value="${esc(guideState.q)}" aria-label="Buscar especie"><div class="chips" id="gChips">${[['todas', 'Todas'], ['aqui', 'En este escenario'], ['ok', 'Comestibles'], ['tox', 'Tóxicas y mortales'], ['arboles', 'Árboles']].map(([k, t]) => `<button type="button" data-f="${k}" aria-pressed="${guideState.filter === k}">${t}</button>`).join('')}</div></div>
+  card.innerHTML = `<div class="card-head"><div><span class="eyebrow">${t('Guía de campo')}</span><h2>${t('{n} de {total} especies en tu cuaderno', { n: seen, total })}</h2></div><button class="x" type="button" aria-label="${esc(t('Cerrar'))}" id="gClose">×</button></div>
+  <div class="guide-tools"><input id="gQ" type="search" placeholder="${esc(t('Buscar por nombre…'))}" value="${esc(guideState.q)}" aria-label="${esc(t('Buscar especie'))}"><div class="chips" id="gChips">${[['todas', t('Todas')], ['aqui', t('En este escenario')], ['ok', t('Comestibles')], ['tox', t('Tóxicas y mortales')], ['arboles', t('Árboles')]].map(([k, lbl]) => `<button type="button" data-f="${k}" aria-pressed="${guideState.filter === k}">${lbl}</button>`).join('')}</div></div>
   <div class="ggrid" id="gGrid"></div>`;
   $('gClose').onclick = closeGuide;
   $('gQ').oninput = e => { guideState.q = e.target.value; fillGrid(); };
@@ -2991,27 +3114,27 @@ function inScenario(sp) { const S = SCEN[cfg.esc]; if (sp.hab === 'prado' || sp.
 function fillGrid() {
   const q = guideState.q.trim().toLowerCase(), f = guideState.filter;
   if (f === 'arboles') {
-    const keys = TREE_KEYS.filter(k => !q || (ARB[k].n + ' ' + ARB[k].ca + ' ' + ARB[k].sci).toLowerCase().includes(q)), grid = $('gGrid');
-    grid.innerHTML = keys.length ? keys.map(k => `<button class="gcard" type="button" data-t="${k}"><img src="arboles/${k}.jpg" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px"><span style="min-width:0"><b>${esc(ARB[k].n)}</b><span class="ca">${esc(ARB[k].ca)}</span><span class="sci">${esc(ARB[k].sci)}</span>${SCEN[cfg.esc].trees[k] ? '<span class="seen">En este escenario</span>' : ''}</span></button>`).join('') : '<p class="empty">Ningún árbol coincide con la búsqueda.</p>';
+    const keys = TREE_KEYS.filter(k => !q || (ARB[k].n + ' ' + ARB[k].ca + ' ' + ARB[k].sci + ' ' + i18nSrc().ARB[k].n).toLowerCase().includes(q)), grid = $('gGrid');
+    grid.innerHTML = keys.length ? keys.map(k => `<button class="gcard" type="button" data-t="${k}"><img src="arboles/${k}.jpg" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px"><span style="min-width:0"><b>${esc(ARB[k].n)}</b>${regionalHtml('ARB', k)}<span class="sci">${esc(ARB[k].sci)}</span>${SCEN[cfg.esc].trees[k] ? `<span class="seen">${t('En este escenario')}</span>` : ''}</span></button>`).join('') : `<p class="empty">${t('Ningún árbol coincide con la búsqueda.')}</p>`;
     grid.querySelectorAll('.gcard').forEach(b => b.onclick = () => renderTreeDetail(b.dataset.t));
     return;
   }
-  const list = SP.filter(sp => (!q || (sp.n + ' ' + sp.alt + ' ' + sp.sci + ' ' + sp.ca).toLowerCase().includes(q)) && (f === 'todas' || (f === 'aqui' && inScenario(sp)) || (f === 'ok' && isEd(sp)) || (f === 'tox' && !isEd(sp))));
+  const list = SP.filter(sp => (!q || (sp.n + ' ' + sp.alt + ' ' + sp.sci + ' ' + sp.ca + ' ' + i18nSrc().SP[sp.id].n).toLowerCase().includes(q)) && (f === 'todas' || (f === 'aqui' && inScenario(sp)) || (f === 'ok' && isEd(sp)) || (f === 'tox' && !isEd(sp))));
   const grid = $('gGrid');
-  grid.innerHTML = list.length ? list.map((sp, i) => `<button class="gcard" type="button" data-id="${sp.id}" style="--i:${Math.min(i, 24)}"><canvas width="128" height="128" aria-hidden="true"></canvas><span style="min-width:0"><b>${esc(sp.n)}</b><span class="ca">${esc(sp.ca)}</span><span class="sci">${esc(sp.sci)}</span><span class="pill ${ED[sp.ed].cls}">${ED[sp.ed].t}</span>${cuaderno[sp.id] ? `<span class="seen">En tu cuaderno ×${cuaderno[sp.id]}</span>` : ''}</span></button>`).join('') : '<p class="empty">Ninguna especie coincide con la búsqueda.</p>';
+  grid.innerHTML = list.length ? list.map((sp, i) => `<button class="gcard" type="button" data-id="${sp.id}" style="--i:${Math.min(i, 24)}"><canvas width="128" height="128" aria-hidden="true"></canvas><span style="min-width:0"><b>${esc(sp.n)}</b>${regionalHtml('SP', sp.id)}<span class="sci">${esc(sp.sci)}</span><span class="pill ${ED[sp.ed].cls}">${ED[sp.ed].t}</span>${cuaderno[sp.id] ? `<span class="seen">${t('En tu cuaderno ×{n}', { n: cuaderno[sp.id] })}</span>` : ''}</span></button>`).join('') : `<p class="empty">${t('Ninguna especie coincide con la búsqueda.')}</p>`;
   grid.querySelectorAll('.gcard').forEach(b => { setaPortrait(b.querySelector('canvas'), SPI[b.dataset.id], 'adulta'); b.onclick = () => renderGuideDetail(b.dataset.id); });
 }
 function openTree(k) { guideState.back = null; guideState.ctx = null; renderTreeDetail(k); openLayer('mGuide'); }
 function renderTreeDetail(k) {
   const a = ARB[k], card = $('guideCard');
   const setas = SP.filter(sp => sp.trees && sp.trees.includes(k));
-  card.innerHTML = `<div class="card-head"><div><span class="eyebrow">Árbol · identificación</span><h2>${esc(a.n)} <span class="sci" style="font-family:var(--f-body);font-size:1rem;font-weight:400">${esc(a.sci)}</span></h2><span class="ca" style="font-size:.95rem">${esc(a.ca)}</span></div><button class="x" type="button" aria-label="Cerrar" id="gClose">×</button></div>
-  <div class="gdetail"><div style="display:flex;flex-direction:column;gap:8px;min-width:0">${arbFotoHtml(k)}<span class="eyebrow">Así se ve en el juego</span><canvas id="tPic" width="320" height="400" style="width:128px;height:160px;border-radius:12px;background:#24382b"></canvas></div>
+  card.innerHTML = `<div class="card-head"><div><span class="eyebrow">${t('Árbol · identificación')}</span><h2>${esc(a.n)} <span class="sci" style="font-family:var(--f-body);font-size:1rem;font-weight:400">${esc(a.sci)}</span></h2>${regionalHtml('ARB', k, 'font-size:.95rem')}</div><button class="x" type="button" aria-label="${esc(t('Cerrar'))}" id="gClose">×</button></div>
+  <div class="gdetail"><div style="display:flex;flex-direction:column;gap:8px;min-width:0">${arbFotoHtml(k)}<span class="eyebrow">${t('Así se ve en el juego')}</span><canvas id="tPic" width="320" height="400" style="width:128px;height:160px;border-radius:12px;background:#24382b"></canvas></div>
   <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
-    <dl class="traits"><dt>Hoja</dt><dd>${esc(a.hoja)}</dd><dt>Corteza</dt><dd>${esc(a.corteza)}</dd><dt>Fruto</dt><dd>${esc(a.fruto)}</dd><dt>Porte</dt><dd>${esc(a.porte)}</dd></dl>
+    <dl class="traits"><dt>${t('Hoja')}</dt><dd>${esc(a.hoja)}</dd><dt>${t('Corteza')}</dt><dd>${esc(a.corteza)}</dd><dt>${t('Fruto')}</dt><dd>${esc(a.fruto)}</dd><dt>${t('Porte')}</dt><dd>${esc(a.porte)}</dd></dl>
     <p>${esc(TREES[k].hint)}</p>
-    <p><span class="eyebrow">Setas que viven con este árbol</span><br>${setas.map(sp => `<button class="linkish" type="button" data-id="${sp.id}">${esc(sp.n)}</button> <span class="pill ${ED[sp.ed].cls}" style="font-size:.66rem">${ED[sp.ed].t}</span>`).join(' &nbsp; ')}</p>
-    <div class="row-actions"><button class="btn" type="button" id="gBack">Volver a la guía</button></div>
+    <p><span class="eyebrow">${t('Setas que viven con este árbol')}</span><br>${setas.map(sp => `<button class="linkish" type="button" data-id="${sp.id}">${esc(sp.n)}</button> <span class="pill ${ED[sp.ed].cls}" style="font-size:.66rem">${ED[sp.ed].t}</span>`).join(' &nbsp; ')}</p>
+    <div class="row-actions"><button class="btn" type="button" id="gBack">${t('Volver a la guía')}</button></div>
   </div></div>`;
   const c = $('tPic'), g = c.getContext('2d'), s = treeSprite(k, cfg.season, 0, false), sc = Math.min(c.width / s.c.width, c.height / s.c.height);
   g.drawImage(s.c, (c.width - s.c.width * sc) / 2, c.height - s.c.height * sc, s.c.width * sc, s.c.height * sc);
@@ -3021,19 +3144,19 @@ function renderTreeDetail(k) {
 }
 function renderGuideDetail(id) {
   const sp = SPI[id], card = $('guideCard'), est = sp.est;
-  card.innerHTML = `<div class="card-head"><div><span class="eyebrow">También: ${esc(sp.alt)}</span><h2>${esc(sp.n)} <span class="sci" style="font-family:var(--f-body);font-size:1rem;font-weight:400">${esc(sp.sci)}</span></h2><span class="ca" style="font-size:.95rem">${esc(sp.ca)}</span></div><button class="x" type="button" aria-label="Cerrar" id="gClose">×</button></div>
+  card.innerHTML = `<div class="card-head"><div><span class="eyebrow">${t('También: {nombres}', { nombres: esc(sp.alt) })}</span><h2>${esc(sp.n)} <span class="sci" style="font-family:var(--f-body);font-size:1rem;font-weight:400">${esc(sp.sci)}</span></h2>${regionalHtml('SP', sp.id, 'font-size:.95rem')}</div><button class="x" type="button" aria-label="${esc(t('Cerrar'))}" id="gClose">×</button></div>
   <div class="gdetail"><div style="display:flex;flex-direction:column;gap:8px;min-width:0"><span class="pill ${ED[sp.ed].cls}" style="align-self:flex-start">${ED[sp.ed].t}</span>${fotoHtml(sp.id)}<canvas id="gPic" width="440" height="440"></canvas></div>
   <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
-    <dl class="traits"><dt>Sombrero</dt><dd>${esc(sp.r.s)}</dd><dt>Debajo</dt><dd>${esc(sp.r.h)}</dd><dt>Pie</dt><dd>${esc(sp.r.p)}</dd><dt>Carne</dt><dd>${esc(sp.r.c)}</dd></dl>
+    <dl class="traits"><dt>${t('Sombrero')}</dt><dd>${esc(sp.r.s)}</dd><dt>${t('Debajo')}</dt><dd>${esc(sp.r.h)}</dd><dt>${t('Pie')}</dt><dd>${esc(sp.r.p)}</dd><dt>${t('Carne')}</dt><dd>${esc(sp.r.c)}</dd></dl>
     <div class="facts">
-      <div class="fact"><span class="eyebrow">Hábitat</span>${esc(habitatLabel(sp))}</div>
-      <div class="fact"><span class="eyebrow">Temporada</span><div class="seasons">${SEASONS.map((k, i) => `<span><i style="height:${Math.max(2, est[i] * 20)}px;opacity:${est[i] ? 1 : 0.25}"></i>${SEASON_N[k].slice(0, 3)}</span>`).join('')}</div></div>
-      <div class="fact"><span class="eyebrow">Clima</span><span class="num">${sp.t[0]}–${sp.t[1]} °C</span>, desde <span class="num">${sp.lluvia} l/m²</span> de lluvia</div>
-      ${isEd(sp) ? `<div class="fact"><span class="eyebrow">Precio orientativo</span><span class="num">${sp.precio} €/kg</span></div>` : ''}
+      <div class="fact"><span class="eyebrow">${t('Hábitat')}</span>${esc(habitatLabel(sp))}</div>
+      <div class="fact"><span class="eyebrow">${t('Temporada')}</span><div class="seasons">${SEASONS.map((k, i) => `<span><i style="height:${Math.max(2, est[i] * 20)}px;opacity:${est[i] ? 1 : 0.25}"></i>${esc(SEASON_N[k].slice(0, 3))}</span>`).join('')}</div></div>
+      <div class="fact"><span class="eyebrow">${t('Clima')}</span>${t('{temp}, desde {lluvia} de lluvia', { temp: `<span class="num">${sp.t[0]}–${sp.t[1]} °C</span>`, lluvia: `<span class="num">${sp.lluvia} l/m²</span>` })}</div>
+      ${isEd(sp) ? `<div class="fact"><span class="eyebrow">${t('Precio orientativo')}</span><span class="num">${sp.precio} €/kg</span></div>` : ''}
     </div>
     <p>${esc(sp.nota)}</p>
-    <p><span class="eyebrow">Se confunde con</span><br>${sp.conf.map(c => `<button class="linkish" type="button" data-id="${c}">${esc(SPI[c].n)}</button> <span class="pill ${ED[SPI[c].ed].cls}" style="font-size:.66rem">${ED[SPI[c].ed].t}</span>`).join(' &nbsp; ')}</p>
-    <div class="row-actions"><button class="btn" type="button" id="gBack">Todas las especies</button>${guideState.back === 'mFind' ? '<button class="btn primary" type="button" id="gRet">Volver a la seta</button>' : ''}</div>
+    <p><span class="eyebrow">${t('Se confunde con')}</span><br>${sp.conf.map(c => `<button class="linkish" type="button" data-id="${c}">${esc(SPI[c].n)}</button> <span class="pill ${ED[SPI[c].ed].cls}" style="font-size:.66rem">${ED[SPI[c].ed].t}</span>`).join(' &nbsp; ')}</p>
+    <div class="row-actions"><button class="btn" type="button" id="gBack">${t('Todas las especies')}</button>${guideState.back === 'mFind' ? `<button class="btn primary" type="button" id="gRet">${t('Volver a la seta')}</button>` : ''}</div>
   </div></div>`;
   setaPortrait($('gPic'), sp, 'adulta');
   $('gClose').onclick = closeGuide; $('gBack').onclick = renderGuideList;
@@ -3050,9 +3173,9 @@ function groupBasket(items, byReal) {
 }
 function openBasket() {
   const card = $('basketCard'), b = game.basket, tot = b.reduce((a, x) => a + x.peso, 0);
-  const rows = groupBasket(b, false).map(e => `<tr><td><b>${esc(SPI[e.believed].n)}</b><br><span class="sci">${esc(SPI[e.believed].sci)}</span></td><td class="r num">${e.n}</td><td class="r num">${fmtKg(e.g)}</td><td class="r"><button class="btn" type="button" data-k="${e.believed}" style="min-height:32px;padding:.25rem .6rem;font-size:.8rem">Tirar una</button></td></tr>`).join('');
-  card.innerHTML = `<div class="card-head"><div><span class="eyebrow">Tu cesta de mimbre</span><h2>${b.length ? `${b.length} ${b.length === 1 ? 'seta' : 'setas'} · ${fmtKg(tot)}` : 'Cesta vacía'}</h2></div><button class="x" type="button" aria-label="Cerrar" id="bClose">×</button></div>
-  ${b.length ? `<div class="tbl-wrap"><table><thead><tr><th>Lo que crees que es</th><th class="r">Uds.</th><th class="r">Peso</th><th></th></tr></thead><tbody>${rows}</tbody></table></div><p class="keys">Si dudas de alguna, tírala. Una sola seta mortal obliga a desechar toda la cesta.</p>` : '<p class="empty">Todavía no has recogido nada. Rastrea bajo los árboles que tocan según la temporada.</p>'}`;
+  const rows = groupBasket(b, false).map(e => `<tr><td><b>${esc(SPI[e.believed].n)}</b><br><span class="sci">${esc(SPI[e.believed].sci)}</span></td><td class="r num">${e.n}</td><td class="r num">${fmtKg(e.g)}</td><td class="r"><button class="btn" type="button" data-k="${e.believed}" style="min-height:32px;padding:.25rem .6rem;font-size:.8rem">${t('Tirar una')}</button></td></tr>`).join('');
+  card.innerHTML = `<div class="card-head"><div><span class="eyebrow">${t('Tu cesta de mimbre')}</span><h2>${b.length ? `${b.length === 1 ? t('1 seta') : t('{n} setas', { n: b.length })} · ${fmtKg(tot)}` : t('Cesta vacía')}</h2></div><button class="x" type="button" aria-label="${esc(t('Cerrar'))}" id="bClose">×</button></div>
+  ${b.length ? `<div class="tbl-wrap"><table><thead><tr><th>${t('Lo que crees que es')}</th><th class="r">${t('Uds.')}</th><th class="r">${t('Peso')}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div><p class="keys">${t('Si dudas de alguna, tírala. Una sola seta mortal obliga a desechar toda la cesta.')}</p>` : `<p class="empty">${t('Todavía no has recogido nada. Rastrea bajo los árboles que tocan según la temporada.')}</p>`}`;
   $('bClose').onclick = () => closeLayer('mBasket');
   card.querySelectorAll('button[data-k]').forEach(btn => btn.onclick = () => { const i = game.basket.findIndex(x => x.believed === btn.dataset.k); if (i >= 0) { game.basket.splice(i, 1); updateHud(); openBasket(); } });
   openLayer('mBasket');
@@ -3061,9 +3184,9 @@ function openBasket() {
 /* ---------- Mapa ---------- */
 function openMap() {
   const card = $('mapCard');
-  card.innerHTML = `<div class="card-head"><div><span class="eyebrow">Mapa de la zona</span><h2>${esc(SCEN[cfg.esc].n)}</h2></div><button class="x" type="button" aria-label="Cerrar" id="mClose">×</button></div>
+  card.innerHTML = `<div class="card-head"><div><span class="eyebrow">${t('Mapa de la zona')}</span><h2>${esc(SCEN[cfg.esc].n)}</h2></div><button class="x" type="button" aria-label="${esc(t('Cerrar'))}" id="mClose">×</button></div>
   <canvas class="bigmap" id="bigmap" width="${world.W * 8}" height="${world.H * 8}"></canvas>
-  <div class="legend"><span><i style="background:#f0e7d3"></i>Coche</span><span><i style="background:#ffffff;border:2px solid #c4472f;border-radius:50%"></i>Tú</span><span><i style="background:#f2a33c"></i>Setas recogidas</span><span><i style="background:#1a2a20;border:1px solid #3a5442"></i>Sin explorar</span></div>`;
+  <div class="legend"><span><i style="background:#f0e7d3"></i>${t('Coche')}</span><span><i style="background:#ffffff;border:2px solid #c4472f;border-radius:50%"></i>${t('Tú')}</span><span><i style="background:#f2a33c"></i>${t('Setas recogidas')}</span><span><i style="background:#1a2a20;border:1px solid #3a5442"></i>${t('Sin explorar')}</span></div>`;
   const c = $('bigmap'), g = c.getContext('2d'), W = c.width, H = c.height, sx = W / world.W, sy = H / world.H;
   g.imageSmoothingEnabled = false; g.drawImage(ground.mini, 0, 0, W, H); g.imageSmoothingEnabled = true; g.drawImage(fogCv, 0, 0, W, H);
   g.fillStyle = '#f0e7d3'; g.fillRect(world.car.x * sx - 12, world.car.y * sy - 8, 24, 16); g.fillStyle = '#4f6f63'; g.fillRect(world.car.x * sx - 8, world.car.y * sy - 5, 16, 10);
@@ -3076,17 +3199,18 @@ function openMap() {
 /* ---------- Pausa ---------- */
 function openPause() {
   const card = $('pauseCard');
-  card.innerHTML = `<div class="card-head"><div><span class="eyebrow">Pausa · ${fmtTime(game.time)}</span><h2>Jornada en curso</h2></div><button class="x" type="button" aria-label="Cerrar" id="pClose">×</button></div>
-  <p>Llevas ${game.basket.length} ${game.basket.length === 1 ? 'seta' : 'setas'} en la cesta. Si abandonas ahora, la jornada no se revisa.</p>
-  <div class="row-actions"><button class="btn primary" type="button" id="pGo">Seguir buscando</button><button class="btn danger" type="button" id="pQuit">Abandonar y volver al menú</button></div>`;
+  card.innerHTML = `<div class="card-head"><div><span class="eyebrow">${t('Pausa')} · ${fmtTime(game.time)}</span><h2>${t('Jornada en curso')}</h2></div><button class="x" type="button" aria-label="${esc(t('Cerrar'))}" id="pClose">×</button></div>
+  <p>${game.basket.length === 1 ? t('Llevas 1 seta en la cesta. Si abandonas ahora, la jornada no se revisa.') : t('Llevas {n} setas en la cesta. Si abandonas ahora, la jornada no se revisa.', { n: game.basket.length })}</p>
+  <div class="row-actions"><button class="btn primary" type="button" id="pGo">${t('Seguir buscando')}</button><button class="btn danger" type="button" id="pQuit">${t('Abandonar y volver al menú')}</button></div>`;
   $('pClose').onclick = () => closeLayer('mPause'); $('pGo').onclick = () => closeLayer('mPause'); $('pQuit').onclick = backToMenu;
   openLayer('mPause');
 }
 function askEnd() {
   const card = $('pauseCard'), n = game.basket.length;
-  card.innerHTML = `<div class="card-head"><div><span class="eyebrow">En el coche · ${fmtTime(game.time)}</span><h2>¿Terminas la jornada?</h2></div><button class="x" type="button" aria-label="Cerrar" id="pClose">×</button></div>
-  <p>${n ? `Llevas ${n} ${n === 1 ? 'seta' : 'setas'} (${fmtKg(game.basket.reduce((a, b) => a + b.peso, 0))}). El micólogo de la sociedad revisará la cesta.` : 'La cesta está vacía. Aún te quedan horas de luz.'}</p>
-  <div class="row-actions"><button class="btn primary" type="button" id="pEnd">Revisar la cesta</button><button class="btn" type="button" id="pGo">Seguir buscando</button></div>`;
+  const kgTxt = fmtKg(game.basket.reduce((a, b) => a + b.peso, 0));
+  card.innerHTML = `<div class="card-head"><div><span class="eyebrow">${t('En el coche')} · ${fmtTime(game.time)}</span><h2>${t('¿Terminas la jornada?')}</h2></div><button class="x" type="button" aria-label="${esc(t('Cerrar'))}" id="pClose">×</button></div>
+  <p>${n ? (n === 1 ? t('Llevas 1 seta ({kg}). El micólogo de la sociedad revisará la cesta.', { kg: kgTxt }) : t('Llevas {n} setas ({kg}). El micólogo de la sociedad revisará la cesta.', { n, kg: kgTxt })) : t('La cesta está vacía. Aún te quedan horas de luz.')}</p>
+  <div class="row-actions"><button class="btn primary" type="button" id="pEnd">${t('Revisar la cesta')}</button><button class="btn" type="button" id="pGo">${t('Seguir buscando')}</button></div>`;
   $('pClose').onclick = () => closeLayer('mPause'); $('pGo').onclick = () => closeLayer('mPause'); $('pEnd').onclick = endDay;
   openLayer('mPause');
 }
@@ -3102,19 +3226,19 @@ function endDay() {
     const real = SPI[e.sp], bel = SPI[e.believed], right = e.sp === e.believed;
     let verdict, cls, pts = 0, val = 0;
     if (!isEd(real)) {
-      if (real.ed === 'mortal') { verdict = 'Mortal'; cls = 'mortal'; pts = -150 * e.n; }
-      else if (real.ed === 'sinvalor') { verdict = 'Amarga: se retira'; cls = 'cuidado'; pts = -12 * e.n; }
-      else { verdict = 'Tóxica: se retira'; cls = 'toxica'; pts = -45 * e.n; }
+      if (real.ed === 'mortal') { verdict = t('Mortal'); cls = 'mortal'; pts = -150 * e.n; }
+      else if (real.ed === 'sinvalor') { verdict = t('Amarga: se retira'); cls = 'cuidado'; pts = -12 * e.n; }
+      else { verdict = t('Tóxica: se retira'); cls = 'toxica'; pts = -45 * e.n; }
     } else {
       const q = e.items.reduce((a, it) => a + it.peso * (it.estado === 'pasada' ? 0.25 : 1) * (it.helada ? 0.5 : 1), 0);
       val = contaminated ? 0 : q / 1000 * real.precio;
-      if (right) { verdict = contaminated ? 'Correcta, pero desechada' : 'Correcta'; cls = contaminated ? 'cuidado' : 'ok'; pts = Math.round((8 * e.n + val * 2) * mult); if (cfg.mode === 'experto') newSp.add(real.id); }
-      else { verdict = `Confusión: era ${real.n.toLowerCase()}`; cls = 'cuidado'; pts = Math.round((3 * e.n + val) * mult); }
+      if (right) { verdict = contaminated ? t('Correcta, pero desechada') : t('Correcta'); cls = contaminated ? 'cuidado' : 'ok'; pts = Math.round((8 * e.n + val * 2) * mult); if (cfg.mode === 'experto') newSp.add(real.id); }
+      else { verdict = t('Confusión: era {especie}', { especie: lc(real.n) }); cls = 'cuidado'; pts = Math.round((3 * e.n + val) * mult); }
       const tiny = e.items.filter(it => it.estado === 'boton').length; if (tiny) pts -= 3 * tiny;
       if (!contaminated) { money += val; kgOk += e.g; }
     }
     points += pts;
-    rows.push(`<tr><td><b>${esc(real.n)}</b><br><span class="sci">${esc(real.sci)}</span></td><td>${right ? '<span class="keys">igual</span>' : esc(bel.n)}</td><td class="r num">${e.n}</td><td class="r num">${fmtKg(e.g)}</td><td><span class="pill ${cls}">${esc(verdict)}</span></td><td class="r num">${isEd(real) ? fmtEur(val) : '—'}</td><td class="r num">${pts > 0 ? '+' : ''}${pts}</td></tr>`);
+    rows.push(`<tr><td><b>${esc(real.n)}</b><br><span class="sci">${esc(real.sci)}</span></td><td>${right ? `<span class="keys">${t('igual')}</span>` : esc(bel.n)}</td><td class="r num">${e.n}</td><td class="r num">${fmtKg(e.g)}</td><td><span class="pill ${cls}">${esc(verdict)}</span></td><td class="r num">${isEd(real) ? fmtEur(val) : '—'}</td><td class="r num">${pts > 0 ? '+' : ''}${pts}</td></tr>`);
   }
   let respectPts = 0;
   for (const r of game.respected) { const sp = SPI[r.sp]; if (!isEd(sp)) respectPts += r.believed && !isEd(SPI[r.believed]) ? 8 : 4; else if (r.boton) respectPts += 2; }
@@ -3122,23 +3246,129 @@ function endDay() {
   if (game.late) points -= 30;
   if (contaminated) points -= 100;
   newSp.forEach(id => addCuaderno(id));
-  const rank = points < 0 ? 'Mejor con la guía en la mano' : points < 80 ? 'Paseante del monte' : points < 250 ? 'Setero aficionado' : points < 550 ? 'Setero curtido' : 'Micólogo de campo';
+  const rank = points < 0 ? t('Mejor con la guía en la mano') : points < 80 ? t('Paseante del monte') : points < 250 ? t('Setero aficionado') : points < 550 ? t('Setero curtido') : t('Micólogo de campo');
   const species = new Set(b.map(it => it.sp)).size;
   const card = $('endCard');
-  card.innerHTML = `<div class="card-head"><div><span class="eyebrow">Revisión del micólogo · ${esc(SCEN[cfg.esc].n)} · ${fmtTime(game.time)}</span><div class="rank">${rank}</div></div></div>
-  ${contaminated ? `<div class="alert"><b>Cesta desechada.</b> Había ${mortal.length === 1 ? 'una seta mortal' : mortal.length + ' setas mortales'} (${[...new Set(mortal.map(m => SPI[m.sp].n))].map(esc).join(', ')}). Sus restos pueden contaminar el resto, así que el micólogo tira toda la cesta.</div>` : ''}
+  const mortalNames = [...new Set(mortal.map(m => SPI[m.sp].n))].map(esc).join(', ');
+  card.innerHTML = `<div class="card-head"><div><span class="eyebrow">${t('Revisión del micólogo')} · ${esc(SCEN[cfg.esc].n)} · ${fmtTime(game.time)}</span><div class="rank">${rank}</div></div></div>
+  ${contaminated ? `<div class="alert">${mortal.length === 1 ? t('<b>Cesta desechada.</b> Había una seta mortal ({especies}). Sus restos pueden contaminar el resto, así que el micólogo tira toda la cesta.', { especies: mortalNames }) : t('<b>Cesta desechada.</b> Había {n} setas mortales ({especies}). Sus restos pueden contaminar el resto, así que el micólogo tira toda la cesta.', { n: mortal.length, especies: mortalNames })}</div>` : ''}
   <div class="stats">
-    <div class="stat"><span class="eyebrow">Puntos</span><span class="num">${points}</span></div>
-    <div class="stat"><span class="eyebrow">Peso aprovechable</span><span class="num">${fmtKg(kgOk)}</span></div>
-    <div class="stat"><span class="eyebrow">Valor en mercado</span><span class="num">${fmtEur(money)}</span></div>
-    <div class="stat"><span class="eyebrow">Especies</span><span class="num">${species}</span></div>
+    <div class="stat"><span class="eyebrow">${t('Puntos')}</span><span class="num">${points}</span></div>
+    <div class="stat"><span class="eyebrow">${t('Peso aprovechable')}</span><span class="num">${fmtKg(kgOk)}</span></div>
+    <div class="stat"><span class="eyebrow">${t('Valor en mercado')}</span><span class="num">${fmtEur(money)}</span></div>
+    <div class="stat"><span class="eyebrow">${t('Especies')}</span><span class="num">${species}</span></div>
   </div>
-  ${b.length ? `<div class="tbl-wrap"><table><thead><tr><th>Especie real</th><th>Tu identificación</th><th class="r">Uds.</th><th class="r">Peso</th><th>Veredicto</th><th class="r">Valor</th><th class="r">Puntos</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` : '<p class="empty">Vuelves con la cesta vacía. Revisa el pronóstico: quizá no era el sitio o el momento.</p>'}
-  <p class="keys">${respectPts ? `+${respectPts} puntos por dejar en el monte setas tóxicas y botones pequeños. ` : ''}${game.late ? '−30 puntos por volver de noche. ' : ''}${cfg.mode === 'experto' ? 'Modo experto: los aciertos valen un 50 % más.' : ''}</p>
-  <div class="row-actions"><button class="btn primary" type="button" id="eAgain">Otra jornada</button><button class="btn" type="button" id="eGuide">Abrir la guía</button></div>`;
+  ${b.length ? `<div class="tbl-wrap"><table><thead><tr><th>${t('Especie real')}</th><th>${t('Tu identificación')}</th><th class="r">${t('Uds.')}</th><th class="r">${t('Peso')}</th><th>${t('Veredicto')}</th><th class="r">${t('Valor')}</th><th class="r">${t('Puntos')}</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` : `<p class="empty">${t('Vuelves con la cesta vacía. Revisa el pronóstico: quizá no era el sitio o el momento.')}</p>`}
+  <p class="keys">${respectPts ? t('+{n} puntos por dejar en el monte setas tóxicas y botones pequeños.', { n: respectPts }) + ' ' : ''}${game.late ? t('−30 puntos por volver de noche.') + ' ' : ''}${cfg.mode === 'experto' ? t('Modo experto: los aciertos valen un 50 % más.') : ''}</p>
+  <div class="row-actions"><button class="btn primary" type="button" id="eAgain">${t('Otra jornada')}</button><button class="btn" type="button" id="eGuide">${t('Abrir la guía')}</button></div>`;
   $('eAgain').onclick = backToMenu;
   $('eGuide').onclick = () => { openGuide(); guideState.back = 'mEnd'; };
   paused = true; Snd.car(); openLayer('mEnd'); Snd.weather();
+}
+
+/* =========================================================
+   Idiomas: tablas de datos traducibles, cambio de idioma
+   ========================================================= */
+/* Campos de texto que se traducen en cada tabla (data.<TABLA>[<id>][<campo>] en los paquetes).
+   SEASON_N, ESTADO_T y GNAME son mapas clave → texto (data.<TABLA>[<clave>] = texto);
+   en GNAME la clave es la palabra castellana original. Nunca se traducen ids, nombres científicos,
+   colores, números, rutas de imagen ni créditos. */
+const I18N_TABLES = {
+  SP: { rows: () => SPI, fields: ['n', 'alt', 'nota', 'r'] },
+  SCEN: { rows: () => SCEN, fields: ['n', 'lugar', 'desc'] },
+  TREES: { rows: () => TREES, fields: ['n', 'hint'] },
+  ARB: { rows: () => ARB, fields: ['n', 'hoja', 'corteza', 'fruto', 'porte'] },
+  WEATHER: { rows: () => WEATHER, fields: ['n'] },
+  ED: { rows: () => ED, fields: ['t'] },
+  PJS: { rows: () => Object.fromEntries(PJS.map(p => [p.id, p])), fields: ['d'] },
+  SEASON_N: { map: () => SEASON_N },
+  ESTADO_T: { map: () => ESTADO_T },
+  GNAME: { list: () => GNAME },
+};
+let I18N_SRC = null;
+/* Copia de los textos castellanos originales (se toma una vez, antes de aplicar ningún idioma) */
+function i18nSrc() {
+  if (I18N_SRC) return I18N_SRC;
+  const out = {}, cp = v => JSON.parse(JSON.stringify(v));
+  for (const name in I18N_TABLES) {
+    const d = I18N_TABLES[name], o = out[name] = {};
+    if (d.map) { const m = d.map(); for (const k in m) o[k] = m[k]; }
+    else if (d.list) d.list().forEach(v => { o[v] = v; });
+    else { const rows = d.rows(); for (const id in rows) { const e = {}; d.fields.forEach(f => { if (rows[id][f] != null) e[f] = cp(rows[id][f]); }); o[id] = e; } }
+  }
+  return (I18N_SRC = out);
+}
+/* Escribe en target los textos de tr (o los originales de snap si faltan), solo en los campos de snap.
+   Los objetos se recorren campo a campo; las listas de textos se sustituyen enteras. */
+function overlayText(target, snap, tr) {
+  for (const k in snap) {
+    const sv = snap[k], tv = tr ? tr[k] : undefined;
+    if (typeof sv === 'string') target[k] = typeof tv === 'string' && tv !== '' ? tv : sv;
+    else if (Array.isArray(sv)) target[k] = Array.isArray(tv) && tv.length ? tv.slice() : sv.slice();
+    else if (sv && typeof sv === 'object') { if (!target[k] || typeof target[k] !== 'object') target[k] = {}; overlayText(target[k], sv, tv && typeof tv === 'object' ? tv : null); }
+  }
+}
+const cap1 = s => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+/* Restaura el castellano y aplica data del paquete activo. En catalán, por defecto, los nombres de
+   setas y árboles son los catalanes ya presentes en el código (CA, ARB.ca), salvo que el paquete los cambie. */
+function applyLang() {
+  const src = i18nSrc(), data = (PACK && PACK.data) || {};
+  for (const name in I18N_TABLES) {
+    const d = I18N_TABLES[name], tr = data[name] || {};
+    if (d.map) overlayText(d.map(), src[name], tr);
+    else if (d.list) { const l = d.list(); Object.keys(src[name]).forEach((k, i) => { l[i] = typeof tr[k] === 'string' && tr[k] !== '' ? tr[k] : k; }); }
+    else { const rows = d.rows(); for (const id in src[name]) if (rows[id]) overlayText(rows[id], src[name][id], tr[id]); }
+  }
+  if (LANG === 'ca') {
+    const has = (tb, id) => !!(data[tb] && data[tb][id] && data[tb][id].n);
+    SP.forEach(s => { if (!has('SP', s.id) && s.ca) s.n = cap1(s.ca); });
+    TREE_KEYS.forEach(k => { if (!has('ARB', k) && ARB[k].ca) ARB[k].n = cap1(ARB[k].ca); if (!has('TREES', k) && ARB[k].ca) TREES[k].n = ARB[k].ca; });
+  }
+  document.documentElement.lang = LANG;
+}
+/* Textos del HTML: data-i18n="texto" (innerHTML) y data-i18n-attr="atributo:texto;atributo:texto" */
+function applyStaticI18n() {
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = translate(el.getAttribute('data-i18n')); });
+  document.querySelectorAll('[data-i18n-attr]').forEach(el => el.getAttribute('data-i18n-attr').split(';').forEach(p => { const i = p.indexOf(':'); if (i > 0) el.setAttribute(p.slice(0, i).trim(), translate(p.slice(i + 1))); }));
+  document.documentElement.lang = LANG;
+}
+/* Pista regional: el nombre catalán si se juega en castellano y el castellano si se juega en catalán */
+function regionalName(tbl, id) {
+  if (LANG === 'es') return tbl === 'SP' ? (CA[id] || '') : (ARB[id] && ARB[id].ca) || '';
+  if (LANG === 'ca') { const e = i18nSrc()[tbl][id]; return (e && e.n) || ''; }
+  return '';
+}
+function regionalHtml(tbl, id, style) {
+  const v = regionalName(tbl, id); if (!v) return '';
+  return `<span class="ca"${style ? ` style="${style}"` : ''}><span class="pre">${LANG === 'ca' ? t('cast.') : t('cat.')} </span>${esc(v)}</span>`;
+}
+function regionalParen(tbl, id, long) {
+  const v = regionalName(tbl, id); if (!v) return '';
+  if (!long) return ` (${esc(v)})`;
+  return ' (' + (LANG === 'ca' ? t('en castellano, {nombre}', { nombre: esc(v) }) : t('en catalán, {nombre}', { nombre: esc(v) })) + ')';
+}
+function refreshLang() {
+  applyLang(); applyStaticI18n();
+  const sel = $('langSel'); if (sel) sel.value = LANG;
+  if (!$('menuKeys').hasAttribute('data-i18n')) syncMenuKeys();
+  syncSoundBtn(); syncMusicBtn();
+}
+function setLang(l) {
+  store.set('setero.lang', l);
+  loadLang(l, () => {
+    refreshLang();
+    if (mode === 'menu') { buildMenu(); syncMenu(); updateForecast(); updateMapcap(); }
+    else if (game) updateHud();
+  });
+}
+/* Catálogo fuente { ui, data } tal como lo genera tools/extract_i18n.js (para depurar desde la consola) */
+function i18nSource() {
+  const ui = {}, code = SELF_SCRIPT ? SELF_SCRIPT.textContent : '';
+  const re = /(?<![\w$.])(?<!function )t\(\s*('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")/g;
+  let m; while ((m = re.exec(code))) { try { const k = Function('"use strict";return (' + m[1] + ');')(); ui[k] = k; } catch (e) { /* literal no válido */ } }
+  STATIC_KEYS.forEach(k => { ui[k] = k; });
+  const sortDeep = v => (v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).sort().reduce((o, k) => { o[k] = sortDeep(v[k]); return o; }, {}) : v);
+  return sortDeep({ ui, data: i18nSrc() });
 }
 
 /* =========================================================
@@ -3173,8 +3403,13 @@ function setTouch(on) {
   document.body.classList.toggle('touch', on);
   const pr = $('prompt');
   if (on) $('touchrow').insertBefore(pr, $('tSearch')); else $('hud').querySelector('.hud-bottom').insertBefore(pr, $('touchrow'));
-  $('menuKeys').textContent = on ? 'Toca el mapa para ir a un sitio, o mantén el dedo pulsado y el personaje te sigue. Acerca o aleja con los botones + y − o pellizcando. Toca una seta para examinarla y el botón naranja para rastrear el suelo.' : '';
-  if (!on) $('menuKeys').innerHTML = 'Camina con WASD o flechas, o toca el mapa. Rueda o <kbd>+</kbd>/<kbd>−</kbd>: zoom. <kbd>E</kbd> examinar · <kbd>Espacio</kbd> rastrear · <kbd>G</kbd> guía · <kbd>M</kbd> mapa';
+  syncMenuKeys();
+}
+/* Ayuda de controles del menú; al cambiar de modo táctil deja de ser el texto estático del HTML */
+function syncMenuKeys() {
+  const el = $('menuKeys'); el.removeAttribute('data-i18n');
+  if (document.body.classList.contains('touch')) el.textContent = t('Toca el mapa para ir a un sitio, o mantén el dedo pulsado y el personaje te sigue. Acerca o aleja con los botones + y − o pellizcando. Toca una seta para examinarla y el botón naranja para rastrear el suelo.');
+  else el.innerHTML = t('Camina con WASD o flechas, o toca el mapa. Rueda o <kbd>+</kbd>/<kbd>−</kbd>: zoom. <kbd>E</kbd> examinar · <kbd>Espacio</kbd> rastrear · <kbd>G</kbd> guía · <kbd>M</kbd> mapa');
 }
 setTouch(!!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || navigator.maxTouchPoints > 0 && innerWidth < 900);
 addEventListener('pointerdown', e => { if (e.pointerType === 'touch') setTouch(true); else if (e.pointerType === 'mouse' && innerWidth >= 900) setTouch(false); }, true);
@@ -3230,7 +3465,12 @@ $('bBasket').onclick = openBasket; $('hBasket').onclick = openBasket;
 $('bMap').onclick = openMap; $('mini').onclick = openMap;
 $('bPause').onclick = openPause;
 $('prompt').onclick = interact;
-const syncSoundBtn = () => { const b = $('bSound'); b.setAttribute('aria-pressed', String(Snd.on)); b.textContent = Snd.on ? 'Sonido sí' : 'Sonido no'; };
+const Mus = window.SeteroMusic || { on: false, set() {}, unlock() {}, mood() {} };
+const syncMusicBtn = () => { $('bMusic').setAttribute('aria-pressed', String(Mus.on)); $('bMusic').textContent = Mus.on ? t('Música sí') : t('Música no'); $('bMusicMenu').setAttribute('aria-pressed', String(Mus.on)); };
+const toggleMusic = e => { Mus.set(!Mus.on); syncMusicBtn(); if (e) e.currentTarget.blur(); };
+$('bMusic').onclick = toggleMusic; $('bMusicMenu').onclick = toggleMusic;
+syncMusicBtn();
+const syncSoundBtn = () => { const b = $('bSound'); b.setAttribute('aria-pressed', String(Snd.on)); b.textContent = Snd.on ? t('Sonido sí') : t('Sonido no'); };
 $('bSound').onclick = e => { Snd.set(!Snd.on); syncSoundBtn(); e.currentTarget.blur(); };
 syncSoundBtn();
 addEventListener('resize', resize);
@@ -3252,11 +3492,18 @@ function frame(now) {
 }
 function boot(data) {
   try { if (data && data.cfg) Object.assign(cfg, data.cfg); } catch (e) { /* sin datos previos */ }
-  resize(); buildMenu(); syncMenu(); menuChanged(); setaPortrait($('loadLogo'), SPI.cantharellus_cibarius, 'adulta', { bg1: '#1b2b21', bg2: '#1b2b21', ground: '#4a3d2c' });
-  requestAnimationFrame(frame);
+  // El idioma se carga y aplica antes de construir el menú (sin destello en castellano)
+  const menu = $('menu'); menu.style.visibility = 'hidden';
+  i18nSrc();
+  loadLang(LANG, () => {
+    refreshLang(); menu.style.visibility = '';
+    $('langSel').onchange = e => setLang(e.target.value);
+    resize(); buildMenu(); syncMenu(); menuChanged(); setaPortrait($('loadLogo'), SPI.cantharellus_cibarius, 'adulta', { bg1: '#1b2b21', bg2: '#1b2b21', ground: '#4a3d2c' });
+    requestAnimationFrame(frame);
+  });
 }
 try { window.claude && window.claude.hot && window.claude.hot.snapshot && window.claude.hot.snapshot(() => ({ cfg })); } catch (e) { /* visor sin recarga en caliente */ }
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot); else boot((window.claude && window.claude.hot && window.claude.hot.data) || {});
-window.__setero = { SP, SPI, factorG, cfg, updateFx, doSearch, get scan() { return scan; }, get world() { return world; }, get game() { return game; }, P, startGame, regen, render, update, paintGroundSteps, assetsFor, spriteCache, get ground() { return ground; }, keys };
+window.__setero = { SP, SPI, factorG, cfg, updateFx, doSearch, get scan() { return scan; }, get world() { return world; }, get game() { return game; }, P, startGame, regen, render, update, paintGroundSteps, assetsFor, spriteCache, get ground() { return ground; }, keys, i18nSource, get lang() { return LANG; }, setLang };
 })();
 </script>
