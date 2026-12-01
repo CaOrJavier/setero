@@ -65,6 +65,7 @@ kbd{font-family:var(--f-data);font-size:.7rem;padding:.05rem .32rem;border:1px s
 .menu-col{display:flex;flex-direction:column;gap:18px;min-width:0}
 .menu-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .menu-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+@media (max-width:520px){.menu-tools{display:grid;grid-template-columns:1fr auto auto;width:100%}.menu-tools #bGuideMenu{grid-column:1 / -1}.menu-tools .langbox{min-width:0}}
 .langbox{position:relative;display:inline-flex;align-items:center;border-radius:10px;transition:transform .15s,box-shadow .2s}
 .langbox:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.28)}
 .langbox svg{position:absolute;left:.75rem;width:18px;height:18px;color:var(--liquen);pointer-events:none}
@@ -213,6 +214,29 @@ body.touch .toolbar .btn{flex:1 1 0;padding:.35rem .2rem;font-size:.78rem;min-he
 .card{background:var(--panel);border:1px solid var(--borde);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.5);width:min(880px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;padding:20px;display:flex;flex-direction:column;gap:16px}
 .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .card-head h2{font-size:1.5rem;line-height:1.1}
+/* Logros */
+#bLogros svg{width:18px;height:18px}
+#bLogros .badge{font-family:var(--f-data);font-size:.72rem;color:var(--rebozuelo)}
+.logros-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.logro{display:flex;gap:11px;align-items:flex-start;padding:11px 12px;border-radius:12px;background:var(--panel-2);border:1px solid var(--borde)}
+.logro .ic{font-size:1.6rem;line-height:1;width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:10px;background:rgba(0,0,0,.18)}
+.logro b{font-family:var(--f-display);font-size:.95rem;display:block}
+.logro p{font-size:.8rem;color:var(--liquen);line-height:1.3;margin-top:2px}
+.logro .prog{height:5px;border-radius:9px;background:rgba(255,255,255,.08);margin-top:7px;overflow:hidden}
+.logro .prog i{display:block;height:100%;background:var(--rebozuelo);border-radius:9px}
+.logro .when{font-size:.72rem;color:var(--ok);margin-top:5px;font-family:var(--f-data)}
+.logro.locked .ic{filter:grayscale(1);opacity:.45}
+.logro.locked b{color:var(--liquen)}
+.logro.got{border-color:rgba(242,163,60,.55);background:linear-gradient(160deg,#2f4230,var(--panel-2))}
+.logro.got .ic{background:rgba(242,163,60,.16)}
+.stat-row{display:flex;flex-wrap:wrap;gap:8px}
+.stat-row span{background:var(--panel-2);border:1px solid var(--borde);border-radius:10px;padding:6px 10px;font-size:.82rem}
+.stat-row b{font-family:var(--f-data);color:var(--rebozuelo);margin-right:4px}
+.danger-zone{border-top:1px solid var(--borde);padding-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.btn.danger{border-color:#7a3b2e;color:#f3b7a6}
+.btn.danger.solid{background:#8f3424;border-color:#8f3424;color:#fff}
+.new-logros{display:flex;flex-wrap:wrap;gap:8px}
+.new-logros span{display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border-radius:99px;background:rgba(242,163,60,.14);border:1px solid rgba(242,163,60,.5);font-weight:700;font-size:.85rem;animation:pop .5s ease both}
 .x{background:transparent;border:1px solid var(--borde);border-radius:10px;width:38px;height:38px;flex:none;font-size:1.2rem;line-height:1}
 .find{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px}
 .find-pic{display:flex;flex-direction:column;gap:8px}
@@ -372,6 +396,7 @@ td.r,th.r{text-align:right}
         <option value="pl">Polski</option>
       </select></label>
       <button class="btn icon-btn" id="bMusicMenu" type="button" aria-pressed="false" aria-label="Música" data-i18n-attr="aria-label:Música;title:Música" title="Música"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button>
+      <button class="btn" id="bLogros" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg><span data-i18n="Logros">Logros</span><span class="badge" id="logrosN"></span></button>
       <button class="btn" id="bGuideMenu" type="button" data-i18n="Guía de campo">Guía de campo</button>
     </div>
   </div>
@@ -488,6 +513,7 @@ td.r,th.r{text-align:right}
 <div class="overlay" id="mBasket" hidden><div class="card" id="basketCard" role="dialog" aria-modal="true" aria-label="Cesta" data-i18n-attr="aria-label:Cesta"></div></div>
 <div class="overlay" id="mMap" hidden><div class="card" id="mapCard" role="dialog" aria-modal="true" aria-label="Mapa" data-i18n-attr="aria-label:Mapa"></div></div>
 <div class="overlay" id="mPause" hidden><div class="card" id="pauseCard" role="dialog" aria-modal="true" aria-label="Pausa" data-i18n-attr="aria-label:Pausa" style="width:min(460px,100%)"></div></div>
+<div class="overlay" id="mLogros" hidden><div class="card" id="logrosCard" role="dialog" aria-modal="true" aria-label="Logros" data-i18n-attr="aria-label:Logros"></div></div>
 <div class="overlay" id="mEnd" hidden><div class="card" id="endCard" role="dialog" aria-modal="true" aria-label="Revisión de la cesta" data-i18n-attr="aria-label:Revisión de la cesta"></div></div>
 
 <script src="musica.js"></script>
@@ -2619,7 +2645,7 @@ function updateScan(dt) {
   scan.t += dt;
   for (const h of scan.hits) if (!h.fired && scan.t >= h.at) {
     h.fired = true; h.s.glint = 2.5;
-    if (h.hidden) { h.s.revealed = true; h.s.ring = 1; scan.found++; Snd.ping(scan.found); }
+    if (h.hidden) { h.s.revealed = true; h.s.ring = 1; scan.found++; game.ocultas = (game.ocultas || 0) + 1; Snd.ping(scan.found); }
     else h.s.ring = 1;
   }
   if (!scan.done && scan.t >= SCAN_DUR) {
@@ -2985,7 +3011,7 @@ function drawMini() {
 }
 
 /* ---------- Capas ---------- */
-const LAYERS = ['mFind', 'mGuide', 'mBasket', 'mMap', 'mPause', 'mEnd'];
+const LAYERS = ['mFind', 'mGuide', 'mBasket', 'mMap', 'mPause', 'mEnd', 'mLogros'];
 function openLayer(id) { Snd.open(); for (const l of LAYERS) { $(l).classList.remove('closing'); if (l !== id) $(l).hidden = true; } $(id).hidden = false; paused = mode === 'play'; for (const k in keys) keys[k] = false; const f = $(id).querySelector('button, input'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 30); }
 function closeLayer(id) { const el = $(id); if (el.hidden || el.classList.contains('closing')) return; el.classList.add('closing'); setTimeout(() => { if (!el.classList.contains('closing')) return; el.hidden = true; el.classList.remove('closing'); if (LAYERS.every(l => $(l).hidden)) paused = false; cv.focus && cv.focus(); }, reduceMotion ? 0 : 170); }
 function closeAll() { for (const l of LAYERS) $(l).hidden = true; paused = false; }
@@ -3202,15 +3228,97 @@ function askEnd() {
 }
 
 /* ---------- Revisión final ---------- */
+/* =========================================================
+   Logros y estadísticas (se guardan en el navegador)
+   ========================================================= */
+const STATS0 = { dias: 0, g: 0, eur: 0, aciertos: 0, ocultas: 0, prudente: 0, escenarios: [], estaciones: [], mejor: 0 };
+let stats = Object.assign({}, STATS0, store.get('setero.stats', {}));
+let logros = store.get('setero.logros', {});
+const cuadernoN = () => Object.keys(cuaderno).length;
+/* [id, icono, nombre, descripción, objetivo, progreso actual (o null si es de una sola vez)] */
+const LOGROS = [
+  ['primera', '🥾', () => t('Primera jornada'), () => t('Termina tu primera jornada en el monte.'), 1, () => stats.dias],
+  ['cesta1', '🧺', () => t('Cesta llena'), () => t('Vuelve con 1 kg aprovechable en una sola jornada.'), 0, null],
+  ['despensa', '🏺', () => t('Despensa de otoño'), () => t('Recoge 10 kg aprovechables en total.'), 10000, () => stats.g],
+  ['ojo', '🔍', () => t('Ojo de setero'), () => t('Acierta 25 identificaciones.'), 25, () => stats.aciertos],
+  ['cuaderno', '📓', () => t('Cuaderno de campo'), () => t('Ten 20 especies en tu cuaderno.'), 20, cuadernoN],
+  ['enciclopedia', '📚', () => t('Micólogo enciclopédico'), () => t('Completa el cuaderno con todas las especies.'), SP.length, cuadernoN],
+  ['nariz', '🐗', () => t('Nariz fina'), () => t('Descubre 50 setas escondidas rastreando.'), 50, () => stats.ocultas],
+  ['prudencia', '🛡️', () => t('Prudencia'), () => t('Deja en el monte 10 setas tóxicas o mortales.'), 10, () => stats.prudente],
+  ['calavera', '💀', () => t('Te conozco'), () => t('Reconoce una seta mortal y déjala donde está.'), 0, null],
+  ['trotamontes', '🗺️', () => t('Trotamontes'), () => t('Sal a los 6 escenarios.'), 6, () => stats.escenarios.length],
+  ['anyo', '🍂', () => t('Todo el año'), () => t('Sal al monte en las 4 estaciones.'), 4, () => stats.estaciones.length],
+  ['sinred', '🎯', () => t('Sin red'), () => t('Termina una jornada en modo experto sin ningún error.'), 0, null],
+  ['maestro', '👑', () => t('Maestro setero'), () => t('Consigue 550 puntos en una jornada.'), 0, null],
+  ['rey', '🍄', () => t('Rey del bosque'), () => t('Lleva a casa un boletus.'), 0, null],
+  ['lluvia', '☔', () => t('Bajo la lluvia'), () => t('Termina una jornada con llovizna o tormenta.'), 0, null],
+  ['nieve', '❄️', () => t('Huellas en la nieve'), () => t('Termina una jornada con nieve.'), 0, null],
+  ['frontal', '🌙', () => t('Con el frontal'), () => t('Vuelve al coche de noche.'), 0, null],
+  ['contenedor', '🗑️', () => t('Al contenedor'), () => t('El micólogo te tira la cesta entera por una seta mortal.'), 0, null],
+];
+function unlock(ids) {
+  const nuevos = [];
+  for (const id of ids) if (!logros[id]) { logros[id] = Date.now(); nuevos.push(id); }
+  if (nuevos.length) store.set('setero.logros', logros);
+  return nuevos;
+}
+/* Al terminar la jornada: suma estadísticas y comprueba logros. Devuelve los logros nuevos. */
+function logrosDia(r) {
+  stats.dias++; stats.g += r.kgOk; stats.eur += r.money; stats.aciertos += r.aciertos; stats.ocultas += game.ocultas || 0; stats.prudente += r.prudente;
+  if (!stats.escenarios.includes(cfg.esc)) stats.escenarios.push(cfg.esc);
+  if (!stats.estaciones.includes(cfg.season)) stats.estaciones.push(cfg.season);
+  stats.mejor = Math.max(stats.mejor, r.points);
+  store.set('setero.stats', stats);
+  const ids = [];
+  for (const L of LOGROS) if (L[4] && L[5] && L[5]() >= L[4]) ids.push(L[0]);
+  if (r.kgOk >= 1000) ids.push('cesta1');
+  if (r.calavera) ids.push('calavera');
+  if (cfg.mode === 'experto' && game.basket.length && !r.errores) ids.push('sinred');
+  if (r.points >= 550) ids.push('maestro');
+  if (r.boletus) ids.push('rey');
+  if (cfg.weather === 'llovizna' || cfg.weather === 'tormenta') ids.push('lluvia');
+  if (cfg.weather === 'nieve') ids.push('nieve');
+  if (game.late) ids.push('frontal');
+  if (r.contaminated) ids.push('contenedor');
+  return unlock(ids);
+}
+const logroById = id => LOGROS.find(L => L[0] === id);
+function syncLogrosBtn() { const n = Object.keys(logros).length; $('logrosN').textContent = n ? `${n}/${LOGROS.length}` : ''; }
+function openLogros() {
+  const card = $('logrosCard'), n = Object.keys(logros).length, fmtD = ts => new Date(ts).toLocaleDateString(LOCALES[LANG] || 'es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+  const items = LOGROS.map(([id, ic, nm, ds, goal, cur]) => {
+    const got = !!logros[id], v = cur ? Math.min(goal, cur()) : 0;
+    const prog = !got && goal > 1 ? `<div class="prog"><i style="width:${Math.round(v / goal * 100)}%"></i></div><div class="keys num" style="margin-top:3px">${id === 'despensa' ? `${fmtKg(v)} / ${fmtKg(goal)}` : `${v} / ${goal}`}</div>` : '';
+    return `<div class="logro ${got ? 'got' : 'locked'}"><span class="ic">${ic}</span><div><b>${esc(nm())}</b><p>${esc(ds())}</p>${prog}${got ? `<div class="when">✓ ${fmtD(logros[id])}</div>` : ''}</div></div>`;
+  }).join('');
+  card.innerHTML = `<div class="card-head"><div><span class="eyebrow">${t('Logros')}</span><h2>${t('{n} de {total} logros', { n, total: LOGROS.length })}</h2></div><button class="x" type="button" aria-label="${esc(t('Cerrar'))}" id="lgClose">×</button></div>
+    <div class="stat-row"><span><b>${stats.dias}</b>${t('jornadas')}</span><span><b>${fmtKg(stats.g)}</b>${t('recogidos')}</span><span><b>${fmtEur(stats.eur)}</b>${t('en mercado')}</span><span><b>${cuadernoN()}/${SP.length}</b>${t('especies en el cuaderno')}</span><span><b>${stats.mejor}</b>${t('mejor puntuación')}</span></div>
+    <div class="logros-grid">${items}</div>
+    <div class="danger-zone" id="lgDanger"><p class="keys">${t('Borrar la partida elimina los logros, las estadísticas y el cuaderno de especies. El idioma y el sonido se mantienen.')}</p><button class="btn danger" type="button" id="lgReset">${t('Borrar partida')}</button></div>`;
+  $('lgClose').onclick = () => closeLayer('mLogros');
+  $('lgReset').onclick = () => {
+    $('lgDanger').innerHTML = `<p><b>${t('¿Seguro que quieres borrar la partida?')}</b> <span class="keys">${t('No se puede deshacer.')}</span></p><div class="row-actions"><button class="btn danger solid" type="button" id="lgYes">${t('Sí, borrar todo')}</button><button class="btn" type="button" id="lgNo">${t('Cancelar')}</button></div>`;
+    $('lgNo').onclick = openLogros;
+    $('lgYes').onclick = () => {
+      for (const k of ['setero.stats', 'setero.logros', 'setero.cuaderno']) try { localStorage.removeItem(k); } catch (e) { /* sin almacenamiento */ }
+      stats = Object.assign({}, STATS0, { escenarios: [], estaciones: [] }); logros = {}; for (const k in cuaderno) delete cuaderno[k];
+      syncLogrosBtn(); openLogros(); toast(t('Partida borrada. Empiezas de cero.'));
+    };
+  };
+  if ($('mLogros').hidden) openLayer('mLogros');
+}
+
 function endDay() {
   game.over = true;
   const b = game.basket, mortal = b.filter(it => SPI[it.sp].ed === 'mortal');
   const contaminated = mortal.length > 0;
   let points = 0, money = 0, kgOk = 0; const rows = [];
   const mult = cfg.mode === 'experto' ? 1.5 : 1, newSp = new Set();
+  let aciertos = 0, errores = 0, boletus = false;
   for (const e of groupBasket(b, true)) {
     const real = SPI[e.sp], bel = SPI[e.believed], right = e.sp === e.believed;
     let verdict, cls, pts = 0, val = 0;
+    if (right && isEd(real)) aciertos += e.n; if (!right || !isEd(real)) errores++; if (right && !contaminated && /^boletus_(edulis|aereus|pinophilus|reticulatus)$/.test(real.id)) boletus = true;
     if (!isEd(real)) {
       if (real.ed === 'mortal') { verdict = t('Mortal'); cls = 'mortal'; pts = -150 * e.n; }
       else if (real.ed === 'sinvalor') { verdict = t('Amarga: se retira'); cls = 'cuidado'; pts = -12 * e.n; }
@@ -3232,6 +3340,9 @@ function endDay() {
   if (game.late) points -= 30;
   if (contaminated) points -= 100;
   newSp.forEach(id => addCuaderno(id));
+  const prudente = game.respected.filter(r => !isEd(SPI[r.sp])).length, calavera = game.respected.some(r => SPI[r.sp].ed === 'mortal' && r.believed === r.sp);
+  const nuevos = logrosDia({ points, kgOk, money, aciertos, errores, boletus, prudente, calavera, contaminated });
+  const nuevosHtml = nuevos.length ? `<div><span class="eyebrow">${t('Logros desbloqueados')}</span><div class="new-logros">${nuevos.map(id => { const L = logroById(id); return `<span>${L[1]} ${esc(L[2]())}</span>`; }).join('')}</div></div>` : '';
   const rank = points < 0 ? t('Mejor con la guía en la mano') : points < 80 ? t('Paseante del monte') : points < 250 ? t('Setero aficionado') : points < 550 ? t('Setero curtido') : t('Micólogo de campo');
   const species = new Set(b.map(it => it.sp)).size;
   const card = $('endCard');
@@ -3246,10 +3357,12 @@ function endDay() {
   </div>
   ${b.length ? `<div class="tbl-wrap"><table><thead><tr><th>${t('Especie real')}</th><th>${t('Tu identificación')}</th><th class="r">${t('Uds.')}</th><th class="r">${t('Peso')}</th><th>${t('Veredicto')}</th><th class="r">${t('Valor')}</th><th class="r">${t('Puntos')}</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` : `<p class="empty">${t('Vuelves con la cesta vacía. Revisa el pronóstico: quizá no era el sitio o el momento.')}</p>`}
   <p class="keys">${respectPts ? t('+{n} puntos por dejar en el monte setas tóxicas y botones pequeños.', { n: respectPts }) + ' ' : ''}${game.late ? t('−30 puntos por volver de noche.') + ' ' : ''}${cfg.mode === 'experto' ? t('Modo experto: los aciertos valen un 50 % más.') : ''}</p>
+  ${nuevosHtml}
   <div class="row-actions"><button class="btn primary" type="button" id="eAgain">${t('Otra jornada')}</button><button class="btn" type="button" id="eGuide">${t('Abrir la guía')}</button></div>`;
   $('eAgain').onclick = backToMenu;
   $('eGuide').onclick = () => { openGuide(); guideState.back = 'mEnd'; };
-  paused = true; Snd.car(); openLayer('mEnd'); Snd.weather();
+  paused = true; Snd.car(); openLayer('mEnd'); Snd.weather(); syncLogrosBtn();
+  if (nuevos.length) setTimeout(() => Snd.right(), 700);
 }
 
 /* =========================================================
@@ -3456,6 +3569,7 @@ const syncMusicBtn = () => { $('bMusic').setAttribute('aria-pressed', String(Mus
 const toggleMusic = e => { Mus.set(!Mus.on); syncMusicBtn(); if (e) e.currentTarget.blur(); };
 $('bMusic').onclick = toggleMusic; $('bMusicMenu').onclick = toggleMusic;
 syncMusicBtn();
+$('bLogros').onclick = openLogros; syncLogrosBtn();
 const syncSoundBtn = () => { const b = $('bSound'); b.setAttribute('aria-pressed', String(Snd.on)); b.textContent = Snd.on ? t('Sonido sí') : t('Sonido no'); };
 $('bSound').onclick = e => { Snd.set(!Snd.on); syncSoundBtn(); e.currentTarget.blur(); };
 syncSoundBtn();
