@@ -1257,6 +1257,10 @@
     "Sonidos": "Sounds",
     "Pantalla completa": "Full screen",
     "Salir de pantalla completa": "Exit full screen",
-    "Este navegador no deja poner la pantalla completa.": "This browser does not allow full screen."
+    "Este navegador no deja poner la pantalla completa.": "This browser does not allow full screen.",
+    "Setas que quedan en el monte": "Mushrooms left in the woods",
+    "queda": "left",
+    "quedan": "left",
+    "Árbol": "Tree"
   }
 }
