@@ -1973,10 +1973,16 @@ function bridgesOf(w) {
   return w.bridges;
 }
 const CHUNK = 384;
+function otherScaleChunk(gp, cx, cy) {
+  const pre = cx + ',' + cy + ','; let best = null;
+  for (const [k, c] of gp.chunks) if (k.startsWith(pre)) { const s = +k.slice(pre.length); if (!best || s > best.s) best = { c, s }; }
+  return best;
+}
 function drawGround(gp, x0, y0, vw, vh, z) {
   const s = clamp(z, 1, document.body.classList.contains('touch') ? 1.6 : 2.4), sk = Math.round(s * 10) / 10;
   const Wp = gp.w.W * TILE, Hp = gp.w.H * TILE;
-  const maxChunks = document.body.classList.contains('touch') ? 16 : 26, ovk = gp.overview.width / Wp;
+  const touch = document.body.classList.contains('touch'), chunkPx = (CHUNK * sk) * (CHUNK * sk);
+  const maxChunks = clamp(Math.floor((touch ? 14e6 : 34e6) / chunkPx), touch ? 16 : 26, touch ? 40 : 72), ovk = gp.overview.width / Wp;
   let budget = 1; gp.missing = 0;
   const tEnd = performance.now() + (document.body.classList.contains('touch') ? 7 : 10);
   const advance = () => { const j = gp.job; if (!j) return; while (performance.now() < tEnd) { const r = j.it.next(); if (r.done) { gp.chunks.set(j.key, r.value); if (gp.chunks.size > maxChunks) gp.chunks.delete(gp.chunks.keys().next().value); gp.job = null; return; } } };
@@ -1987,14 +1993,21 @@ function drawGround(gp, x0, y0, vw, vh, z) {
     const key = cx + ',' + cy + ',' + sk; let ch = gp.chunks.get(key);
     if (!ch && budget > 0) { budget--; ch = make(cx, cy, key); }
     if (ch) { gp.chunks.delete(key); gp.chunks.set(key, ch); ctx.drawImage(ch, cx * CHUNK, cy * CHUNK, ch.width / sk, ch.height / sk); }
+    else if ((ch = otherScaleChunk(gp, cx, cy))) { gp.missing++; ctx.drawImage(ch.c, cx * CHUNK, cy * CHUNK, ch.c.width / ch.s, ch.c.height / ch.s); }
     else { gp.missing++; const cw = Math.min(CHUNK, Wp - cx * CHUNK), chh = Math.min(CHUNK, Hp - cy * CHUNK); ctx.drawImage(gp.overview, cx * CHUNK * ovk, cy * CHUNK * ovk, cw * ovk, chh * ovk, cx * CHUNK, cy * CHUNK, cw, chh); }
   }
   // con el fotograma libre, prepara un trozo vecino antes de que entre en pantalla
+  // (primero el anillo pegado a la pantalla, luego el segundo si cabe en la caché; hacia donde camina antes)
   if (budget > 0 && !gp.job) {
-    for (let cy = r0 - 1; cy <= r1 + 1 && budget > 0; cy++) for (let cx = c0 - 1; cx <= c1 + 1 && budget > 0; cx++) {
+    const ring2 = maxChunks >= (c1 - c0 + 5) * (r1 - r0 + 5), mx = cam.vx || 0, my = cam.vy || 0, cands = [];
+    for (let R = 1; R <= (ring2 ? 2 : 1); R++) for (let cy = r0 - R; cy <= r1 + R; cy++) for (let cx = c0 - R; cx <= c1 + R; cx++) {
       if (cx < 0 || cy < 0 || cx * CHUNK >= Wp || cy * CHUNK >= Hp) continue;
-      const key = cx + ',' + cy + ',' + sk; if (gp.chunks.has(key)) continue; budget--; make(cx, cy, key);
+      const ring = Math.max(c0 - cx, cx - c1, r0 - cy, cy - r1, 0); if (ring !== R) continue;
+      const key = cx + ',' + cy + ',' + sk; if (gp.chunks.has(key)) continue;
+      const ax = cx < c0 ? -1 : cx > c1 ? 1 : 0, ay = cy < r0 ? -1 : cy > r1 ? 1 : 0;
+      cands.push([R * 2 - (ax * mx + ay * my > 0 ? 1 : 0), cx, cy, key]);
     }
+    if (cands.length) { cands.sort((p, q) => p[0] - q[0]); const [, cx, cy, key] = cands[0]; budget--; make(cx, cy, key); }
   }
 }
 
@@ -2053,15 +2066,20 @@ function resize() {
   DS = dpr * zoom;
   initParticles();
 }
-const perf = { acc: 0, n: 0, good: 0, last: 0 };
+const perf = { acc: 0, n: 0, good: 0, bad: 0, drops: 0, lowered: 0, cool: 0 };
+/* Resolución dinámica con histéresis: solo baja si el juego va lento de forma sostenida (2 tandas de 3 s),
+   en escalones grandes, y solo vuelve a subir tras 30 s estable. Tras dos bajadas se queda fija:
+   así la imagen no se desenfoca y enfoca una y otra vez. */
 function adaptQuality(dt) {
-  if (document.visibilityState !== 'visible' || dt > 0.25 || mode !== 'play' || launching) { perf.acc = 0; perf.n = 0; return; }
+  if (document.visibilityState !== 'visible' || dt > 0.25 || mode !== 'play' || launching || paused) { perf.acc = 0; perf.n = 0; return; }
+  if (perf.cool > 0) { perf.cool -= dt; return; }
   perf.acc += dt; perf.n++;
-  if (perf.acc < 2) return;
+  if (perf.acc < 3) return;
   const fps = perf.n / perf.acc; perf.acc = 0; perf.n = 0;
-  if (fps < 42 && RS > RS_MIN) { RS = Math.max(RS_MIN, Math.round((RS - 0.1) * 10) / 10); perf.good = 0; resize(); }
-  else if (fps > 57) { if (++perf.good >= 3 && RS < 1) { RS = Math.min(1, Math.round((RS + 0.1) * 10) / 10); perf.good = 0; resize(); } }
-  else perf.good = 0;
+  if (fps < 40) { perf.bad++; perf.good = 0; } else if (fps > 57) { perf.good++; perf.bad = 0; } else { perf.good = 0; perf.bad = 0; }
+  const now = performance.now();
+  if (perf.bad >= 2 && RS > RS_MIN) { RS = Math.max(RS_MIN, Math.round((RS - 0.2) * 10) / 10); perf.bad = 0; perf.drops++; perf.lowered = now; perf.cool = 2; resize(); }
+  else if (perf.good >= 5 && RS < 1 && perf.drops < 2 && now - perf.lowered > 30000) { RS = Math.min(1, Math.round((RS + 0.2) * 10) / 10); perf.good = 0; perf.cool = 2; resize(); }
 }
 const PART = { rain: [], snow: [], leaves: [], flies: [] };
 function initParticles() {
@@ -2099,7 +2117,7 @@ function render(t) {
   cx -= menuW / 2; cy += menuH / 2;
   cx = vw >= Wp ? Wp / 2 : clamp(cx, vw / 2, Wp - vw / 2);
   cy = vh >= Hp ? Hp / 2 : clamp(cy, vh / 2, Hp - vh / 2);
-  const x0 = cx - vw / 2, y0 = cy - vh / 2;
+  const x0 = Math.round((cx - vw / 2) * z) / z, y0 = Math.round((cy - vh / 2) * z) / z;
   ctx.setTransform(1, 0, 0, 1, 0, 0); if (vw > Wp || vh > Hp) { ctx.fillStyle = '#142019'; ctx.fillRect(0, 0, cv.width, cv.height); }
   ctx.setTransform(z, 0, 0, z, -x0 * z, -y0 * z);
   ctx.imageSmoothingEnabled = true;
@@ -2124,6 +2142,7 @@ function render(t) {
         const s = treeSprite(o.type, cfg.season, o.v, snowy), sc = o.sc, dw = s.c.width * sc, dh = s.c.height * sc, X = o.x * TILE, Y = o.y * TILE;
         let a = 1;
         if (mode === 'play' && P.y < o.y + 0.2 && P.y > o.y + (s.cy * (s.k ? 1 : 1) * sc - s.cr * 1.25 * sc) / TILE && Math.abs(P.x - o.x) < s.cr * 1.2 * sc / TILE) a = 0.32;
+        o.fa = o.fa == null ? a : o.fa + (a - o.fa) * Math.min(1, RDT * 9); if (Math.abs(o.fa - a) < 0.01) o.fa = a; a = o.fa;
         if (a < 1) ctx.globalAlpha = a;
         const k = s.k || 1; ctx.drawImage(k !== 1 ? preScaled(s.c, k) : s.c, X - s.ax * sc * k, Y - s.ay * sc * k, s.c.width * sc * k, s.c.height * sc * k);
         ctx.globalAlpha = 1; break;
@@ -2206,9 +2225,12 @@ function drawObjSprite(s, X, Y) {
 }
 /* Copia de un sprite reducida a la escala de pantalla actual: dibujar 1:1 es mucho más barato que reducir cada fotograma */
 let DS = 1;
+let preBudget = 8; // reescalados por fotograma: tras un cambio de resolución se rehacen poco a poco, sin tirón
 function preScaled(src, kw) {
   const key = DS.toFixed(2) + '|' + kw.toFixed(4);
   if (src.__pre && src.__pre.key === key) return src.__pre.c;
+  if (src.__pre && preBudget <= 0) return src.__pre.c;
+  preBudget--;
   const w = Math.max(1, Math.round(src.width * kw * DS)), h = Math.max(1, Math.round(src.height * kw * DS));
   if (w >= src.width) { src.__pre = { key, c: src }; return src; }
   const c = mk(w, h), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, w, h);
@@ -2428,7 +2450,7 @@ function update(dt) {
   if (P.pending) { const s = P.pending; if (Math.hypot(s.x - P.x, s.y - P.y) < REACH) { P.path = null; P.pending = null; openFind(s); return; } if (!P.path) P.pending = null; }
   if (P.pendingCar && nearCar()) { P.pendingCar = false; P.path = null; askEnd(); return; }
   for (const s of world.setas) if (s.oculta && !s.revealed && Math.abs(s.x - P.x) < 1.2 && Math.abs(s.y - P.y) < 1.2 && Math.hypot(s.x - P.x, s.y - P.y) < 1.05) { s.revealed = true; s.glint = 2; }
-  cam.x = P.x * TILE; cam.y = P.y * TILE - TILE * 0.5;
+  { const nx = P.x * TILE, ny = P.y * TILE - TILE * 0.5; if (dt > 0) { cam.vx = (nx - cam.x) / dt; cam.vy = (ny - cam.y) / dt; } cam.x = nx; cam.y = ny; }
   tick += dt;
   if (tick > 0.25) { tick = 0; slowUpdate(); }
 }
@@ -3052,9 +3074,9 @@ addEventListener('resize', resize);
 /* =========================================================
    Bucle principal
    ========================================================= */
-let last = performance.now();
+let last = performance.now(), RDT = 0;
 function frame(now) {
-  const rawDt = (now - last) / 1000, dt = Math.min(0.05, rawDt); last = now; adaptQuality(rawDt);
+  const rawDt = (now - last) / 1000, dt = Math.min(0.05, rawDt); last = now; RDT = dt; preBudget = launching ? 1e9 : 8; adaptQuality(rawDt);
   try {
     // en el menú y durante la carga no se dibuja el monte (lo tapa el menú o la pantalla de carga)
     if (world && ground && mode === 'play' && !launching) {
