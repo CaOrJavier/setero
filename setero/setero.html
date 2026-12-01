@@ -2253,7 +2253,7 @@ function updateMenuBg() {
    Render
    ========================================================= */
 let RS = 1; const RS_MIN = 0.6;
-const UZ_MIN = 0.7, UZ_MAX = 1.7; let UZ = clamp(+(localStorage.getItem('setero.zoom') || 1) || 1, UZ_MIN, UZ_MAX);
+const UZ_MIN = 0.7, UZ_MAX = 2.8; let UZ = clamp(+(localStorage.getItem('setero.zoom') || 1) || 1, UZ_MIN, UZ_MAX);
 /* Zoom suave: UZ es el zoom pedido y UZc el que se ve, que se acerca poco a poco cada fotograma.
    Mientras dura la animación el suelo y los dibujos se reescalan tal cual (sin volver a pintarlos);
    al terminar se repintan a la nueva escala para que queden nítidos. */
