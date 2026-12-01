@@ -10,8 +10,24 @@
      .mood({ season, weather, night, menu }) — ajustar el ambiente
 */
 (function () {
-  const KEY = 'setero.music';
-  const saved = (() => { try { const v = localStorage.getItem(KEY); return v === null ? true : v === '1'; } catch (e) { return true; } })();
+  const KEY = 'setero.music', VKEY = 'setero.vol.music';
+  // volumen 0..1 (barra); si no hay, se hereda del antiguo interruptor sí/no
+  const savedVol = (() => { try { const v = localStorage.getItem(VKEY); if (v !== null) return Math.max(0, Math.min(1, +v || 0)); return localStorage.getItem(KEY) === '0' ? 0 : 0.7; } catch (e) { return 0.7; } })();
+
+  /* Un solo AudioContext compartido con los efectos del juego (dos contextos a la vez dan cortes y chasquidos),
+     con un limitador al final para que nunca sature. */
+  const Audio = window.SeteroAudio = {
+    ac: null, bus: null,
+    ctx() {
+      if (this.ac) return this.ac;
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+      let ac; try { ac = new AC({ latencyHint: 'balanced' }); } catch (e) { ac = new AC(); }
+      const lim = ac.createDynamicsCompressor();
+      lim.threshold.value = -10; lim.knee.value = 6; lim.ratio.value = 12; lim.attack.value = 0.003; lim.release.value = 0.25;
+      lim.connect(ac.destination);
+      this.ac = ac; this.bus = lim; return ac;
+    },
+  };
 
   // Progresiones (grados en semitonos sobre la tónica) y escalas por ambiente
   const MOODS = {
@@ -23,7 +39,7 @@
   const midi = n => 440 * Math.pow(2, (n - 69) / 12);
 
   const M = {
-    on: saved, ac: null, out: null, rev: null, dry: null, filt: null, playing: false,
+    on: savedVol > 0, vol: savedVol, ac: null, out: null, rev: null, dry: null, filt: null, playing: false,
     cur: { season: 'oto', weather: 'sol', night: 0, menu: true },
     chordIx: 0, nextChord: 0, nextNote: 0, timer: 0,
 
@@ -33,9 +49,11 @@
       if (this.ac && this.ac.state === 'suspended') this.ac.resume();
       this.start();
     },
-    set(on) {
-      this.on = !!on; try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) { /* sin almacenamiento */ }
-      if (on) this.unlock(); else this.stop();
+    set(on) { this.setVol(on ? (this.vol || 0.7) : 0); },
+    setVol(v) {
+      v = Math.max(0, Math.min(1, +v || 0)); this.vol = v; const was = this.on; this.on = v > 0;
+      try { localStorage.setItem(VKEY, String(v)); localStorage.setItem(KEY, this.on ? '1' : '0'); } catch (e) { /* sin almacenamiento */ }
+      if (this.on && !was) this.unlock(); else if (!this.on && was) this.stop(); else this.mood();
     },
     mood(m) {
       Object.assign(this.cur, m || {});
@@ -50,16 +68,15 @@
       if (w === 'niebla' || w === 'nubes') b *= 0.8; if (w === 'tormenta' || w === 'llovizna') b *= 0.7; if (w === 'nieve' || w === 'helada') b *= 0.85;
       return b;
     },
-    level() { return (this.cur.menu ? 0.16 : 0.12) * (this.cur.weather === 'tormenta' ? 0.7 : 1); },
+    level() { return (this.cur.menu ? 0.2 : 0.15) * (this.cur.weather === 'tormenta' ? 0.7 : 1) * this.vol * this.vol * 1.6; },
 
     init() {
       if (this.ac) return;
-      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-      const ac = this.ac = new AC();
-      this.out = ac.createGain(); this.out.gain.value = 0; this.out.connect(ac.destination);
+      const ac = Audio.ctx(); if (!ac) return; this.ac = ac;
+      this.out = ac.createGain(); this.out.gain.value = 0; this.out.connect(Audio.bus);
       this.filt = ac.createBiquadFilter(); this.filt.type = 'lowpass'; this.filt.frequency.value = 2400; this.filt.Q.value = 0.3;
       // reverberación: respuesta al impulso generada (ruido con caída exponencial, estéreo)
-      const len = ac.sampleRate * 4.5, ir = ac.createBuffer(2, len, ac.sampleRate);
+      const len = ac.sampleRate * 3, ir = ac.createBuffer(2, len, ac.sampleRate);
       for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
       this.rev = ac.createConvolver(); this.rev.buffer = ir;
       const wet = ac.createGain(); wet.gain.value = 0.55; this.dry = ac.createGain(); this.dry.gain.value = 0.5;

@@ -175,8 +175,9 @@ kbd{font-family:var(--f-data);font-size:.7rem;padding:.05rem .32rem;border:1px s
 .compass{display:flex;align-items:center;gap:7px;font-size:.8rem;color:var(--liquen)}
 .compass svg{width:16px;height:16px;color:var(--hueso);transition:transform .2s}
 .hud-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.zoombar{position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;pointer-events:auto}
-.zoombar button{width:46px;height:46px;border-radius:50%;background:rgba(22,35,27,.86);border:1px solid var(--borde);color:var(--hueso);font:800 1.5rem/1 var(--f-display);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(4px);box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.mapzoom{display:flex;align-items:stretch;gap:6px}
+.zoombar{display:flex;flex-direction:column;justify-content:space-between;gap:6px;pointer-events:auto}
+.zoombar button{width:44px;flex:1 1 0;min-height:42px;max-height:64px;border-radius:50%;background:rgba(22,35,27,.86);border:1px solid var(--borde);color:var(--hueso);font:800 1.5rem/1 var(--f-display);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(4px);box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .zoombar button:active{transform:scale(.92)}
 .zoombar button:disabled{opacity:.4}
 #mini{display:block;width:168px;height:126px;border-radius:9px;cursor:pointer}
@@ -202,7 +203,15 @@ body.touch #bSearch,body.touch .toolbar kbd,body.touch .prompt kbd{display:none}
 body.touch .toolbar{flex-wrap:nowrap;width:100%;justify-content:space-between;padding:5px;gap:4px}
 body.touch .toolbar .btn{flex:1 1 0;padding:.35rem .2rem;font-size:.78rem;min-height:44px;min-width:0;line-height:1.1}
 .icon-btn{width:42px;padding:0}.icon-btn svg{width:19px;height:19px}
-#bMusicMenu[aria-pressed="true"],#bMusic[aria-pressed="true"],#bSound[aria-pressed="true"]{border-color:var(--rebozuelo);color:var(--rebozuelo)}
+.volbtn[data-mute="1"] svg .w1,.volbtn[data-mute="1"] svg .w2{opacity:.18}.volbtn[data-low="1"] svg .w2{opacity:.18}
+.volbtn[aria-expanded="true"]{border-color:var(--rebozuelo);color:var(--rebozuelo)}
+.toolbar .volbtn svg{width:18px;height:18px;flex:none}
+.volpop{position:fixed;z-index:60;width:min(290px,calc(100vw - 24px));background:var(--panel);border:1px solid var(--borde);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.5);padding:12px 14px;display:flex;flex-direction:column;gap:10px;animation:volIn .16s ease-out}
+.volpop[hidden]{display:none}
+@keyframes volIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.volrow{display:grid;grid-template-columns:5.2em 1fr 2.6em;align-items:center;gap:10px;font-weight:700;font-size:.9rem}
+.volrow b{text-align:right;font-variant-numeric:tabular-nums;color:var(--liquen);font-size:.82rem}
+.volrow input{width:100%;accent-color:var(--rebozuelo);height:28px;cursor:pointer}
 .toolbar{pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;background:rgba(22,35,27,.86);border:1px solid var(--borde);border-radius:14px;padding:6px;backdrop-filter:blur(4px);max-width:100%}
 .toolbar .btn{min-height:38px;padding:.4rem .7rem;font-size:.88rem}
 .toast{position:fixed;z-index:30;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translateX(-50%);width:min(520px,calc(100% - 32px));background:rgba(24,38,29,.95);border:1px solid var(--borde);border-left:4px solid var(--rebozuelo);border-radius:12px;padding:10px 14px;font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:opacity .3s,transform .3s;pointer-events:none}
@@ -395,7 +404,7 @@ td.r,th.r{text-align:right}
         <option value="de">Deutsch</option>
         <option value="pl">Polski</option>
       </select></label>
-      <button class="btn icon-btn" id="bMusicMenu" type="button" aria-pressed="false" aria-label="Música" data-i18n-attr="aria-label:Música;title:Música" title="Música"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button>
+      <button class="btn icon-btn volbtn" id="bVolMenu" type="button" aria-haspopup="dialog" aria-label="Volumen" data-i18n-attr="aria-label:Volumen;title:Volumen" title="Volumen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w1" d="M15.5 9a4 4 0 0 1 0 6"/><path class="w2" d="M18.3 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
       <button class="btn" id="bLogros" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg><span data-i18n="Logros">Logros</span><span class="badge" id="logrosN"></span></button>
       <button class="btn" id="bGuideMenu" type="button" data-i18n="Guía de campo">Guía de campo</button>
     </div>
@@ -484,11 +493,11 @@ td.r,th.r{text-align:right}
       <div class="compass"><svg viewBox="0 0 24 24" id="hArrow" aria-hidden="true"><path d="M12 2l6 18-6-4-6 4z" fill="currentColor"/></svg><span id="hCar" data-i18n="Coche">Coche</span></div>
     </div>
     <div class="hud-right">
-      <div class="hud-box" style="padding:5px"><canvas id="mini" width="336" height="252" title="Abrir mapa (M)" data-i18n-attr="title:Abrir mapa (M)"></canvas></div>
+      <div class="mapzoom"><div class="zoombar"><button type="button" id="zIn" aria-label="Acercar" title="Acercar (+)" data-i18n-attr="aria-label:Acercar;title:Acercar (+)">+</button><button type="button" id="zOut" aria-label="Alejar" title="Alejar (−)" data-i18n-attr="aria-label:Alejar;title:Alejar (−)">−</button></div>
+      <div class="hud-box" style="padding:5px"><canvas id="mini" width="336" height="252" title="Abrir mapa (M)" data-i18n-attr="title:Abrir mapa (M)"></canvas></div></div>
       <button class="hud-box basketchip" id="hBasket" type="button"><span data-i18n="Cesta">Cesta</span><span class="num" id="hKg">0,00 kg</span><small id="hCount" data-i18n="vacía">vacía</small></button>
     </div>
   </div>
-  <div class="zoombar"><button type="button" id="zIn" aria-label="Acercar" title="Acercar (+)" data-i18n-attr="aria-label:Acercar;title:Acercar (+)">+</button><button type="button" id="zOut" aria-label="Alejar" title="Alejar (−)" data-i18n-attr="aria-label:Alejar;title:Alejar (−)">−</button></div>
   <div class="hud-bottom">
     <button class="prompt" id="prompt" type="button" hidden></button>
     <div class="touchrow" id="touchrow">
@@ -499,13 +508,16 @@ td.r,th.r{text-align:right}
       <button class="btn" id="bGuide" type="button" data-i18n="<kbd>G</kbd> Guía"><kbd>G</kbd> Guía</button>
       <button class="btn" id="bBasket" type="button" data-i18n="<kbd>C</kbd> Cesta"><kbd>C</kbd> Cesta</button>
       <button class="btn" id="bMap" type="button" data-i18n="<kbd>M</kbd> Mapa"><kbd>M</kbd> Mapa</button>
-      <button class="btn" id="bSound" type="button" aria-pressed="false">Sonido no</button>
-      <button class="btn" id="bMusic" type="button" aria-pressed="false">Música no</button>
+      <button class="btn volbtn" id="bVol" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w1" d="M15.5 9a4 4 0 0 1 0 6"/><path class="w2" d="M18.3 6.5a7.5 7.5 0 0 1 0 11"/></svg><span data-i18n="Volumen">Volumen</span></button>
       <button class="btn" id="bPause" type="button" data-i18n="<kbd>Esc</kbd> Pausa"><kbd>Esc</kbd> Pausa</button>
     </div>
   </div>
 </div>
 
+<div class="volpop" id="volPop" role="dialog" aria-label="Volumen" data-i18n-attr="aria-label:Volumen" hidden>
+  <label class="volrow"><span data-i18n="Sonidos">Sonidos</span><input type="range" id="volSfx" min="0" max="100" step="1"><b id="volSfxN"></b></label>
+  <label class="volrow"><span data-i18n="Música">Música</span><input type="range" id="volMus" min="0" max="100" step="1"><b id="volMusN"></b></label>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite" data-off="1"></div>
 
 <div class="overlay" id="mFind" hidden><div class="card" id="findCard" role="dialog" aria-modal="true" aria-labelledby="findTitle"></div></div>
@@ -2203,12 +2215,24 @@ function updateMenuBg() {
    ========================================================= */
 let RS = 1; const RS_MIN = 0.6;
 const UZ_MIN = 0.7, UZ_MAX = 1.7; let UZ = clamp(+(localStorage.getItem('setero.zoom') || 1) || 1, UZ_MIN, UZ_MAX);
+/* Zoom suave: UZ es el zoom pedido y UZc el que se ve, que se acerca poco a poco cada fotograma.
+   Mientras dura la animación el suelo y los dibujos se reescalan tal cual (sin volver a pintarlos);
+   al terminar se repintan a la nueva escala para que queden nítidos. */
+let UZc = UZ, zBase = 1, zFreeze = 0;
+function stepZoom(dt) {
+  if (Math.abs(UZc - UZ) > 0.0008) {
+    if (!zFreeze) zFreeze = DS;
+    UZc += (UZ - UZc) * (1 - Math.exp(-dt * 11)); if (Math.abs(UZc - UZ) < 0.0008) UZc = UZ;
+    zoom = zBase * UZc; zSettle = 0.12;
+  } else if (zFreeze) { zSettle -= dt; if (zSettle <= 0) { DS = dpr * zoom; zFreeze = 0; } }
+}
+let zSettle = 0;
 function resize() {
   dpr = Math.min(2, window.devicePixelRatio || 1) * RS;
   cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr);
   fx.width = cv.width; fx.height = cv.height;
-  zoom = clamp(Math.min(innerWidth, innerHeight) / 620, 0.8, 1.45) * UZ;
-  DS = dpr * zoom;
+  zBase = clamp(Math.min(innerWidth, innerHeight) / 620, 0.8, 1.45);
+  zoom = zBase * UZc; DS = dpr * zoom; zFreeze = 0;
   initParticles();
 }
 const perf = { acc: 0, n: 0, good: 0, bad: 0, drops: 0, lowered: 0, cool: 0 };
@@ -2269,7 +2293,7 @@ function render(t) {
   ctx.imageSmoothingEnabled = true;
   const sx = clamp(x0, 0, Wp), sy = clamp(y0, 0, Hp), sw = Math.min(Wp - sx, vw + 2), sh = Math.min(Hp - sy, vh + 2);
   const PR = window.__prof; let pt0 = PR ? (ctx.getImageData(0, 0, 1, 1), performance.now()) : 0; const ph = n => { if (!PR) return; ctx.getImageData(0, 0, 1, 1); const t2 = performance.now(); PR[n] = (PR[n] || 0) + t2 - pt0; pt0 = t2; };
-  drawGround(ground, x0, y0, vw, vh, z); ph('suelo');
+  drawGround(ground, x0, y0, vw, vh, zFreeze || z); ph('suelo');
   if (mode === 'play') drawScanGround(t);
   // brillo del agua
   if (world.stream && !reduceMotion) { ctx.save(); ctx.strokeStyle = 'rgba(210,235,245,0.1)'; ctx.lineWidth = world.sw * TILE * 0.12; ctx.setLineDash([2, 46]); ctx.lineDashOffset = -t * 30; ctx.beginPath(); world.stream.forEach((p, k) => k ? ctx.lineTo(p[0] * TILE, p[1] * TILE) : ctx.moveTo(p[0] * TILE, p[1] * TILE)); ctx.stroke(); ctx.restore(); }
@@ -2742,39 +2766,56 @@ function onHover(e) { if (mode !== 'play' || paused) { cv.style.cursor = 'defaul
 /* Sonido: todo sintetizado con Web Audio (sin archivos). Ambiente según tiempo, hora y estación;
    pasos según el suelo; rastreo, hallazgos, aciertos y fallos; botones y paneles. */
 const Snd = {
-  ac: null, on: store.get('setero.sound', true), nodes: null, stepAcc: 0, master: null,
+  ac: null, vol: store.get('setero.vol.sfx', store.get('setero.sound', true) ? 0.8 : 0), nodes: null, stepAcc: 0, master: null,
+  get on() { return this.vol > 0; },
   init() {
-    if (this.ac) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    const ac = this.ac = new AC(); this.master = ac.createGain(); this.master.gain.value = 0.9; this.master.connect(ac.destination);
-    const len = ac.sampleRate * 2, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
-    let last = 0; for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5 * 0.5 + w * 0.5; }
-    this.buf = buf;
-    const loop = (type, f, q) => { const src = ac.createBufferSource(); src.buffer = buf; src.loop = true; src.playbackRate.value = 0.7 + Math.random() * 0.3; const fl = ac.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const g = ac.createGain(); g.gain.value = 0; src.connect(fl); fl.connect(g); g.connect(this.master); src.start(); return g; };
-    this.nodes = { wind: loop('lowpass', 420, 0.7), rain: loop('bandpass', 2600, 0.6), water: loop('bandpass', 900, 0.9), leaves: loop('highpass', 3800, 0.5) };
+    if (this.ac) return; const ac = window.SeteroAudio && SeteroAudio.ctx(); if (!ac) return;
+    this.ac = ac; this.master = ac.createGain(); this.master.gain.value = this.gain(); this.master.connect(SeteroAudio.bus);
+    /* Ruido rosa suave (no blanco puro, que suena a «shhh» de radio) y en bucle sin costura:
+       el final se funde con el principio para que no haya un chasquido cada vez que da la vuelta. */
+    const sr = ac.sampleRate, len = sr * 3, fade = sr * 0.25 | 0, buf = ac.createBuffer(1, len + fade, sr), d = buf.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+    for (let i = 0; i < len + fade; i++) {
+      const w = Math.random() * 2 - 1;
+      b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759; b2 = 0.969 * b2 + w * 0.153852; b3 = 0.8665 * b3 + w * 0.3104856;
+      b4 = 0.55 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.016898; d[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11; b6 = w * 0.115926;
+    }
+    for (let i = 0; i < fade; i++) { const k = i / fade; d[i] = d[i] * k + d[len + i] * (1 - k); }
+    const lb = ac.createBuffer(1, len, sr); lb.getChannelData(0).set(d.subarray(0, len));
+    this.buf = lb;
+    const loop = (type, f, q) => { const src = ac.createBufferSource(); src.buffer = this.buf; src.loop = true; src.playbackRate.value = 0.7 + Math.random() * 0.3; const fl = ac.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const g = ac.createGain(); g.gain.value = 0; src.connect(fl); fl.connect(g); g.connect(this.master); src.start(); return g; };
+    this.nodes = { wind: loop('lowpass', 420, 0.7), rain: loop('bandpass', 2600, 0.6), water: loop('bandpass', 900, 0.9), leaves: loop('bandpass', 3000, 0.4) };
   },
   unlock() { if (!this.on) return; this.init(); if (this.ac && this.ac.state === 'suspended') this.ac.resume(); },
-  set(on) { this.on = on; store.set('setero.sound', on); if (on) this.unlock(); this.weather(); },
+  gain() { return 1.1 * this.vol * this.vol; }, // curva de volumen más natural para el oído
+  set(on) { this.setVol(on ? (this.vol || 0.8) : 0); },
+  setVol(v) {
+    this.vol = clamp(+v || 0, 0, 1); store.set('setero.vol.sfx', this.vol); store.set('setero.sound', this.on);
+    if (this.on) this.unlock(); if (this.master) this.master.gain.setTargetAtTime(this.gain(), this.ac.currentTime, 0.05); this.weather();
+  },
   weather() {
     if (!this.nodes) return; const wx = WEATHER[cfg.weather], t = this.ac.currentTime, on = this.on && mode === 'play' && !launching;
     this.nodes.wind.gain.setTargetAtTime(on ? (cfg.weather === 'tormenta' ? 0.22 : cfg.weather === 'nieve' ? 0.12 : 0.08) : 0, t, 0.6);
     this.nodes.rain.gain.setTargetAtTime(on ? (wx.rain ? Math.min(0.28, wx.rain / 2400) : 0) : 0, t, 0.6);
-    this.nodes.leaves.gain.setTargetAtTime(on && ['sol', 'nubes', 'tormenta'].includes(cfg.weather) ? 0.018 : 0, t, 1);
+    this.nodes.leaves.gain.setTargetAtTime(on && ['sol', 'nubes', 'tormenta'].includes(cfg.weather) ? 0.012 : 0, t, 1);
     if (!on) this.nodes.water.gain.setTargetAtTime(0, t, 0.4);
   },
   near() { // agua: más fuerte cerca del río o arroyo
     if (!this.nodes || !world || mode !== 'play') return; const gi = Math.floor(P.y) * world.W + Math.floor(P.x), d = world.dWater[gi];
     const v = this.on && !paused && world.sw ? clamp(1 - (d - world.sw / 2) / 9, 0, 1) * (world.sw > 2 ? 0.2 : 0.12) : 0; this.nodes.water.gain.setTargetAtTime(v, this.ac.currentTime, 0.5);
   },
+  voices: 0,
+  busy(dur) { if (this.voices > 24) return true; this.voices++; setTimeout(() => this.voices--, (dur + 0.1) * 1000); return false; },
   tone(f0, f1, dur, vol, type = 'sine', delay = 0) {
-    if (!this.on || !this.ac) return; const ac = this.ac, o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + delay;
+    if (!this.on || !this.ac || this.busy(dur + delay)) return; const ac = this.ac, o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + delay;
     o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + Math.min(0.02, dur / 4)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g); g.connect(this.master); o.start(t); o.stop(t + dur + 0.05);
   },
   blip(f0, f1, dur, vol, type = 'sine') { this.tone(f0, f1, dur, vol, type); },
   noise(dur, vol, f, type = 'lowpass', delay = 0, q = 0.7) {
-    if (!this.on || !this.ac) return; const ac = this.ac, src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(), t = ac.currentTime + delay;
-    src.buffer = this.buf; src.playbackRate.value = 0.8 + Math.random() * 0.4; fl.type = type; fl.frequency.value = f; fl.Q.value = q;
+    if (!this.on || !this.ac || this.busy(dur + delay)) return; const ac = this.ac, src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(), t = ac.currentTime + delay;
+    src.buffer = this.buf; src.loop = true; src.playbackRate.value = 0.8 + Math.random() * 0.4; fl.type = type; fl.frequency.value = f; fl.Q.value = q;
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + Math.min(0.01, dur / 5)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     src.connect(fl); fl.connect(g); g.connect(this.master); src.start(t, Math.random()); src.stop(t + dur + 0.05);
   },
@@ -2956,6 +2997,7 @@ async function irisReveal(el) {
 }
 let launching = false;
 async function startGame() {
+  closeVol();
   if (launching) return; launching = true; scan = null; Snd.unlock();
   const leave = $('menu'); leave.classList.add('leaving');
   const ld = $('loader'); ld.classList.remove('fading'); ld.hidden = false; $('loadTitle').textContent = SCEN[cfg.esc].n;
@@ -2998,6 +3040,7 @@ async function startGame() {
 }
 let leavingDay = false;
 async function backToMenu() {
+  closeVol();
   if (leavingDay) return; leavingDay = true;
   await veil(true);
   mode = 'menu'; paused = false; closeAll();
@@ -3456,12 +3499,9 @@ function applyStaticI18n() {
   document.querySelectorAll('[data-i18n-attr]').forEach(el => el.getAttribute('data-i18n-attr').split(';').forEach(p => { const i = p.indexOf(':'); if (i > 0) el.setAttribute(p.slice(0, i).trim(), translate(p.slice(i + 1))); }));
   document.documentElement.lang = LANG;
 }
-/* Pista regional: el nombre catalán si se juega en castellano y el castellano si se juega en catalán */
-function regionalName(tbl, id) {
-  if (LANG === 'es') return tbl === 'SP' ? (CA[id] || '') : (ARB[id] && ARB[id].ca) || '';
-  if (LANG === 'ca') { const e = i18nSrc()[tbl][id]; return (e && e.n) || ''; }
-  return '';
-}
+/* Antes se añadía el nombre en catalán (o en castellano). Ahora solo se muestra el nombre en el idioma
+   elegido y el científico; la búsqueda de la guía sigue encontrando las setas por su nombre catalán. */
+function regionalName() { return ''; }
 function regionalHtml(tbl, id, style) {
   const v = regionalName(tbl, id); if (!v) return '';
   return `<span class="ca"${style ? ` style="${style}"` : ''}><span class="pre">${LANG === 'ca' ? t('cast.') : t('cat.')} </span>${esc(v)}</span>`;
@@ -3539,10 +3579,10 @@ setTouch(!!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)
 addEventListener('pointerdown', e => { if (e.pointerType === 'touch') setTouch(true); else if (e.pointerType === 'mouse' && innerWidth >= 900) setTouch(false); }, true);
 const JOY = { on: false, cx: 0, cy: 0, id: null };
 let rzT = 0;
-function setUZ(v, now) {
+function setUZ(v) {
   UZ = clamp(v, UZ_MIN, UZ_MAX); localStorage.setItem('setero.zoom', UZ.toFixed(2));
   $('zIn').disabled = UZ >= UZ_MAX - 0.01; $('zOut').disabled = UZ <= UZ_MIN + 0.01;
-  clearTimeout(rzT); if (now) resize(); else rzT = setTimeout(resize, 120);
+  if (mode !== 'play') { UZc = UZ; resize(); }
 }
 $('zIn').onclick = e => { e.currentTarget.blur(); setUZ(UZ * 1.2, true); };
 $('zOut').onclick = e => { e.currentTarget.blur(); setUZ(UZ / 1.2, true); };
@@ -3553,7 +3593,7 @@ setUZ(UZ);
   const place = e => { mark.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; };
   let down = null, timer = 0, pinch = null;
   const pts = new Map();
-  cv.addEventListener('wheel', e => { if (mode !== 'play') return; e.preventDefault(); setUZ(UZ * (e.deltaY > 0 ? 0.9 : 1.1)); }, { passive: false });
+  cv.addEventListener('wheel', e => { if (mode !== 'play') return; e.preventDefault(); const dy = clamp(e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY, -120, 120); setUZ(UZ * Math.exp(-dy * 0.0016)); }, { passive: false });
   const span = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
   const follow = () => { if (!down) return; JOY.on = true; JOY.cx = down.x; JOY.cy = down.y; P.path = null; P.pending = null; mark.className = 'dedo on'; };
   cv.addEventListener('pointerdown', e => {
@@ -3590,14 +3630,35 @@ $('bMap').onclick = openMap; $('mini').onclick = openMap;
 $('bPause').onclick = openPause;
 $('prompt').onclick = interact;
 const Mus = window.SeteroMusic || { on: false, set() {}, unlock() {}, mood() {} };
-const syncMusicBtn = () => { $('bMusic').setAttribute('aria-pressed', String(Mus.on)); $('bMusic').textContent = Mus.on ? t('Música sí') : t('Música no'); $('bMusicMenu').setAttribute('aria-pressed', String(Mus.on)); };
-const toggleMusic = e => { Mus.set(!Mus.on); syncMusicBtn(); if (e) e.currentTarget.blur(); };
-$('bMusic').onclick = toggleMusic; $('bMusicMenu').onclick = toggleMusic;
-syncMusicBtn();
 $('bLogros').onclick = openLogros; syncLogrosBtn();
-const syncSoundBtn = () => { const b = $('bSound'); b.setAttribute('aria-pressed', String(Snd.on)); b.textContent = Snd.on ? t('Sonido sí') : t('Sonido no'); };
-$('bSound').onclick = e => { Snd.set(!Snd.on); syncSoundBtn(); e.currentTarget.blur(); };
-syncSoundBtn();
+/* Volumen: un botón con altavoz (menú y partida) abre dos barras, sonidos y música */
+const syncVol = () => {
+  const a = Math.round(Snd.vol * 100), m = Math.round((Mus.vol ?? (Mus.on ? 0.7 : 0)) * 100);
+  $('volSfx').value = a; $('volMus').value = m; $('volSfxN').textContent = a + '%'; $('volMusN').textContent = m + '%';
+  for (const b of [$('bVol'), $('bVolMenu')]) { b.dataset.mute = a + m === 0 ? '1' : ''; b.dataset.low = Math.max(a, m) < 45 ? '1' : ''; }
+};
+const syncSoundBtn = syncVol, syncMusicBtn = syncVol;
+let volFor = null;
+function closeVol() { $('volPop').hidden = true; if (volFor) volFor.setAttribute('aria-expanded', 'false'); volFor = null; }
+function openVol(btn) {
+  if (volFor === btn) { closeVol(); return; }
+  closeVol(); volFor = btn; btn.setAttribute('aria-expanded', 'true');
+  const pop = $('volPop'); pop.hidden = false; syncVol();
+  const r = btn.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+  const left = clamp(r.left + r.width / 2 - pw / 2, 12, innerWidth - pw - 12);
+  const top = r.bottom + 8 + ph < innerHeight - 8 ? r.bottom + 8 : r.top - ph - 8;
+  pop.style.left = left + 'px'; pop.style.top = Math.max(8, top) + 'px';
+}
+$('bVol').onclick = e => { e.stopPropagation(); openVol(e.currentTarget); };
+$('bVolMenu').onclick = e => { e.stopPropagation(); openVol(e.currentTarget); };
+$('volPop').addEventListener('pointerdown', e => e.stopPropagation());
+addEventListener('pointerdown', () => { if (volFor) closeVol(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && volFor) { closeVol(); e.stopPropagation(); } }, true);
+addEventListener('resize', () => { if (volFor) closeVol(); });
+let volPing = 0;
+$('volSfx').oninput = e => { Snd.setVol(e.target.value / 100); syncVol(); const n = performance.now(); if (n - volPing > 140) { volPing = n; Snd.tone(880, 880, 0.12, 0.06, 'triangle'); } };
+$('volMus').oninput = e => { if (Mus.setVol) Mus.setVol(e.target.value / 100); else Mus.set(e.target.value > 0); syncVol(); };
+syncVol();
 addEventListener('resize', resize);
 
 /* =========================================================
@@ -3605,7 +3666,7 @@ addEventListener('resize', resize);
    ========================================================= */
 let last = performance.now(), RDT = 0;
 function frame(now) {
-  const rawDt = (now - last) / 1000, dt = Math.min(0.05, rawDt); last = now; RDT = dt; preBudget = launching ? 1e9 : 8; adaptQuality(rawDt);
+  const rawDt = (now - last) / 1000, dt = Math.min(0.05, rawDt); last = now; RDT = dt; preBudget = launching ? 1e9 : 8; adaptQuality(rawDt); stepZoom(dt);
   try {
     // en el menú y durante la carga no se dibuja el monte (lo tapa el menú o la pantalla de carga)
     if (world && ground && mode === 'play' && !launching) {
