@@ -2547,11 +2547,27 @@ class Heap { constructor() { this.k = []; this.p = []; } get size() { return thi
   push(k, p) { const a = this.k, b = this.p; a.push(k); b.push(p); let i = a.length - 1; while (i > 0) { const j = (i - 1) >> 1; if (b[j] <= b[i]) break; [a[i], a[j]] = [a[j], a[i]]; [b[i], b[j]] = [b[j], b[i]]; i = j; } }
   pop() { const a = this.k, b = this.p, top = a[0], lk = a.pop(), lp = b.pop(); if (a.length) { a[0] = lk; b[0] = lp; let i = 0; for (;;) { const l = i * 2 + 1, r = l + 1; let m = i; if (l < a.length && b[l] < b[m]) m = l; if (r < a.length && b[r] < b[m]) m = r; if (m === i) break; [a[i], a[m]] = [a[m], a[i]]; [b[i], b[m]] = [b[m], b[i]]; i = m; } } return top; } }
 const DIRS = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, 1.414], [1, -1, 1.414], [-1, 1, 1.414], [-1, -1, 1.414]];
-function findPath(tx, ty) {
-  const W = world.W, H = world.H, sx = Math.floor(P.x), sy = Math.floor(P.y);
+/* Camino hasta la casilla (tx,ty). Si está bloqueada (seta en un árbol, tronco o tocón), prueba las casillas
+   libres de alrededor: primero las que quedan al alcance del punto (ax,ay) y más cerca del jugador. */
+function findPath(tx, ty, ax, ay, reach) {
+  const W = world.W, H = world.H;
   if (tx < 0 || ty < 0 || tx >= W || ty >= H) return null;
-  let goal = ty * W + tx;
-  if (world.block[goal]) { let best = null, bd = 9; for (const [dx, dy] of DIRS) { const nx = tx + dx, ny = ty + dy; if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue; const i = ny * W + nx; if (!world.block[i]) { const d = Math.hypot(nx - sx, ny - sy); if (d < bd) { bd = d; best = i; } } } if (best === null) return null; goal = best; }
+  if (!world.block[ty * W + tx]) return pathTo(ty * W + tx);
+  if (ax === undefined) { ax = tx + 0.5; ay = ty + 0.5; reach = 1.5; }
+  const cands = [];
+  for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+    const nx = tx + dx, ny = ty + dy; if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+    const i = ny * W + nx; if (world.block[i]) continue;
+    const dt = Math.hypot(nx + 0.5 - ax, ny + 0.5 - ay), dp = Math.hypot(nx + 0.5 - P.x, ny + 0.5 - P.y);
+    cands.push({ i, score: (dt <= reach - 0.15 ? 0 : 100 + dt * 10) + dp });
+  }
+  cands.sort((a, b) => a.score - b.score);
+  for (const c of cands.slice(0, 6)) { const p = pathTo(c.i); if (p) return p; }
+  return null;
+}
+function pathTo(goal) {
+  const W = world.W, H = world.H, sx = Math.floor(P.x), sy = Math.floor(P.y);
+  if (goal === sy * W + sx) return [];
   const start = sy * W + sx, gS = new Float32Array(W * H).fill(Infinity), came = new Int32Array(W * H).fill(-1), closed = new Uint8Array(W * H), open = new Heap();
   const gx = goal % W, gy = (goal / W) | 0, hh = i => Math.hypot(i % W - gx, ((i / W) | 0) - gy);
   gS[start] = 0; open.push(start, hh(start)); let found = false, it = 0;
@@ -2575,7 +2591,10 @@ function findPath(tx, ty) {
 }
 function los(ax, ay, bx, by) { const d = Math.hypot(bx - ax, by - ay), n = Math.ceil(d / 0.2); for (let i = 1; i <= n; i++) { const t = i / n; if (!free(lerp(ax, bx, t), lerp(ay, by, t))) return false; } return true; }
 function visibleSeta(s) { return !s.picked && (!s.oculta || s.revealed); }
-function nearestSeta() { let best = null, bd = REACH; for (const s of world.setas) { if (!visibleSeta(s)) continue; const d = Math.hypot(s.x - P.x, s.y - P.y); if (d < bd) { bd = d; best = s; } } return best; }
+// las setas de madera están pegadas a algo que no se puede pisar: se llega un poco más lejos
+function reachOf(s) { return s.wood ? REACH + 0.6 : REACH; }
+function inReach(s) { return Math.hypot(s.x - P.x, s.y - P.y) < reachOf(s); }
+function nearestSeta() { let best = null, bd = Infinity; for (const s of world.setas) { if (!visibleSeta(s)) continue; const d = Math.hypot(s.x - P.x, s.y - P.y); if (d < reachOf(s) && d < bd) { bd = d; best = s; } } return best; }
 function nearCar() { return Math.hypot(P.x - world.car.x, P.y - world.car.y) < 2.6; }
 
 let tick = 0, lastHint = '';
@@ -2596,7 +2615,13 @@ function update(dt) {
     if (P.path && !P.path.length) P.path = null;
   }
   P.moving = moved > 0.0005; if (P.moving) { P.walk += moved * 6.5; game.time += moved * MIN_PER_TILE * (wx.time || 1); Snd.step(moved, world.ground[gi], world.dWater[gi] < world.sw / 2 + 0.3); }
-  if (P.pending) { const s = P.pending; if (Math.hypot(s.x - P.x, s.y - P.y) < REACH) { P.path = null; P.pending = null; openFind(s); return; } if (!P.path) P.pending = null; }
+  if (P.pending) {
+    const s = P.pending;
+    if (inReach(s)) { P.path = null; P.pending = null; P.approach = false; openFind(s); return; }
+    // al acabar el camino, si aún no llega, último paso directo hacia la seta (se desliza por el borde del obstáculo)
+    if (!P.path && !P.approach) { P.approach = true; P.path = [[s.x, s.y]]; P.stuck = 0; }
+    else if (!P.path) { P.pending = null; P.approach = false; }
+  }
   if (P.pendingCar && nearCar()) { P.pendingCar = false; P.path = null; askEnd(); return; }
   for (const s of world.setas) if (s.oculta && !s.revealed && Math.abs(s.x - P.x) < 1.2 && Math.abs(s.y - P.y) < 1.2 && Math.hypot(s.x - P.x, s.y - P.y) < 1.05) { s.revealed = true; s.glint = 2; }
   { const nx = P.x * TILE, ny = P.y * TILE - TILE * 0.5; if (dt > 0) { cam.vx = (nx - cam.x) / dt; cam.vy = (ny - cam.y) / dt; } cam.x = nx; cam.y = ny; }
@@ -2704,7 +2729,7 @@ function onPointer(e) {
   const [wxp, wyp] = screenToWorld(e.clientX, e.clientY);
   let best = null, bd = 0.75;
   for (const s of world.setas) { if (!visibleSeta(s)) continue; const d = Math.hypot(s.x - wxp, (s.y - (s.elev || 0) / TILE - 0.3) - wyp); if (d < bd) { bd = d; best = s; } }
-  if (best) { if (Math.hypot(best.x - P.x, best.y - P.y) < REACH) { openFind(best); return; } const p = findPath(Math.floor(best.x), Math.floor(best.y)); if (p) { P.path = p; P.pending = best; } else toast(t('No encuentras paso hasta esa seta.')); return; }
+  if (best) { if (inReach(best)) { openFind(best); return; } const p = findPath(Math.floor(best.x), Math.floor(best.y), best.x, best.y, reachOf(best)); if (p) { P.path = p.length ? p : null; P.pending = best; P.approach = false; } else toast(t('No encuentras paso hasta esa seta.')); return; }
   if (Math.hypot(wxp - world.car.x, wyp - world.car.y) < 1.8) { if (nearCar()) askEnd(); else { const p = findPath(Math.floor(world.car.x + 2), Math.floor(world.car.y + 1)); if (p) { P.path = p; P.pendingCar = true; } } return; }
   const p = findPath(Math.floor(wxp), Math.floor(wyp)); if (p) { P.path = p; P.pending = null; P.pendingCar = false; }
 }
@@ -3604,6 +3629,6 @@ function boot(data) {
 }
 try { window.claude && window.claude.hot && window.claude.hot.snapshot && window.claude.hot.snapshot(() => ({ cfg })); } catch (e) { /* visor sin recarga en caliente */ }
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot); else boot((window.claude && window.claude.hot && window.claude.hot.data) || {});
-window.__setero = { SP, SPI, factorG, cfg, updateFx, doSearch, get scan() { return scan; }, get world() { return world; }, get game() { return game; }, P, startGame, regen, render, update, paintGroundSteps, assetsFor, spriteCache, get ground() { return ground; }, keys, i18nSource, get lang() { return LANG; }, setLang };
+window.__setero = { SP, SPI, factorG, cfg, updateFx, doSearch, get scan() { return scan; }, get world() { return world; }, get game() { return game; }, P, startGame, regen, findPath, inReach, reachOf, render, update, paintGroundSteps, assetsFor, spriteCache, get ground() { return ground; }, keys, i18nSource, get lang() { return LANG; }, setLang };
 })();
 </script>
