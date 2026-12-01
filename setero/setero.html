@@ -86,18 +86,23 @@ kbd{font-family:var(--f-data);font-size:.7rem;padding:.05rem .32rem;border:1px s
 @media (max-width:520px){#segWeather{display:flex;flex-wrap:wrap;justify-content:center}#segWeather button{flex:0 0 calc((100% - 18px) / 4)}}
 /* Pantalla de carga */
 #loader{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background-color:var(--suelo);background-size:cover;background-position:center;transition:opacity .45s ease}
-#loader::before{content:"";position:absolute;inset:0;background:rgba(10,16,12,.82);backdrop-filter:blur(4px)}
+#loader::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%, rgba(10,16,12,.62), rgba(8,12,9,.92) 70%);backdrop-filter:blur(6px)}
 #loader.fading{opacity:0;pointer-events:none}
 #loader:not([hidden]):not(.revealing){animation:ovIn .35s ease both}
 #loader:not([hidden]) .load-card{animation:riseIn .5s .1s cubic-bezier(.2,.8,.2,1) both}
 /* Velo para fundidos entre pantallas */
 #veil{position:fixed;inset:0;z-index:60;background:#0b120e;opacity:0;pointer-events:none}
 .load-card{position:relative;width:min(420px,calc(100% - 40px));display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-.load-card canvas{width:84px;height:84px;animation:bob 1.6s ease-in-out infinite}
-.load-card h2{font-size:1.6rem}
-.load-card p{color:var(--liquen);font-size:.92rem;min-height:1.3em}
-.load-bar{width:100%;height:8px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid var(--borde);overflow:hidden}
-.load-bar i{display:block;height:100%;width:0;background:var(--rebozuelo);border-radius:99px;transition:width .3s ease}
+.load-seta{position:relative;width:132px;height:132px;display:grid;place-items:center}
+.load-seta::before{content:"";position:absolute;inset:-34px;border-radius:50%;background:radial-gradient(circle, rgba(242,163,60,.28), rgba(242,163,60,.08) 45%, rgba(242,163,60,0) 70%);animation:glow 2.4s ease-in-out infinite}
+.load-card canvas{position:relative;width:132px;height:132px;animation:bob 1.6s ease-in-out infinite;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.load-card h2{font-size:1.8rem;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.load-card p{color:var(--hueso);opacity:.78;font-size:.92rem;min-height:1.3em;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.load-bar{width:min(300px,100%);height:6px;border-radius:99px;background:rgba(240,231,211,.14);overflow:hidden;box-shadow:0 0 0 1px rgba(240,231,211,.06)}
+.load-bar i{position:relative;display:block;height:100%;width:0;background:linear-gradient(90deg,#e48b25,var(--rebozuelo),#ffd28a);border-radius:99px;transition:width .3s ease;overflow:hidden}
+.load-bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:shimmer 1.3s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.08);opacity:.75}}
+@keyframes shimmer{to{transform:translateX(100%)}}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .brand{display:flex;align-items:center;gap:12px}
 .brand canvas{width:58px;height:58px;flex:none}
@@ -436,7 +441,7 @@ td.r,th.r{text-align:right}
 <div id="veil" hidden aria-hidden="true"></div>
 <div id="loader" hidden role="status" aria-live="polite">
   <div class="load-card">
-    <canvas id="loadLogo" width="168" height="168" aria-hidden="true"></canvas>
+    <div class="load-seta"><canvas id="loadLogo" width="264" height="264" aria-hidden="true"></canvas></div>
     <h2 id="loadTitle" data-i18n="Preparando el monte">Preparando el monte</h2>
     <div class="load-bar"><i id="loadBar"></i></div>
     <p id="loadMsg" data-i18n="Cargando…">Cargando…</p>
@@ -1254,9 +1259,14 @@ function drawHuevo(g, v, u, tint) {
 function setaPortrait(cv, sp, estado, opts = {}) {
   const g = cv.getContext('2d'), W = cv.width, H = cv.height;
   g.clearRect(0, 0, W, H);
-  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, opts.bg1 || '#24382b'); bg.addColorStop(1, opts.bg2 || '#172519');
-  g.fillStyle = bg; g.fillRect(0, 0, W, H);
-  g.fillStyle = opts.ground || '#5b4a35'; g.beginPath(); g.ellipse(W / 2, H * 0.86, W * 0.48, H * 0.1, 0, 0, TAU); g.fill();
+  if (opts.transparent) { // sin fondo: solo una sombra suave en el suelo
+    g.save(); g.translate(W / 2, H * 0.86); g.scale(1, 0.22); const sh = g.createRadialGradient(0, 0, 0, 0, 0, W * 0.42);
+    sh.addColorStop(0, 'rgba(0,0,0,0.55)'); sh.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = sh; g.beginPath(); g.arc(0, 0, W * 0.42, 0, TAU); g.fill(); g.restore();
+  } else {
+    const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, opts.bg1 || '#24382b'); bg.addColorStop(1, opts.bg2 || '#172519');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    g.fillStyle = opts.ground || '#5b4a35'; g.beginPath(); g.ellipse(W / 2, H * 0.86, W * 0.48, H * 0.1, 0, 0, TAU); g.fill();
+  }
   const v = sp.v;
   let hTot = v.f === 'ostra' ? v.cw * 3.2 : v.f === 'trompeta' || v.f === 'bola' ? v.ch * 1.3 : (v.pl || 4) + (v.ch || 3) * (v.f === 'barbuda' ? 1 : 1.2) + 1;
   let wTot = v.mata ? 2 * (v.cw + 3) : v.cw * 2.4;
@@ -2196,7 +2206,7 @@ function updateFx(dt) {
   if (WEATHER[cfg.weather].lightning && !reduceMotion) { nextBolt -= dt; if (nextBolt <= 0) { flash = 1; nextBolt = 7 + Math.random() * 10; Snd.thunder(); } }
   flash = Math.max(0, flash - dt * 2.8);
   if (ripple) { ripple.t += dt; if (ripple.t > 0.8) ripple = null; }
-  if (world && world.setas) for (const s of world.setas) { if (s.glint > 0) s.glint -= dt; if (s.pop > 0) s.pop = Math.max(0, s.pop - dt * 0.45); if (s.ring > 0) s.ring = Math.max(0, s.ring - dt * 1.4); }
+  if (world && world.setas) for (const s of world.setas) { if (s.glint > 0) s.glint -= dt; if (s.ring > 0) s.ring = Math.max(0, s.ring - dt * 1.4); }
   if (mode === 'play' && !paused) updateScan(dt);
 }
 function visionTiles() {
@@ -2267,7 +2277,6 @@ function render(t) {
       ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(20,14,6,0.7)'; ctx.stroke(); ctx.fillStyle = '#ffb84d'; ctx.fill();
     }
   }
-  if (mode === 'play') drawScanTop(t);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ph('indicadores'); drawWeather(t, x0, y0, z); ph('clima');
 }
@@ -2351,14 +2360,6 @@ function drawSetaWorld(s, t) {
   if (hidden) {
     const gt = world.ground[Math.floor(s.y) * world.W + Math.floor(s.x)], cols = litterFor(gt), R = mulberry32(s.seed);
     for (let k = 0; k < 5; k++) { ctx.fillStyle = cols[Math.floor(R() * cols.length)]; ctx.save(); ctx.translate(x + (R() - 0.5) * 12, y - 2 - R() * 7); ctx.rotate(R() * TAU); ctx.beginPath(); ctx.ellipse(0, 0, 4, 2, 0, 0, TAU); ctx.fill(); ctx.restore(); }
-  }
-  if (s.pop > 0) {
-    const a = Math.min(1, s.pop * 1.6), up = (1 - s.pop) * 10, jump = Math.abs(Math.sin((1 - s.pop) * 9)) * 6 * s.pop;
-    const bg = ctx.createLinearGradient(0, y - 70, 0, y); bg.addColorStop(0, 'rgba(255,220,150,0)'); bg.addColorStop(1, `rgba(255,220,150,${0.45 * a})`);
-    ctx.fillStyle = bg; ctx.fillRect(x - 7, y - 70, 14, 70);
-    ctx.save(); ctx.translate(x, y - 34 - up - jump); ctx.globalAlpha = a;
-    ctx.beginPath(); ctx.arc(0, 0, 9, 0, TAU); ctx.fillStyle = '#ffb84d'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(20,14,6,0.7)'; ctx.stroke();
-    ctx.fillStyle = '#221509'; ctx.fillRect(-1.4, -5.5, 2.8, 7); ctx.beginPath(); ctx.arc(0, 4.2, 1.6, 0, TAU); ctx.fill(); ctx.restore();
   }
   if (s.ring > 0) { const k = 1 - s.ring; ctx.strokeStyle = `rgba(255,236,190,${s.ring * 0.9})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x, y, 6 + k * 14, (6 + k * 14) * 0.45, 0, 0, TAU); ctx.stroke(); }
   if (s.glint > 0) { const a = Math.min(1, s.glint); ctx.save(); ctx.translate(x, y - 16 - (1 - a) * 6); ctx.fillStyle = `rgba(255,244,200,${a})`; ctx.beginPath(); for (let k = 0; k < 8; k++) { const r = k % 2 ? 1.6 : 5; const ang = k / 8 * TAU; ctx.lineTo(Math.cos(ang) * r, Math.sin(ang) * r); } ctx.closePath(); ctx.fill(); ctx.restore(); }
@@ -2592,14 +2593,12 @@ function doSearch() {
   if (mode !== 'play' || paused || scan) return;
   game.time += 6; P.path = null; P.pending = null;
   const gi = Math.floor(P.y) * world.W + Math.floor(P.x);
-  scan = { x: P.x, y: P.y, t: 0, hits: [], seen: 0, found: 0, nearTree: world.treeD[gi] <= 3, leaves: [], hint: null, done: false };
+  scan = { x: P.x, y: P.y, t: 0, hits: [], seen: 0, found: 0, nearTree: world.treeD[gi] <= 3, done: false };
   for (const st of world.setas) {
     if (st.picked) continue; const d = Math.hypot(st.x - P.x, (st.y - P.y) / 0.62); if (d >= SCAN_R) continue;
     scan.seen++; scan.hits.push({ s: st, at: 0.12 + (d / SCAN_R) * SCAN_DUR * 0.85, hidden: st.oculta && !st.revealed, fired: false });
   }
   scan.hits.sort((p, q) => p.at - q.at);
-  const cols = litterFor(world.ground[gi]);
-  for (let i = 0; i < 26; i++) { const a = Math.random() * TAU, v = 14 + Math.random() * 30; scan.leaves.push({ x: P.x * TILE + Math.cos(a) * 6, y: P.y * TILE + Math.sin(a) * 3, vx: Math.cos(a) * v, vy: Math.sin(a) * v * 0.6 - 18, z: 0, vz: 30 + Math.random() * 30, r: Math.random() * TAU, vr: (Math.random() - 0.5) * 12, c: cols[i % cols.length], life: 0.9 + Math.random() * 0.5 }); }
   Snd.scanStart();
 }
 function updateScan(dt) {
@@ -2607,26 +2606,21 @@ function updateScan(dt) {
   scan.t += dt;
   for (const h of scan.hits) if (!h.fired && scan.t >= h.at) {
     h.fired = true; h.s.glint = 2.5;
-    if (h.hidden) { h.s.revealed = true; h.s.pop = 1; scan.found++; Snd.ping(scan.found); }
+    if (h.hidden) { h.s.revealed = true; h.s.ring = 1; scan.found++; Snd.ping(scan.found); }
     else h.s.ring = 1;
   }
-  for (const l of scan.leaves) { l.life -= dt; l.x += l.vx * dt; l.y += l.vy * dt; l.vz -= 90 * dt; l.z = Math.max(0, l.z + l.vz * dt); if (l.z === 0) { l.vx *= 0.9; l.vy *= 0.9; } l.r += l.vr * dt; }
   if (!scan.done && scan.t >= SCAN_DUR) {
     scan.done = true;
     if (scan.found) toast(scan.found === 1 ? t('Rastreas el suelo con el bastón: <b>1 seta escondida</b>.') : t('Rastreas el suelo con el bastón: <b>{n} setas escondidas</b>.', { n: scan.found }));
     else if (scan.seen) toast(t('Nada escondido aquí, pero hay setas a la vista cerca de ti.'));
     else {
       Snd.scanNothing();
-      // flecha hacia la seta más cercana sin coger (si hay alguna razonablemente cerca)
-      let best = null, bd = 16; for (const st of world.setas) { if (st.picked) continue; const d = Math.hypot(st.x - P.x, st.y - P.y); if (d < bd) { bd = d; best = st; } }
-      if (best) scan.hint = { a: Math.atan2(best.y - P.y, best.x - P.x), d: bd };
-      toast(best ? t('Nada por aquí. Hueles a seta hacia <b>{dir}</b>, a unos {m} m.', { dir: dirName(scan.hint.a), m: Math.round(bd * METROS_TILE / 5) * 5 }) : (scan.nearTree ? t('Nada por aquí. Prueba bajo otros árboles o donde haya musgo.') : t('Nada por aquí. Lejos de los árboles solo salen especies de prado.')));
+      toast(scan.nearTree ? t('Nada por aquí. Prueba bajo otros árboles o donde haya musgo.') : t('Nada por aquí. Lejos de los árboles solo salen especies de prado.'));
     }
     updateHud();
   }
-  if (scan.t > SCAN_DUR + (scan.hint ? 3.2 : 0.9)) scan = null;
+  if (scan.t > SCAN_DUR + 0.9) scan = null;
 }
-function dirName(a) { const k = Math.round(((a + TAU) % TAU) / (TAU / 8)) % 8; return [t('el este'), t('el sureste'), t('el sur'), t('el suroeste'), t('el oeste'), t('el noroeste'), t('el norte'), t('el noreste')][k]; }
 /* Dibujo del rastreo sobre el suelo (debajo de árboles y setas) */
 function drawScanGround(t) {
   if (!scan) return;
@@ -2653,27 +2647,6 @@ function drawScanGround(t) {
   // borde del alcance
   ctx.setLineDash([6, 9]); ctx.lineDashOffset = -t * 20; ctx.lineWidth = 1.2 / 0.62; ctx.strokeStyle = `rgba(240,231,211,${0.25 * fade})`; ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
   ctx.restore();
-  // flecha "huele a setas"
-  if (scan.hint) {
-    const h = scan.hint, ha = Math.min(1, (scan.t - SCAN_DUR) * 3) * Math.max(0, Math.min(1, (SCAN_DUR + 3.2 - scan.t) / 0.6)), bob = Math.sin(t * 6) * 4;
-    const dx = Math.cos(h.a), dy = Math.sin(h.a) * 0.62, ax = X + dx * (R * 0.55 + bob), ay = Y + dy * (R * 0.55 + bob);
-    ctx.save(); ctx.translate(ax, ay); ctx.rotate(Math.atan2(dy, dx)); ctx.globalAlpha = ha;
-    ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(-4, -11); ctx.lineTo(1, 0); ctx.lineTo(-4, 11); ctx.closePath();
-    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(20,14,6,0.6)'; ctx.stroke(); ctx.fillStyle = '#ffb84d'; ctx.fill();
-    for (let i = 1; i <= 3; i++) { ctx.globalAlpha = ha * (0.5 - i * 0.12); ctx.beginPath(); ctx.arc(-6 - i * 9, 0, 2.6, 0, TAU); ctx.fill(); }
-    ctx.restore();
-  }
-}
-/* Encima de todo: hojas que salen volando, bastón y avisos de las setas descubiertas */
-function drawScanTop(t) {
-  if (!scan) return;
-  for (const l of scan.leaves) { if (l.life <= 0) continue; ctx.save(); ctx.globalAlpha = Math.min(1, l.life * 2); ctx.translate(l.x, l.y - l.z); ctx.rotate(l.r); ctx.fillStyle = l.c; ctx.beginPath(); ctx.ellipse(0, 0, 3.2, 1.5, 0, 0, TAU); ctx.fill(); ctx.restore(); }
-  if (scan.t < SCAN_DUR) { // bastón barriendo delante del personaje
-    const sw = Math.sin(scan.t * 9) * 0.9, px = P.x * TILE, py = P.y * TILE, side = P.dir === 'left' ? -1 : 1;
-    ctx.save(); ctx.translate(px + side * 6, py - 14); ctx.rotate(side * (0.9 + sw * 0.5));
-    ctx.lineCap = 'round'; ctx.lineWidth = 3.6; ctx.strokeStyle = 'rgba(20,14,6,0.55)'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 24); ctx.stroke();
-    ctx.lineWidth = 2; ctx.strokeStyle = '#8a6036'; ctx.stroke(); ctx.restore();
-  }
 }
 function interact() {
   if (mode !== 'play' || paused) return;
@@ -3498,7 +3471,7 @@ function boot(data) {
   loadLang(LANG, () => {
     refreshLang(); menu.style.visibility = '';
     $('langSel').onchange = e => setLang(e.target.value);
-    resize(); buildMenu(); syncMenu(); menuChanged(); setaPortrait($('loadLogo'), SPI.cantharellus_cibarius, 'adulta', { bg1: '#1b2b21', bg2: '#1b2b21', ground: '#4a3d2c' });
+    resize(); buildMenu(); syncMenu(); menuChanged(); setaPortrait($('loadLogo'), SPI.cantharellus_cibarius, 'adulta', { transparent: true });
     requestAnimationFrame(frame);
   });
 }
