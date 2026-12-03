@@ -88,7 +88,7 @@ kbd{font-family:var(--f-data);font-size:.7rem;padding:.05rem .32rem;border:1px s
 #menu .scen-grid{grid-template-columns:repeat(3,1fr)}
 /* Botoneras del menú en rejilla: todos los botones de una fila con el mismo ancho */
 #segSeason{display:grid;grid-template-columns:repeat(4,1fr)}
-#segMode{display:grid;grid-template-columns:repeat(2,1fr)}
+#segMode{display:grid;grid-template-columns:repeat(3,1fr)}
 #segWeather{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 #segWeather button{flex-direction:column;gap:4px;padding:.5rem .2rem;min-height:58px;font-size:.78rem;min-width:0}
 #segWeather button svg{width:19px;height:19px}
@@ -182,6 +182,7 @@ kbd{font-family:var(--f-data);font-size:.7rem;padding:.05rem .32rem;border:1px s
 .clock-row svg{width:22px;height:22px;color:var(--rebozuelo)}
 .sunbar{height:5px;border-radius:9px;background:#2a3b30;overflow:hidden}
 .sunbar i{display:block;height:100%;background:linear-gradient(90deg,#c0522a,var(--rebozuelo),#f6d27a)}
+.clock-end{font-size:.74rem;color:var(--liquen);line-height:1.15}.clock-end b{color:var(--hueso);font-family:var(--f-data)}.clock-end.warn{color:#f6b26b}.clock-end.warn b{color:#ffd59a}
 .hud-meta{font-size:.8rem;color:var(--liquen)}
 .compass{display:flex;align-items:center;gap:7px;font-size:.8rem;color:var(--liquen)}
 .compass svg{width:16px;height:16px;color:var(--hueso);transition:transform .2s}
@@ -205,8 +206,6 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webki
 input,textarea,select{-webkit-user-select:auto;user-select:auto}
 canvas{-webkit-user-select:none;user-select:none}
 .fsfab{position:fixed;z-index:58;top:calc(env(safe-area-inset-top,0px) + 8px);right:max(8px,env(safe-area-inset-right,0px));width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(22,35,27,.8);border:1px solid var(--borde);color:var(--hueso);backdrop-filter:blur(4px);cursor:pointer}.fsfab svg{width:19px;height:19px}.fsfab:active{transform:scale(.92)}.fsfab[hidden]{display:none}
-body.has-fs .hud-top{padding-right:calc(max(12px,env(safe-area-inset-right,0px)) + 46px)}
-body.has-fs #menu .menu-head{padding-right:44px}
 .fsbtn .fs-out{display:none}.fsbtn[aria-pressed="true"] .fs-in{display:none}.fsbtn[aria-pressed="true"] .fs-out{display:inline}
 #bGuideMenu svg{width:18px;height:18px;flex:none}
 body.touch .toolbar .btn.icon-btn{flex:0 0 46px;width:46px}
@@ -233,6 +232,7 @@ body.touch .toolbar .btn{flex:1 1 0;padding:.35rem .2rem;font-size:.78rem;min-he
 .volpop[hidden]{display:none}
 @keyframes volIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .volrow{display:grid;grid-template-columns:5.2em 1fr 2.6em;align-items:center;gap:10px;font-weight:700;font-size:.9rem}
+.fsrow{width:100%;justify-content:flex-start;gap:10px;margin-top:2px}.fsrow svg{width:18px;height:18px}
 .volrow b{text-align:right;font-variant-numeric:tabular-nums;color:var(--liquen);font-size:.82rem}
 .volrow input{width:100%;accent-color:var(--rebozuelo);height:28px;cursor:pointer}
 .toolbar{pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;background:rgba(22,35,27,.86);border:1px solid var(--borde);border-radius:14px;padding:6px;backdrop-filter:blur(4px);max-width:100%}
@@ -245,6 +245,9 @@ body.touch .toolbar .btn{flex:1 1 0;padding:.35rem .2rem;font-size:.78rem;min-he
 .overlay{position:fixed;inset:0;z-index:40;background:rgba(7,13,9,.62);display:flex;align-items:center;justify-content:center;padding-top:calc(env(safe-area-inset-top,0px) + 16px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 16px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .card{background:var(--panel);border:1px solid var(--borde);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.5);width:min(880px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;padding:20px;display:flex;flex-direction:column;gap:16px}
 .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+/* la cabecera (con la X) se queda fija arriba aunque bajes por el panel */
+.card{--cp:20px}
+.card>.card-head{position:sticky;top:0;z-index:4;margin:calc(-1 * var(--cp)) calc(-1 * var(--cp)) 0;padding:var(--cp) var(--cp) 10px;background:linear-gradient(var(--panel) 85%,rgba(27,43,33,0));border-radius:18px 18px 0 0}
 .card-head h2{font-size:1.5rem;line-height:1.1}
 /* Logros */
 #bLogros svg{width:18px;height:18px}
@@ -268,6 +271,7 @@ body.touch .toolbar .btn{flex:1 1 0;padding:.35rem .2rem;font-size:.78rem;min-he
 .btn.danger{border-color:#7a3b2e;color:#f3b7a6}
 .btn.danger.solid{background:#8f3424;border-color:#8f3424;color:#fff}
 .new-logros{display:flex;flex-wrap:wrap;gap:8px}
+.study-line{font-size:.85rem;font-weight:700;color:var(--rebozuelo);margin-top:-4px}
 .new-logros span{display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border-radius:99px;background:rgba(242,163,60,.14);border:1px solid rgba(242,163,60,.5);font-weight:700;font-size:.85rem;animation:pop .5s ease both}
 .x{background:transparent;border:1px solid var(--borde);border-radius:10px;width:38px;height:38px;flex:none;font-size:1.2rem;line-height:1}
 .find{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px}
@@ -315,7 +319,15 @@ body.touch .toolbar .btn{flex:1 1 0;padding:.35rem .2rem;font-size:.78rem;min-he
 .seasons i{display:block;width:100%;border-radius:3px;background:var(--rebozuelo)}
 .foto{margin:0;display:flex;flex-direction:column;gap:5px;min-width:0}
 .foto-main{width:100%;aspect-ratio:4/3;border-radius:12px;background:#0f1913;display:flex;align-items:center;justify-content:center;overflow:hidden;max-width:100%}
-.foto-main img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.foto-main img{max-width:100%;max-height:100%;object-fit:contain;display:block;cursor:zoom-in}
+.foto-main{position:relative}.foto-main::after{content:"";position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f0e7d3' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5 5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center/18px no-repeat;pointer-events:none}
+.lightbox{position:fixed;inset:0;z-index:70;background:rgba(5,9,7,.94);display:grid;place-items:center;overflow:hidden;touch-action:none;animation:lbIn .2s ease both}
+.lightbox[hidden]{display:none}
+@keyframes lbIn{from{opacity:0}}
+.lightbox img{max-width:96vw;max-height:88vh;object-fit:contain;transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-drag:none;cursor:zoom-in}
+.lightbox.zoomed img{cursor:grab}
+.lb-x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(12px,env(safe-area-inset-right,0px));background:rgba(22,35,27,.85);color:var(--hueso);width:44px;height:44px;font-size:1.5rem}
+.lb-hint{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);left:0;right:0;text-align:center;font-size:.8rem;color:var(--liquen);pointer-events:none}
 .foto-main img.swap{animation:fadeUp .25s ease both}
 .foto-th{display:flex;gap:6px}
 .foto-th .th{flex:1;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#0f1913;aspect-ratio:4/3;min-width:0}
@@ -342,6 +354,28 @@ td.r,th.r{text-align:right}
 .stat{background:#14211a;border:1px solid var(--borde);border-radius:12px;padding:10px 12px}
 .stat .num{font-size:1.45rem;font-weight:600;display:block;color:var(--hueso)}
 .rank{font-family:var(--f-display);font-size:2rem;line-height:1.05;color:var(--rebozuelo)}
+/* Final de jornada */
+#endCard{position:relative}
+.end-hero{border-radius:16px;background-size:cover;background-position:center;padding:22px 18px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;border:1px solid var(--borde);overflow:hidden}
+.end-hero.bad{box-shadow:inset 0 0 0 2px rgba(220,80,60,.55)}
+.end-hero .rank{font-size:clamp(1.8rem,7vw,2.6rem);text-shadow:0 4px 20px rgba(0,0,0,.6);animation:popIn .55s .15s cubic-bezier(.2,1.4,.4,1) both}
+.stars{display:flex;gap:6px;font-size:2.4rem;line-height:1}
+.star{color:rgba(240,231,211,.32);text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.star.on{color:#f6c453;animation:starIn .5s var(--d) cubic-bezier(.2,1.6,.4,1) both;text-shadow:0 0 18px rgba(246,196,83,.6)}
+@keyframes starIn{from{transform:scale(0) rotate(-90deg);opacity:0}}
+@keyframes popIn{from{transform:scale(.6);opacity:0}}
+.record{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--rebozuelo);color:var(--tinta);font-weight:800;font-size:.85rem;animation:popIn .5s .9s cubic-bezier(.2,1.6,.4,1) both}
+.end-sum{color:var(--hueso);font-size:.95rem;opacity:.9;max-width:44ch}
+.end-basket{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:4px}
+.end-basket canvas{width:52px;height:52px;animation:popIn .4s var(--d) ease both;border-bottom:3px solid transparent;border-radius:6px}
+.end-basket canvas.ok{border-color:#7fc77a}.end-basket canvas.mal{border-color:#e7b04a}.end-basket canvas.no{border-color:#e0604a}
+.end-basket .more{align-self:center;font-weight:800;color:var(--liquen);padding:0 6px}
+.end-detail summary{cursor:pointer;font-weight:700;color:var(--rebozuelo);padding:4px 0}
+.end-detail[open] summary{margin-bottom:8px}
+.end-actions .primary{min-width:200px}
+.end-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit}
+.end-confetti i{position:absolute;top:-20px;width:10px;height:7px;border-radius:7px 0 7px 0;background:var(--c);animation:confFall 3.4s var(--d) cubic-bezier(.3,.6,.5,1) both}
+@keyframes confFall{to{transform:translate(var(--x),110vh) rotate(540deg);opacity:.2}}
 .alert{border:1px solid var(--mortal);background:rgba(240,105,141,.08);border-radius:12px;padding:10px 12px;font-size:.9rem}
 .empty{color:var(--liquen);font-size:.9rem;padding:10px 0}
 .bigmap{width:100%;height:auto;border-radius:12px;display:block;max-width:100%}
@@ -368,7 +402,7 @@ td.r,th.r{text-align:right}
   .toolbar kbd{display:none}
   .toast{top:calc(env(safe-area-inset-top,0px) + 150px);font-size:.84rem;padding:8px 12px;pointer-events:auto}
   .toolbar .btn{padding:.4rem .55rem;font-size:.82rem}
-  .card{padding:16px}
+  .card{padding:16px;--cp:16px}
 }
 /* Menú en el móvil: más compacto, escenarios en carrusel y pie fijo opaco */
 @media (max-width:520px){
@@ -410,6 +444,28 @@ td.r,th.r{text-align:right}
 .overlay.closing{animation:ovOut .17s ease both}
 .overlay.closing .card{animation:cardOut .17s ease both}
 #menu:not([hidden]){animation:menuIn .38s cubic-bezier(.2,.8,.2,1) both}
+/* Pantalla de inicio */
+#intro{position:fixed;inset:0;z-index:22;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 45%,rgba(12,20,15,.35),rgba(8,14,10,.88) 75%);overflow:hidden}
+#intro[hidden]{display:none}
+#intro.leaving{animation:introOut .5s ease both;pointer-events:none}
+@keyframes introOut{to{opacity:0;transform:scale(1.06)}}
+.intro-in{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;max-width:520px}
+.intro-seta{width:min(220px,46vw);aspect-ratio:1;animation:introBob 4.5s ease-in-out infinite;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.intro-seta canvas{width:100%;height:100%}
+@keyframes introBob{50%{transform:translateY(-10px) rotate(-2deg)}}
+.intro-title{font-family:var(--f-display);font-size:clamp(3.4rem,15vw,6.5rem);line-height:.9;letter-spacing:-.03em;color:var(--hueso);text-shadow:0 6px 30px rgba(0,0,0,.6);animation:fadeUp .7s .1s ease both}
+.intro-sub{color:var(--liquen);font-size:1.05rem;max-width:30ch;animation:fadeUp .7s .25s ease both}
+.intro-play{margin-top:14px;min-width:220px;min-height:58px;font-size:1.3rem;border-radius:16px;gap:10px;animation:fadeUp .7s .4s ease both,introPulse 2.4s 1.2s ease-in-out infinite}
+.intro-play svg{width:22px;height:22px}
+@keyframes introPulse{50%{box-shadow:0 0 0 10px rgba(242,163,60,.14),0 10px 30px rgba(242,163,60,.25)}}
+.intro-foot{font-size:.82rem;color:var(--liquen);opacity:.85;animation:fadeUp .7s .55s ease both}
+.intro-leaves i{position:absolute;top:-30px;width:14px;height:9px;border-radius:9px 0 9px 0;background:#c8762f;opacity:.75;animation:leafFall linear infinite}
+.intro-leaves i:nth-child(1){left:6%;animation-duration:11s}.intro-leaves i:nth-child(2){left:18%;animation-duration:14s;animation-delay:-4s;background:#a3542a}
+.intro-leaves i:nth-child(3){left:31%;animation-duration:12s;animation-delay:-8s;background:#d9a441}.intro-leaves i:nth-child(4){left:44%;animation-duration:16s;animation-delay:-2s}
+.intro-leaves i:nth-child(5){left:57%;animation-duration:13s;animation-delay:-10s;background:#8f3f1d}.intro-leaves i:nth-child(6){left:69%;animation-duration:15s;animation-delay:-6s;background:#d9a441}
+.intro-leaves i:nth-child(7){left:80%;animation-duration:12s;animation-delay:-3s}.intro-leaves i:nth-child(8){left:91%;animation-duration:17s;animation-delay:-9s;background:#a3542a}
+.intro-leaves i:nth-child(9){left:12%;animation-duration:18s;animation-delay:-12s;background:#8f3f1d}.intro-leaves i:nth-child(10){left:63%;animation-duration:19s;animation-delay:-14s}
+@keyframes leafFall{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(30px,27vh) rotate(120deg)}50%{transform:translate(-20px,54vh) rotate(220deg)}75%{transform:translate(25px,81vh) rotate(320deg)}100%{transform:translate(-10px,110vh) rotate(420deg)}}
 #menu.leaving{animation:menuOut .26s ease both;pointer-events:none}
 #hud:not([hidden]) .hud-top{animation:dropIn .4s .1s cubic-bezier(.2,.8,.2,1) both}
 #hud:not([hidden]) .hud-bottom{animation:riseIn .4s .15s cubic-bezier(.2,.8,.2,1) both}
@@ -431,7 +487,17 @@ td.r,th.r{text-align:right}
 <div id="lente" aria-hidden="true"></div>
 
 <div id="menuBg" aria-hidden="true"><i class="bgl"></i><i class="bgl"></i></div>
-<section id="menu" aria-label="Preparar la jornada" data-i18n-attr="aria-label:Preparar la jornada">
+<section id="intro" aria-label="Setero">
+  <div class="intro-leaves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="intro-in">
+    <div class="intro-seta"><canvas id="introLogo" width="300" height="300" aria-hidden="true"></canvas></div>
+    <h1 class="intro-title">Setero</h1>
+    <p class="intro-sub" data-i18n="Sal al monte, encuentra setas y aprende a distinguirlas.">Sal al monte, encuentra setas y aprende a distinguirlas.</p>
+    <button class="btn primary intro-play" id="bPlay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span data-i18n="Jugar">Jugar</span></button>
+    <p class="intro-foot" data-i18n="63 especies · 6 montes · 4 estaciones">63 especies · 6 montes · 4 estaciones</p>
+  </div>
+</section>
+<section id="menu" hidden aria-label="Preparar la jornada" data-i18n-attr="aria-label:Preparar la jornada">
   <div class="menu-head">
     <div class="brand">
       <canvas id="logo" width="116" height="116" aria-hidden="true"></canvas>
@@ -502,6 +568,7 @@ td.r,th.r{text-align:right}
     <h2 data-i18n="Modo">Modo</h2>
     <div class="seg" id="segMode">
       <button type="button" data-v="aprendiz" data-i18n="Aprendiz">Aprendiz</button>
+      <button type="button" data-v="estudio" data-i18n="Estudio">Estudio</button>
       <button type="button" data-v="experto" data-i18n="Experto">Experto</button>
     </div>
     <p class="keys" id="modeHelp"></p>
@@ -535,6 +602,7 @@ td.r,th.r{text-align:right}
     <div class="hud-box clockbox">
       <div class="clock-row"><span id="hWx"></span><span class="clock" id="hClock">08:30</span></div>
       <div class="sunbar" title="Luz que queda" data-i18n-attr="title:Luz que queda"><i id="hSun"></i></div>
+      <div class="clock-end" id="hEnd"></div>
       <div class="hud-meta" id="hMeta"></div>
       <div class="compass"><svg viewBox="0 0 24 24" id="hArrow" aria-hidden="true"><path d="M12 2l6 18-6-4-6 4z" fill="currentColor"/></svg><span id="hCar" data-i18n="Coche">Coche</span></div>
     </div>
@@ -564,8 +632,13 @@ td.r,th.r{text-align:right}
 <div class="volpop" id="volPop" role="dialog" aria-label="Volumen" data-i18n-attr="aria-label:Volumen" hidden>
   <label class="volrow"><span data-i18n="Sonidos">Sonidos</span><input type="range" id="volSfx" min="0" max="100" step="1"><b id="volSfxN"></b></label>
   <label class="volrow"><span data-i18n="Música">Música</span><input type="range" id="volMus" min="0" max="100" step="1"><b id="volMusN"></b></label>
+  <button class="btn fsbtn fsrow" id="fsToggle" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span id="fsLbl" data-i18n="Pantalla completa">Pantalla completa</span></button>
 </div>
-<button class="fsfab fsbtn" id="bFull" type="button" aria-label="Pantalla completa" data-i18n-attr="aria-label:Pantalla completa;title:Pantalla completa" title="Pantalla completa" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada" data-i18n-attr="aria-label:Foto ampliada">
+  <img id="lbImg" alt="">
+  <button class="x lb-x" type="button" id="lbClose" aria-label="Cerrar" data-i18n-attr="aria-label:Cerrar">×</button>
+  <p class="lb-hint" id="lbHint" data-i18n="Pellizca o usa la rueda para ampliar · doble toque para acercar">Pellizca o usa la rueda para ampliar · doble toque para acercar</p>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite" data-off="1"></div>
 
 <div class="overlay" id="mFind" hidden><div class="card" id="findCard" role="dialog" aria-modal="true" aria-labelledby="findTitle"></div></div>
@@ -1073,7 +1146,7 @@ function arbFotoHtml(k) {
   return `<figure class="foto" data-fotos='${esc(JSON.stringify(list))}'><div class="foto-main"><img src="${list[0].src}" alt="${esc(t('Fotografía de {arbol}', { arbol: lc(a.n) }))}" loading="lazy"></div>${list.length > 1 ? `<div class="foto-th">${list.map((p, n) => `<button type="button" class="th" data-k="${n}" aria-pressed="${n === 0}" aria-label="${esc(p.lbl)}" title="${esc(p.lbl)}"><img src="${p.src}" alt="" loading="lazy"><span class="th-l">${esc(p.lbl)}</span></button>`).join('')}</div>` : ''}<figcaption>${cap(list[0])}</figcaption></figure>`;
 }
 const SPI = {}; SP.forEach(s => SPI[s.id] = s);
-const FOTO_EXTRA = {"boletus_edulis":[["ReddishClover","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Boletus_edulis_IT.jpg"],["Tocekas","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Boletus_edulis2.jpg"]],"boletus_aereus":[["Emiliano Burzagli","Public domain","https://commons.wikimedia.org/wiki/File:Aereus.JPG"],["Björn S...","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Boletus_aereus_(29105181796).jpg"]],"boletus_pinophilus":[["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2008-11-05_Boletus_pinophilus_Pil%C3%A1t_%26_Dermek_27980_crop.jpg"]],"lactarius_deliciosus":[["2009-09-28_Lactarius_deliciosus.jpg: fur","CC BY 2.0","https://commons.wikimedia.org/wiki/File:2009-09-28_Lactarius_deliciosus_cropped.jpg"],["furtwangl from West Seattle","CC BY 2.0","https://commons.wikimedia.org/wiki/File:2009-09-28_Lactarius_deliciosus.jpg"]],"cantharellus_cibarius":[["Andreas Kunze","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:2007-07-14_Cantharellus_cibarius_cropped.jpg"],["Björn S...","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Botanical_Garden_Gothenburg_and_Angg%C3%A5rdsbergen_13.08.2017_Chanterelle_-_Cantharellus_cibarius_(37248583152).jpg"]],"craterellus_cornucopioides":[["Jean-Pol GRANDMONT","CC BY 3.0","https://commons.wikimedia.org/wiki/File:0_Craterellus_cornucopioides_-_Trompette_de_la_mort_(1).JPG"],["Jean-Pol GRANDMONT","CC BY 3.0","https://commons.wikimedia.org/wiki/File:0_Craterellus_cornucopioides_-_Trompette_de_la_mort_(2).JPG"]],"hydnum_repandum":[["Scott Darbey from Canada","CC BY 2.0","https://commons.wikimedia.org/wiki/File:%22Sweet_Tooth%22,_Dentinum_repandum_(10190099594).jpg"],["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2012-08-29_Hydnum_repandum_L_256175_crop.jpg"]],"amanita_caesarea":[["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2008-06-29_Amanita_caesarea_(Scop._-_Fr.)_Pers_37595.jpg"],["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2010-10-30_Amanita_caesarea_(Scop._-_Fr.)_Pers_119383.jpg"]],"calocybe_gambosa":[["Andreas Kunze","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2010-05-27_Calocybe_gambosa.jpg"]],"agaricus_campestris":[["Andreas Kunze","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2010-08-07_Agaricus_campestris_cropped.jpg"],["Ak ccm","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2010-08-07_Agaricus_campestris_gills.jpg"]],"macrolepiota_procera":[["Fredy.00","Public domain","https://commons.wikimedia.org/wiki/File:1_-_Macrolepiota_procera_(St%C5%AFl).JPG"]],"marasmius_oreades":[["Emőke Dénes","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:1_Gomba_L2.jpg"],["Emőke Dénes","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:1_Gomba_L5.jpg"]],"morchella_esculenta":[["Andreas Kunze","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2011-04-30_Morchella_esculenta.jpg"],["Achim Lammerts (Syntaxys)","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:2026-04-04_Z5-3750E_Achim-Lammerts_Morchella-esculenta.jpg"]],"pleurotus_ostreatus":[["Jac. Janssen from Baarlo lb, NL","CC BY 2.0","https://commons.wikimedia.org/wiki/File:20031108_Kessel_Paddestoelen_op_boomstronk_01_(9947425113).jpg"],["Jac. Janssen from Baarlo lb, NL","CC BY 2.0","https://commons.wikimedia.org/wiki/File:20031108_Kessel_Paddestoelen_op_boomstronk_02_(9947295865).jpg"]],"agrocybe_aegerita":[["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2010-10-22_Agrocybe_cylindrica_(DC_1815_-_Fr.)_Maire_1938_113767.jpg"],["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2010-10-22_Agrocybe_cylindrica_(DC_1815_-_Fr.)_Maire_1938_113768.jpg"]],"armillaria_mellea":[["Jac. Janssen from Baarlo lb, NL","CC BY 2.0","https://commons.wikimedia.org/wiki/File:20021102_Neer_Mussenberg_Paddenstoelen_06_(9929023436).jpg"]],"clitocybe_nebularis":[["Clitocybe Nebularis.JPG: Archenzo*deriva","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2008-11-22_Clitocybe_nebularis.jpg"],["Donar Reiskoffer","CC BY 3.0","https://commons.wikimedia.org/wiki/File:20111120_Drongengoedbos_(4).jpg"]],"coprinus_comatus":[["gailhampshire from Cradley, Malvern, U.K","CC BY 2.0","https://commons.wikimedia.org/wiki/File:%27Lawyers_Wig%27._Coprinus_comatus_-_Flickr_-_gailhampshire.jpg"],["User:Nino Barbieri","CC BY 2.5","https://commons.wikimedia.org/wiki/File:-_Coprinus_comatus_-.jpg"]],"suillus_luteus":[["Suillus_luteus_2.jpg: Jerzy Opioła","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2005-09-12_Suillus_luteus_cropped.jpg"]],"russula_cyanoxantha":[["Jean-Pol GRANDMONT","CC BY 3.0","https://commons.wikimedia.org/wiki/File:0_Russula_cyanoxantha_1.jpg"],["Jean-Pol GRANDMONT","CC BY 3.0","https://commons.wikimedia.org/wiki/File:0_Russula_cyanoxantha_2.jpg"]],"hygrophorus_marzuolus":[["Sporulator","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Hygrophorus_marzuolus_(1).jpg"],["Sporulator","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Hygrophorus_marzuolus_(2).jpg"]],"amanita_phalloides":[["Krzysztof Ślusarczyk (upload by Marek Śl","CC BY 3.0","https://commons.wikimedia.org/wiki/File:01_Amanita_phalloides_in_Zalas,_Poland.jpg"],["Krzysztof Ślusarczyk (upload by Marek Śl","CC BY 3.0","https://commons.wikimedia.org/wiki/File:02_Amanita_phalloides_in_Zalas,_Poland.jpg"]],"amanita_verna":[["Roberto Petruzzo","CC BY-SA 2.5","https://commons.wikimedia.org/wiki/File:100_6289.JPG"]],"amanita_muscaria":[["Alberto Cemborain","CC BY 3.0","https://commons.wikimedia.org/wiki/File:Amanita_muscaria_en_long%C3%A1s.jpg"],["Scott Darbey from Canada","CC BY 2.0","https://commons.wikimedia.org/wiki/File:%27Fly_Agaric%27,_Amanita_muscaria_var._muscaria.jpg"]],"amanita_pantherina":[["European_Panther.jpg: ccfarmer (Prst)","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2008-10_Amanita_pantherina_cropped.jpg"],["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2014-03-18_Amanita_pantherina_group_621833.jpg"]],"rubroboletus_satanas":[["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:1999-09-20_Boletus_satanas_Lenz_60561.jpg"]],"hypholoma_fasciculare":[["Scott Darbey from Canada","CC BY 2.0","https://commons.wikimedia.org/wiki/File:%22Sulpher_Tuft%22,_Naematoloma_fasciculare_(10118844846).jpg"],["Scott Darbey from Canada","CC BY 2.0","https://commons.wikimedia.org/wiki/File:%22Sulpher_Tuft%22,_Naematoloma_fasciculare_(9875911505).jpg"]],"entoloma_sinuatum":[["Entoloma_Sinuatum_1.JPG: Archenzo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2005-09-25_Entoloma_sinuatum_cropped.jpg"],["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2013-11-02_Entoloma_sinuatum_(Bull.)_P._Kumm_393808.jpg"]],"clitocybe_rivulosa":[["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2016-09-14_Clitocybe_rivulosa_(Pers.)_P._Kumm_688616.jpg"]],"gyromitra_esculenta":[["Giftlorchel.jpg: Lebrac","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2007-04-02_Gyromitra_esculenta_cropped.jpg"],["Scott Darbey from Canada","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Conifer_false_morel-_Gyromitra_esculenta_(7320510562).jpg"]],"inocybe_erubescens":[["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2008-11-05_Inocybe_erubescens_A._Blytt_50957.jpg"]],"lepiota_brunneoincarnata":[["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2015-10-11_Lepiota_brunneoincarnata_Chodat_%26_C._Mart%C3%ADn_564314.jpg"]],"lactarius_sanguifluus":[["Lactarius_sanguifluus_64507.jpg: Irene A","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2009-11-12_Lactarius_sanguifluus_64507_crop.jpg"],["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2011-11-30_Lactarius_sanguifluus_(Paulet)_Fr_186487.jpg"]],"boletus_reticulatus":[["BoletusAestivalis.JPG: Archenzo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2006-10-07_Boletus_aestivalis_cropped.jpg"],["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2012-08-26_Boletus_reticulatus_Schaeff_254757.jpg"]],"amanita_rubescens":[["Ralf Roletschek (talk) - Fahrradtechnik ","GFDL 1.2","https://commons.wikimedia.org/wiki/File:2010-09-07-pilze-by-RalfR-14.jpg"]],"russula_virescens":[["Danel Solabarrieta","CC BY-SA 2.5","https://commons.wikimedia.org/wiki/File:1476430841_76f14400e8_b.jpg"],["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2015-08-18_Russula_virescens_(Schaeff.)_Fr_570170.jpg"]],"lepista_nuda":[["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2002-12-28_Clitocybe_nuda_(Fr.)_H.E._Bigelow_%26_A.H._Sm_289.jpg"]],"fistulina_hepatica":[["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2008-05-30_Fistulina_hepatica_(Schaeff.)_With_13737_crop.jpg"]],"cortinarius_orellanus":[["Michaelll","CC BY-SA 2.5","https://commons.wikimedia.org/"],["Andreas Kunze","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2013-10-16_Cortinarius_orellanus_1b.jpg"]],"galerina_marginata":[["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2008-11-04_Galerina_marginata_(Batsch)_K%C3%BChner_27991.jpg"]],"lycoperdon_perlatum":[["Tocekas","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Lycoperdon_perlatum1.jpg"]],"scleroderma_citrinum":[["Ver página del archivo","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:2009-09-03_Scleroderma_citrinum_Pers_55647_crop.jpg"]],"craterellus_lutescens":[["Scott Darbey from Canada","CC BY 2.0","https://commons.wikimedia.org/wiki/File:%22Yellow-footed_Chanterelle%22,_Cantharellus_xanthopus_(10247558596).jpg"]],"sparassis_crispa":[["Scott Darbey from Canada","CC BY 2.0","https://commons.wikimedia.org/wiki/File:%27Rooting_Cauliflower_Mushroom%27,_Sparassis_radicata_(10495968025).jpg"],["Gerda Arendt","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Cauliflower_fungus,_Ehrenbach.jpg"]],"laetiporus_sulphureus":[["Chicken_of_the_Woods.jpg: User:Shizhao/FlickrLickr1\nderivati","CC BY 2.0","https://commons.wikimedia.org/wiki/File:2007-06-27_Laetiporus_sulphureus_crop.jpg"],["Natur og Miljø","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Bilde_4-foto-Linda-Myhre-Fylkesmannen.jpg"]],"clathrus_ruber":[["Christian Le Minoux","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Champignon_jardin_01.jpg"],["Pierre Bona","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Clathre_rouge.jpg"]],"hericium_erinaceus":[["Becky", "CC0", "https://commons.wikimedia.org/wiki/File:Hericium_erinaceus_104664221.jpg"], ["Ken Kneidel", "CC0", "https://commons.wikimedia.org/wiki/File:Hericium_erinaceus_108828888.jpg"]],"tricholoma_equestre":[["Thomas Pruß","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Gruenling02.jpg"]],"russula_emetica":[["Bëhnn3153","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:20170810_150417_Russula_Emetica.jpg"],["RomkeHoekstra","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Braaktuolle_((Russula_emetica).jpg"]],"paxillus_involutus":[["Achim Lammerts (Syntaxys)","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:2025-10-18_D500-1105_Achim-Lammerts_Paxillus-involutus.jpg"],["Gouwenaar","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:20201015_gewone_krulzoom2.jpeg"]],"trametes_versicolor":[["A.BourgeoisP","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:2015-11_-_Terril_Sainte-Pauline_-_22.JPG"],["AnRo0002","CC0","https://commons.wikimedia.org/wiki/File:20130803Trametes_versicolor.jpg"]],"calvatia_gigantea":[["Oberator","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:1_Euro-M%C3%BCnze_auf_Riesenbovist.JPG"],["AnRo0002","CC0","https://commons.wikimedia.org/wiki/File:20120629Calvatia_gigantea5.jpg"]],"helvella_crispa":[["Herbstlorchel-Helvella_crispa.jpg: H. Krisp\nderivative work:","CC BY 3.0","https://commons.wikimedia.org/wiki/File:2011-11-06_Helvella_crispa_crop.jpg"],["Jean-Pol GRANDMONT","CC BY 3.0","https://commons.wikimedia.org/wiki/File:0_Helvella_crispa_-_Havr%C3%A9_(5).JPG"]],"auricularia_auricula":[["Björn S...","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Auricularia_auricula-judae_(24357811648).jpg"],["Rudolphous","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:20180113_Leeuwenhorstbos_-_Echt_judasoor_(Auricularia_auricula-judae)_v2.jpg"]],"hygrophorus_latitabundus":[["Paffka","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Hygrophorus_latitabundus2.JPG"],["Holger Krisp","CC BY 4.0","https://commons.wikimedia.org/wiki/File:Gro%C3%9Fe_Kiefern-Schneckling_Hygrophorus_latitabundus.jpg"]],"imleria_badia":[["Jean-Pol GRANDMONT","CC BY 3.0","https://commons.wikimedia.org/wiki/File:Boletus_badius_JPG1.jpg"],["Ude","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Boletus_badius_stem.jpg"]],"mycena_pura":[["Dr. Hans-Günter Wagner","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Agaricales_(30054540456).jpg"],["Thomas Pruß","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:JPGRettichhelmling_(1).jpg"]],"clitocybe_odora":[["Dendrofil","CC0","https://commons.wikimedia.org/wiki/File:2014-%C5%99%C3%ADjen_25.JPG"],["Claude PAGE","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Clitocybe_odora_(2009-09-23).jpg"]],"omphalotus_olearius":[["Epitalon","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Clitocybe_trompeur.jpg"],["liz west","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Jack_o_lantern_mushrooms.jpg"]],"tylopilus_felleus":[["Ryan Hodnett","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Bitter_Bolete_(Tylopilus_felleus)_-_Oslo,_Norway_2020-08-24_(01).jpg"],["Gouwenaar","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:20201015_bittere_boleet.jpeg"]],"pleurotus_eryngii":[["Paulu","CC0","https://commons.wikimedia.org/wiki/File:Pleurotus_ferulae1.jpg"]],"lactarius_torminosus":[["Adrien BENOIT à la GUILLAUME","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Lactarius_pubescens_versus_Lactarius_torminosus_(Haute-Loire,_France)_01.jpg"],["Adrien BENOIT à la GUILLAUME","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Lactarius_deliciosus_versus_Lactarius_pubescens_versus_Lactarius_torminosus_(Haute-Loire,_France)_01.jpg"]],"tricholoma_terreum":[["Pere Orga Esteve","CC BY 4.0","https://commons.wikimedia.org/wiki/File:Fredolics_-_Santa_Perp%C3%A8tua_de_Gai%C3%A0_-_2.jpg"],["H. Krisp","CC BY 3.0","https://commons.wikimedia.org/wiki/File:Erd-Ritterling_Tricholoma_terreum_(cropped).jpg"]]};
+const FOTO_EXTRA = {"boletus_edulis": [["ReddishClover", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Boletus_edulis_IT.jpg"], ["Tocekas", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Boletus_edulis2.jpg"], ["George Chernilevsky", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Boletus_edulis_2026_G1.jpg"]], "boletus_aereus": [["Emiliano Burzagli", "Public domain", "https://commons.wikimedia.org/wiki/File:Aereus.JPG"], ["Björn S...", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Boletus_aereus_(29105181796).jpg"]], "boletus_pinophilus": [["Ver página del archivo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2008-11-05_Boletus_pinophilus_Pil%C3%A1t_%26_Dermek_27980_crop.jpg"], ["dmitry_kulakov", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Boletus_pinophilus_5.jpg"]], "lactarius_deliciosus": [["2009-09-28_Lactarius_deliciosus.jpg: fur", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:2009-09-28_Lactarius_deliciosus_cropped.jpg"], ["furtwangl from West Seattle", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:2009-09-28_Lactarius_deliciosus.jpg"]], "cantharellus_cibarius": [["Andreas Kunze", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:2007-07-14_Cantharellus_cibarius_cropped.jpg"], ["Björn S...", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Botanical_Garden_Gothenburg_and_Angg%C3%A5rdsbergen_13.08.2017_Chanterelle_-_Cantharellus_cibarius_(37248583152).jpg"]], "craterellus_cornucopioides": [["Jean-Pol GRANDMONT", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:0_Craterellus_cornucopioides_-_Trompette_de_la_mort_(1).JPG"], ["Jean-Pol GRANDMONT", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:0_Craterellus_cornucopioides_-_Trompette_de_la_mort_(2).JPG"]], "hydnum_repandum": [["Scott Darbey from Canada", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:%22Sweet_Tooth%22,_Dentinum_repandum_(10190099594).jpg"], ["Ver página del archivo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2012-08-29_Hydnum_repandum_L_256175_crop.jpg"]], "amanita_caesarea": [["Ver página del archivo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2008-06-29_Amanita_caesarea_(Scop._-_Fr.)_Pers_37595.jpg"], ["Ver página del archivo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2010-10-30_Amanita_caesarea_(Scop._-_Fr.)_Pers_119383.jpg"]], "calocybe_gambosa": [["Andreas Kunze", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2010-05-27_Calocybe_gambosa.jpg"]], "agaricus_campestris": [["Andreas Kunze", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2010-08-07_Agaricus_campestris_cropped.jpg"], ["Ak ccm", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2010-08-07_Agaricus_campestris_gills.jpg"]], "macrolepiota_procera": [["Fredy.00", "Public domain", "https://commons.wikimedia.org/wiki/File:1_-_Macrolepiota_procera_(St%C5%AFl).JPG"]], "marasmius_oreades": [["Emőke Dénes", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:1_Gomba_L2.jpg"], ["Emőke Dénes", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:1_Gomba_L5.jpg"]], "morchella_esculenta": [["Andreas Kunze", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2011-04-30_Morchella_esculenta.jpg"], ["Achim Lammerts (Syntaxys)", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:2026-04-04_Z5-3750E_Achim-Lammerts_Morchella-esculenta.jpg"]], "pleurotus_ostreatus": [["Jac. Janssen from Baarlo lb, NL", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:20031108_Kessel_Paddestoelen_op_boomstronk_01_(9947425113).jpg"], ["Jac. Janssen from Baarlo lb, NL", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:20031108_Kessel_Paddestoelen_op_boomstronk_02_(9947295865).jpg"]], "agrocybe_aegerita": [["Ver página del archivo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2010-10-22_Agrocybe_cylindrica_(DC_1815_-_Fr.)_Maire_1938_113767.jpg"], ["Ver página del archivo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2010-10-22_Agrocybe_cylindrica_(DC_1815_-_Fr.)_Maire_1938_113768.jpg"]], "armillaria_mellea": [["Jac. Janssen from Baarlo lb, NL", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:20021102_Neer_Mussenberg_Paddenstoelen_06_(9929023436).jpg"]], "clitocybe_nebularis": [["Clitocybe Nebularis.JPG: Archenzo*deriva", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2008-11-22_Clitocybe_nebularis.jpg"], ["Donar Reiskoffer", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:20111120_Drongengoedbos_(4).jpg"]], "coprinus_comatus": [["gailhampshire from Cradley, Malvern, U.K", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:%27Lawyers_Wig%27._Coprinus_comatus_-_Flickr_-_gailhampshire.jpg"], ["User:Nino Barbieri", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:-_Coprinus_comatus_-.jpg"]], "suillus_luteus": [["Suillus_luteus_2.jpg: Jerzy Opioła", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2005-09-12_Suillus_luteus_cropped.jpg"]], "russula_cyanoxantha": [["Jean-Pol GRANDMONT", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:0_Russula_cyanoxantha_1.jpg"], ["Jean-Pol GRANDMONT", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:0_Russula_cyanoxantha_2.jpg"]], "hygrophorus_marzuolus": [["Sporulator", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Hygrophorus_marzuolus_(1).jpg"], ["Sporulator", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Hygrophorus_marzuolus_(2).jpg"]], "amanita_phalloides": [["Krzysztof Ślusarczyk (upload by Marek Śl", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:01_Amanita_phalloides_in_Zalas,_Poland.jpg"], ["Krzysztof Ślusarczyk (upload by Marek Śl", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:02_Amanita_phalloides_in_Zalas,_Poland.jpg"], ["George Chernilevsky", "Public domain", "https://commons.wikimedia.org/wiki/File:Amanita_phalloides_2011_G3.jpg"]], "amanita_verna": [["Roberto Petruzzo", "CC BY-SA 2.5", "https://commons.wikimedia.org/wiki/File:100_6289.JPG"], ["Ki7sun3", "CC0", "https://commons.wikimedia.org/wiki/File:Weisser-Knollenbl%C3%A4tterpilz.jpg"]], "amanita_muscaria": [["Alberto Cemborain", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Amanita_muscaria_en_long%C3%A1s.jpg"], ["Scott Darbey from Canada", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:%27Fly_Agaric%27,_Amanita_muscaria_var._muscaria.jpg"]], "amanita_pantherina": [["European_Panther.jpg: ccfarmer (Prst)", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2008-10_Amanita_pantherina_cropped.jpg"], ["Ver página del archivo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2014-03-18_Amanita_pantherina_group_621833.jpg"], ["Björn S...", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Amanita_pantherina_(45266018821).jpg"]], "rubroboletus_satanas": [["Ver página del archivo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:1999-09-20_Boletus_satanas_Lenz_60561.jpg"]], "hypholoma_fasciculare": [["Scott Darbey from Canada", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:%22Sulpher_Tuft%22,_Naematoloma_fasciculare_(10118844846).jpg"], ["Scott Darbey from Canada", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:%22Sulpher_Tuft%22,_Naematoloma_fasciculare_(9875911505).jpg"]], "entoloma_sinuatum": [["Entoloma_Sinuatum_1.JPG: Archenzo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2005-09-25_Entoloma_sinuatum_cropped.jpg"], ["Ver página del archivo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2013-11-02_Entoloma_sinuatum_(Bull.)_P._Kumm_393808.jpg"]], "clitocybe_rivulosa": [["Ver página del archivo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2016-09-14_Clitocybe_rivulosa_(Pers.)_P._Kumm_688616.jpg"]], "gyromitra_esculenta": [["Giftlorchel.jpg: Lebrac", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2007-04-02_Gyromitra_esculenta_cropped.jpg"], ["Scott Darbey from Canada", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Conifer_false_morel-_Gyromitra_esculenta_(7320510562).jpg"]], "inocybe_erubescens": [["Ver página del archivo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2008-11-05_Inocybe_erubescens_A._Blytt_50957.jpg"]], "lepiota_brunneoincarnata": [["Ver página del archivo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2015-10-11_Lepiota_brunneoincarnata_Chodat_%26_C._Mart%C3%ADn_564314.jpg"]], "lactarius_sanguifluus": [["Lactarius_sanguifluus_64507.jpg: Irene A", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2009-11-12_Lactarius_sanguifluus_64507_crop.jpg"], ["Ver página del archivo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2011-11-30_Lactarius_sanguifluus_(Paulet)_Fr_186487.jpg"]], "boletus_reticulatus": [["BoletusAestivalis.JPG: Archenzo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2006-10-07_Boletus_aestivalis_cropped.jpg"], ["Ver página del archivo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2012-08-26_Boletus_reticulatus_Schaeff_254757.jpg"], ["George Chernilevsky", "Public domain", "https://commons.wikimedia.org/wiki/File:Boletus_reticulatus_2019_G05.jpg"]], "amanita_rubescens": [["Ralf Roletschek (talk) - Fahrradtechnik ", "GFDL 1.2", "https://commons.wikimedia.org/wiki/File:2010-09-07-pilze-by-RalfR-14.jpg"], ["Kieran Roy Powell", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Amanita_rubescens_Aberystsyth_cap.jpg"]], "russula_virescens": [["Danel Solabarrieta", "CC BY-SA 2.5", "https://commons.wikimedia.org/wiki/File:1476430841_76f14400e8_b.jpg"], ["Ver página del archivo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2015-08-18_Russula_virescens_(Schaeff.)_Fr_570170.jpg"]], "lepista_nuda": [["Ver página del archivo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2002-12-28_Clitocybe_nuda_(Fr.)_H.E._Bigelow_%26_A.H._Sm_289.jpg"]], "fistulina_hepatica": [["Ver página del archivo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2008-05-30_Fistulina_hepatica_(Schaeff.)_With_13737_crop.jpg"]], "cortinarius_orellanus": [["Michaelll", "CC BY-SA 2.5", "https://commons.wikimedia.org/"], ["Andreas Kunze", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2013-10-16_Cortinarius_orellanus_1b.jpg"], ["Claude PAGE", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Cortinarius_orellanus_(15853881675).jpg"]], "galerina_marginata": [["Ver página del archivo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2008-11-04_Galerina_marginata_(Batsch)_K%C3%BChner_27991.jpg"]], "lycoperdon_perlatum": [["Tocekas", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Lycoperdon_perlatum1.jpg"]], "scleroderma_citrinum": [["Ver página del archivo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:2009-09-03_Scleroderma_citrinum_Pers_55647_crop.jpg"]], "craterellus_lutescens": [["Scott Darbey from Canada", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:%22Yellow-footed_Chanterelle%22,_Cantharellus_xanthopus_(10247558596).jpg"]], "sparassis_crispa": [["Scott Darbey from Canada", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:%27Rooting_Cauliflower_Mushroom%27,_Sparassis_radicata_(10495968025).jpg"], ["Gerda Arendt", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Cauliflower_fungus,_Ehrenbach.jpg"]], "laetiporus_sulphureus": [["Chicken_of_the_Woods.jpg: User:Shizhao/FlickrLickr1\nderivati", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:2007-06-27_Laetiporus_sulphureus_crop.jpg"], ["Natur og Miljø", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Bilde_4-foto-Linda-Myhre-Fylkesmannen.jpg"]], "clathrus_ruber": [["Christian Le Minoux", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Champignon_jardin_01.jpg"], ["Pierre Bona", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Clathre_rouge.jpg"]], "hericium_erinaceus": [["Becky", "CC0", "https://commons.wikimedia.org/wiki/File:Hericium_erinaceus_104664221.jpg"], ["Ken Kneidel", "CC0", "https://commons.wikimedia.org/wiki/File:Hericium_erinaceus_108828888.jpg"]], "tricholoma_equestre": [["Thomas Pruß", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Gruenling02.jpg"], ["pinonbistro", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Tricholoma_equestre_24558285.jpg"]], "russula_emetica": [["Bëhnn3153", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20170810_150417_Russula_Emetica.jpg"], ["RomkeHoekstra", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Braaktuolle_((Russula_emetica).jpg"]], "paxillus_involutus": [["Achim Lammerts (Syntaxys)", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:2025-10-18_D500-1105_Achim-Lammerts_Paxillus-involutus.jpg"], ["Gouwenaar", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20201015_gewone_krulzoom2.jpeg"]], "trametes_versicolor": [["A.BourgeoisP", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:2015-11_-_Terril_Sainte-Pauline_-_22.JPG"], ["AnRo0002", "CC0", "https://commons.wikimedia.org/wiki/File:20130803Trametes_versicolor.jpg"]], "calvatia_gigantea": [["Oberator", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:1_Euro-M%C3%BCnze_auf_Riesenbovist.JPG"], ["AnRo0002", "CC0", "https://commons.wikimedia.org/wiki/File:20120629Calvatia_gigantea5.jpg"]], "helvella_crispa": [["Herbstlorchel-Helvella_crispa.jpg: H. Krisp\nderivative work:", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:2011-11-06_Helvella_crispa_crop.jpg"], ["Jean-Pol GRANDMONT", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:0_Helvella_crispa_-_Havr%C3%A9_(5).JPG"]], "auricularia_auricula": [["Björn S...", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Auricularia_auricula-judae_(24357811648).jpg"], ["Rudolphous", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20180113_Leeuwenhorstbos_-_Echt_judasoor_(Auricularia_auricula-judae)_v2.jpg"]], "hygrophorus_latitabundus": [["Paffka", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Hygrophorus_latitabundus2.JPG"], ["Holger Krisp", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Gro%C3%9Fe_Kiefern-Schneckling_Hygrophorus_latitabundus.jpg"], ["Paffka", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Hygrophorus_latitabundus1.JPG"]], "imleria_badia": [["Jean-Pol GRANDMONT", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Boletus_badius_JPG1.jpg"], ["Ude", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Boletus_badius_stem.jpg"], ["Mikko Heikkinen", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Imleria_badia_316770702.jpg"]], "mycena_pura": [["Dr. Hans-Günter Wagner", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Agaricales_(30054540456).jpg"], ["Thomas Pruß", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:JPGRettichhelmling_(1).jpg"]], "clitocybe_odora": [["Dendrofil", "CC0", "https://commons.wikimedia.org/wiki/File:2014-%C5%99%C3%ADjen_25.JPG"], ["Claude PAGE", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Clitocybe_odora_(2009-09-23).jpg"]], "omphalotus_olearius": [["Epitalon", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Clitocybe_trompeur.jpg"], ["liz west", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Jack_o_lantern_mushrooms.jpg"]], "tylopilus_felleus": [["Ryan Hodnett", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Bitter_Bolete_(Tylopilus_felleus)_-_Oslo,_Norway_2020-08-24_(01).jpg"], ["Gouwenaar", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20201015_bittere_boleet.jpeg"]], "pleurotus_eryngii": [["Paulu", "CC0", "https://commons.wikimedia.org/wiki/File:Pleurotus_ferulae1.jpg"], ["This image was created by user Gerhard Koller (Gerhard) at M", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Pleurotus_eryngii_(DC.)_Gillet_208868_2011-11-11.jpg"]], "lactarius_torminosus": [["Adrien BENOIT à la GUILLAUME", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Lactarius_pubescens_versus_Lactarius_torminosus_(Haute-Loire,_France)_01.jpg"], ["Adrien BENOIT à la GUILLAUME", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Lactarius_deliciosus_versus_Lactarius_pubescens_versus_Lactarius_torminosus_(Haute-Loire,_France)_01.jpg"]], "tricholoma_terreum": [["Pere Orga Esteve", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Fredolics_-_Santa_Perp%C3%A8tua_de_Gai%C3%A0_-_2.jpg"], ["H. Krisp", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Erd-Ritterling_Tricholoma_terreum_(cropped).jpg"]]};
 function fotoList(id) {
   const f = FOTO[id], sci = SPI[id].sci.replace(/ /g, '_'), out = [];
   if (f) out.push({ src: `fotos/${id}.jpg`, autor: f[0], lic: f[1], url: 'https://commons.wikimedia.org/wiki/Category:' + encodeURIComponent(sci) });
@@ -2343,7 +2416,7 @@ function updateFx(dt) {
   if (WEATHER[cfg.weather].lightning && !reduceMotion) { nextBolt -= dt; if (nextBolt <= 0) { flash = 1; nextBolt = 7 + Math.random() * 10; Snd.thunder(); } }
   flash = Math.max(0, flash - dt * 2.8);
   if (ripple) { ripple.t += dt; if (ripple.t > 0.8) ripple = null; }
-  if (world && world.setas) for (const s of world.setas) { if (s.glint > 0) s.glint -= dt; if (s.ring > 0) s.ring = Math.max(0, s.ring - dt * 1.4); }
+  if (world && world.setas) for (const s of world.setas) { if (s.glint > 0) s.glint -= dt; if (s.ring > 0) s.ring = Math.max(0, s.ring - dt * 1.4); if (s.mark > 0) s.mark = s.picked || s.choice ? 0 : s.mark - dt; }
   if (mode === 'play' && !paused) updateScan(dt);
 }
 function visionTiles() {
@@ -2497,6 +2570,12 @@ function drawSetaWorld(s, t) {
   if (hidden) {
     const gt = world.ground[Math.floor(s.y) * world.W + Math.floor(s.x)], cols = litterFor(gt), R = mulberry32(s.seed);
     for (let k = 0; k < 5; k++) { ctx.fillStyle = cols[Math.floor(R() * cols.length)]; ctx.save(); ctx.translate(x + (R() - 0.5) * 12, y - 2 - R() * 7); ctx.rotate(R() * TAU); ctx.beginPath(); ctx.ellipse(0, 0, 4, 2, 0, 0, TAU); ctx.fill(); ctx.restore(); }
+  }
+  if (s.mark > 0) { // marca del radar: un círculo que late y una flechita encima, se apaga poco a poco
+    const a = Math.min(1, s.mark / 1.5), pul = 0.5 + 0.5 * Math.sin(performance.now() / 260 + s.id);
+    ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = 'rgba(255,214,120,0.95)'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.ellipse(x, y, 13 + pul * 3, (13 + pul * 3) * 0.45, 0, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+    const hy = y - 30 - pul * 4; ctx.fillStyle = 'rgba(255,214,120,0.95)'; ctx.beginPath(); ctx.moveTo(x - 5, hy - 6); ctx.lineTo(x + 5, hy - 6); ctx.lineTo(x, hy); ctx.closePath(); ctx.fill(); ctx.restore();
   }
   if (s.ring > 0) { const k = 1 - s.ring; ctx.strokeStyle = `rgba(255,236,190,${s.ring * 0.9})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x, y, 6 + k * 14, (6 + k * 14) * 0.45, 0, 0, TAU); ctx.stroke(); }
   if (s.glint > 0) { const a = Math.min(1, s.glint); ctx.save(); ctx.translate(x, y - 16 - (1 - a) * 6); ctx.fillStyle = `rgba(255,244,200,${a})`; ctx.beginPath(); for (let k = 0; k < 8; k++) { const r = k % 2 ? 1.6 : 5; const ang = k / 8 * TAU; ctx.lineTo(Math.cos(ang) * r, Math.sin(ang) * r); } ctx.closePath(); ctx.fill(); ctx.restore(); }
@@ -2749,7 +2828,7 @@ function slowUpdate() {
 }
 /* Rastreo: el personaje se agacha y barre con el bastón; una onda recorre el suelo y cada seta
    escondida se descubre cuando la alcanza. Si no hay nada, una flecha apunta hacia las setas más cercanas. */
-const SCAN_R = 3.6, SCAN_DUR = 0.75, SCAN_FADE = 0.45;
+const SCAN_R = 6.5, SCAN_DUR = 0.9, SCAN_FADE = 0.5, MARK_T = 7;
 let scan = null;
 function doSearch() {
   if (mode !== 'play' || paused || (scan && scan.t < SCAN_DUR)) return;
@@ -2767,14 +2846,15 @@ function updateScan(dt) {
   if (!scan) return;
   scan.t += dt;
   for (const h of scan.hits) if (!h.fired && scan.t >= h.at) {
-    h.fired = true; h.s.glint = 2.5;
+    h.fired = true; h.s.glint = 2.5; h.s.mark = MARK_T;
     if (h.hidden) { h.s.revealed = true; h.s.ring = 1; scan.found++; game.ocultas = (game.ocultas || 0) + 1; Snd.ping(scan.found); }
     else h.s.ring = 1;
   }
   if (!scan.done && scan.t >= SCAN_DUR) {
     scan.done = true;
-    if (scan.found) toast(scan.found === 1 ? t('Rastreas el suelo con el bastón: <b>1 seta escondida</b>.') : t('Rastreas el suelo con el bastón: <b>{n} setas escondidas</b>.', { n: scan.found }));
-    else if (scan.seen) toast(t('Nada escondido aquí, pero hay setas a la vista cerca de ti.'));
+    const vis = scan.seen - scan.found;
+    if (scan.found) toast((scan.found === 1 ? t('Rastreas el suelo con el bastón: <b>1 seta escondida</b>.') : t('Rastreas el suelo con el bastón: <b>{n} setas escondidas</b>.', { n: scan.found })) + (vis ? ' ' + (vis === 1 ? t('Y 1 más a la vista. Las tienes marcadas.') : t('Y {n} más a la vista. Las tienes marcadas.', { n: vis })) : ' ' + t('Las tienes marcadas.')));
+    else if (scan.seen) toast(scan.seen === 1 ? t('Nada escondido, pero hay <b>1 seta</b> cerca de ti. La tienes marcada.') : t('Nada escondido, pero hay <b>{n} setas</b> cerca de ti. Las tienes marcadas.', { n: scan.seen }));
     else {
       Snd.scanNothing();
       toast(scan.nearTree ? t('Nada por aquí. Prueba bajo otros árboles o donde haya musgo.') : t('Nada por aquí. Lejos de los árboles solo salen especies de prado.'));
@@ -2995,7 +3075,7 @@ function syncMenu() {
   for (const b of $('segMode').children) b.setAttribute('aria-pressed', String(b.dataset.v === cfg.mode));
   for (const b of $('pjList').children) b.setAttribute('aria-pressed', String(b.dataset.v === cfg.pj));
   { const p = PJS.find(x => x.id === cfg.pj) || PJS[0]; $('pjName').textContent = p.d; }
-  $('modeHelp').textContent = cfg.mode === 'aprendiz' ? t('Al identificar una seta sabrás en el momento si has acertado. Las especies que ya conoces se reconocen solas.') : t('Nadie te corrige hasta que el micólogo revisa la cesta al final. Los aciertos puntúan más.');
+  $('modeHelp').textContent = cfg.mode === 'aprendiz' ? t('Al identificar una seta sabrás en el momento si has acertado. Las especies que ya conoces se reconocen solas.') : cfg.mode === 'estudio' ? t('Para practicar: siempre te pregunta qué especie es, aunque ya la conozcas, y te corrige al momento. Lleva la cuenta de tus aciertos seguidos.') : t('Nadie te corrige hasta que el micólogo revisa la cesta al final. Los aciertos puntúan más.');
   $('scenLugar').textContent = SCEN[cfg.esc].lugar;
   $('inRain').value = cfg.rain; $('inDays').value = cfg.days; $('inTemp').value = cfg.temp; syncOutputs();
 }
@@ -3131,6 +3211,9 @@ function updateHud() {
   $('hClock').textContent = fmtTime(game.time);
   $('hWx').innerHTML = WICON[cfg.weather];
   $('hSun').style.width = clamp((ss - game.time) / (ss - DAY_START), 0, 1) * 100 + '%';
+  { const he = $('hEnd'), left = ss - game.time;
+    he.innerHTML = game.time < ss ? t('Anochece a las <b>{h}</b>', { h: fmtTime(ss) }) + (left <= 90 ? ` · ${t('quedan {m} min', { m: Math.max(0, Math.round(left)) })}` : '') : t('Se acaba a las <b>{h}</b>', { h: fmtTime(ss + 55) });
+    he.classList.toggle('warn', left <= 60); }
   $('hMeta').textContent = `${WEATHER[cfg.weather].n} · ${cfg.temp} °C · ${lc(SEASON_N[cfg.season])}`;
   const dx = world.car.x - P.x, dy = world.car.y - P.y, dist = Math.round(Math.hypot(dx, dy) * METROS_TILE / 10) * 10;
   $('hArrow').style.transform = `rotate(${Math.atan2(dy, dx) + Math.PI / 2}rad)`;
@@ -3185,7 +3268,7 @@ function openFind(s) {
   const sp = s.sp, known = cfg.mode === 'aprendiz' && (cuaderno[sp.id] || 0) > 0;
   if (known && !s.choice) s.choice = sp.id;
   const card = $('findCard');
-  card.innerHTML = `<div class="card-head"><div><span class="eyebrow">${t('Hallazgo')} · ${fmtTime(game.time)}</span><h2 id="findTitle">${s.choice && (cfg.mode === 'aprendiz' || known) ? esc(SPI[s.choice].n) : t('Una seta')}</h2></div><button class="x" type="button" aria-label="${esc(t('Cerrar'))}" id="fClose">×</button></div>
+  card.innerHTML = `<div class="card-head"><div><span class="eyebrow">${t('Hallazgo')} · ${fmtTime(game.time)}</span><h2 id="findTitle">${s.choice && (cfg.mode !== 'experto' || known) ? esc(SPI[s.choice].n) : t('Una seta')}</h2></div><button class="x" type="button" aria-label="${esc(t('Cerrar'))}" id="fClose">×</button></div>
   <div class="find"><div class="find-pic"><div class="pictabs"><button type="button" id="tDib" aria-pressed="true">${t('Dibujo')}</button><button type="button" id="tFoto" aria-pressed="false">${t('Foto real')}</button></div><canvas id="fPic" width="480" height="480"></canvas><div id="fFoto" hidden>${fotoHtml(sp.id)}</div><p class="caption">${esc(placeText(s))}.</p></div>
   <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
     <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="pill neutro">${ESTADO_T[s.estado]}</span><span class="pill neutro num">≈ ${s.peso} g</span>${s.helada ? `<span class="pill neutro">${t('Dañada por la helada')}</span>` : ''}</div>
@@ -3201,13 +3284,17 @@ function openFind(s) {
   openLayer('mFind');
 }
 function renderIdq(s, known) {
-  const sp = s.sp, box = $('idq'), learn = cfg.mode === 'aprendiz';
+  const sp = s.sp, box = $('idq'), learn = cfg.mode !== 'experto', study = cfg.mode === 'estudio';
   if (!s.choice) {
     const opts = optionsFor(s);
     box.innerHTML = `<h3 style="font-size:1.1rem">${t('¿Qué especie es?')}</h3><p class="keys">${t('Compara los rasgos con la guía si dudas. Ante la duda, mejor no cogerla.')}</p>
       <div class="opts">${opts.map(id => `<button class="opt" type="button" data-id="${id}"><b>${esc(SPI[id].n)}</b>${regionalHtml('SP', id)}<span class="sci">${esc(SPI[id].sci)}</span></button>`).join('')}</div>
       <div class="row-actions"><button class="btn" type="button" id="fUnknown">${t('No la conozco, la dejo')}</button><button class="btn" type="button" id="fGuide">${t('Abrir la guía')}</button></div>`;
-    box.querySelectorAll('.opt').forEach(b => b.onclick = () => { s.choice = b.dataset.id; if (learn && s.choice === sp.id) addCuaderno(sp.id); renderIdq(s, false); });
+    box.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      s.choice = b.dataset.id; if (learn && s.choice === sp.id) addCuaderno(sp.id);
+      if (study && !s.studied) { s.studied = true; const st = game.study || (game.study = { ok: 0, ko: 0, racha: 0, mejor: 0 }); if (s.choice === sp.id) { st.ok++; st.racha++; st.mejor = Math.max(st.mejor, st.racha); } else { st.ko++; st.racha = 0; } }
+      renderIdq(s, false);
+    });
     $('fUnknown').onclick = () => { game.respected.push({ sp: sp.id, known: false }); s.choice = '?'; s.left = true; closeLayer('mFind'); toast(isEd(sp) || !learn ? t('La dejas en su sitio. Ante la duda, siempre es buena decisión.') : t('Bien hecho: era <b>{especie}</b>, {comestible}.', { especie: esc(sp.n), comestible: lc(ED[sp.ed].t) })); };
     $('fGuide').onclick = () => openGuide(null, 'mFind', s);
     return;
@@ -3219,7 +3306,8 @@ function renderIdq(s, known) {
   if (learn && !known && s.sndFor !== s.choice) { s.sndFor = s.choice; if (right) Snd.right(); else if (sp.ed === 'mortal') Snd.danger(); else Snd.wrong(); }
   const sciH = x => `<span class="sci">${esc(x.sci)}</span>`;
   if (known) verdict = `<div class="verdict good">${t('La reconoces al momento: <b>{especie}</b> {sci}.', { especie: esc(sp.n), sci: sciH(sp) })} <span class="pill ${ED[sp.ed].cls}">${ED[sp.ed].t}</span></div>`;
-  else if (learn) verdict = right ? `<div class="verdict good">${t('<b>Correcto.</b> Es {especie}{regional}, {sci}.', { especie: esc(sp.n), regional: regionalParen('SP', sp.id, true), sci: sciH(sp) })} <span class="pill ${ED[sp.ed].cls}">${ED[sp.ed].t}</span><br><span class="keys">${esc(sp.nota)}</span></div>` : `<div class="verdict bad">${t('<b>No es {elegida}.</b> Es {especie}{regional}, {sci}.', { elegida: esc(ch.n), especie: esc(sp.n), regional: regionalParen('SP', sp.id, true), sci: sciH(sp) })} <span class="pill ${ED[sp.ed].cls}">${ED[sp.ed].t}</span><br><span class="keys">${esc(sp.nota)}</span></div>`;
+  const studyLine = study && game.study ? `<p class="study-line">${t('Estudio: {ok} aciertos y {ko} fallos · racha de {r}', { ok: game.study.ok, ko: game.study.ko, r: game.study.racha })}${game.study.racha >= 3 ? ' 🔥' : ''}</p>` : '';
+  if (known) {} else if (learn) verdict = right ? `<div class="verdict good">${t('<b>Correcto.</b> Es {especie}{regional}, {sci}.', { especie: esc(sp.n), regional: regionalParen('SP', sp.id, true), sci: sciH(sp) })} <span class="pill ${ED[sp.ed].cls}">${ED[sp.ed].t}</span><br><span class="keys">${esc(sp.nota)}</span></div>` : `<div class="verdict bad">${t('<b>No es {elegida}.</b> Es {especie}{regional}, {sci}.', { elegida: esc(ch.n), especie: esc(sp.n), regional: regionalParen('SP', sp.id, true), sci: sciH(sp) })} <span class="pill ${ED[sp.ed].cls}">${ED[sp.ed].t}</span><br><span class="keys">${esc(sp.nota)}</span></div>`;
   else verdict = `<div class="verdict">${t('Crees que es <b>{especie}</b> {sci}.', { especie: esc(ch.n), sci: sciH(ch) })} <span class="pill ${ED[ch.ed].cls}">${ED[ch.ed].t}</span><br><span class="keys">${t('El micólogo lo comprobará al final de la jornada.')}</span></div>`;
   const realEd = learn ? isEd(sp) : believedEd;
   const small = s.estado === 'boton', old = s.estado === 'pasada';
@@ -3227,7 +3315,7 @@ function renderIdq(s, known) {
   if (!realEd) note = learn ? t('Las tóxicas no se recogen: se dejan en el monte, que también cumplen su papel.') : t('Si es tóxica, no se recoge.');
   else if (small) note = t('Es un botón muy pequeño: mejor dejarlo crecer.');
   else if (old) note = t('Está pasada: pesa, pero vale poco y puede estar agusanada.');
-  box.innerHTML = `${verdict}${note ? `<p class="keys">${esc(note)}</p>` : ''}
+  box.innerHTML = `${verdict}${studyLine}${note ? `<p class="keys">${esc(note)}</p>` : ''}
     <div class="row-actions">${realEd ? `<button class="btn primary" type="button" id="fTake">${t('A la cesta (+{g} g)', { g: s.peso })}</button>` : ''}<button class="btn" type="button" id="fLeave">${t('Dejarla')}</button>${learn ? `<button class="btn" type="button" id="fSheet">${t('Ver ficha')}</button>` : `<button class="btn" type="button" id="fRetry">${t('Cambiar identificación')}</button>`}</div>`;
   if ($('fTake')) $('fTake').onclick = () => takeSeta(s);
   $('fLeave').onclick = () => { if (!s.leftCounted) { s.leftCounted = true; game.respected.push({ sp: sp.id, believed: s.choice, boton: small }); } closeLayer('mFind'); };
@@ -3487,28 +3575,55 @@ function endDay() {
   if (contaminated) points -= 100;
   newSp.forEach(id => addCuaderno(id));
   const prudente = game.respected.filter(r => !isEd(SPI[r.sp])).length, calavera = game.respected.some(r => SPI[r.sp].ed === 'mortal' && r.believed === r.sp);
+  const prevBest = stats.mejor, firstDay = !stats.dias;
   const nuevos = logrosDia({ points, kgOk, money, aciertos, errores, boletus, prudente, calavera, contaminated });
   const nuevosHtml = nuevos.length ? `<div><span class="eyebrow">${t('Logros desbloqueados')}</span><div class="new-logros">${nuevos.map(id => { const L = logroById(id); return `<span>${L[1]} ${esc(L[2]())}</span>`; }).join('')}</div></div>` : '';
   const rank = points < 0 ? t('Mejor con la guía en la mano') : points < 80 ? t('Paseante del monte') : points < 250 ? t('Setero aficionado') : points < 550 ? t('Setero curtido') : t('Micólogo de campo');
+  const stars = contaminated || points < 0 ? 0 : points < 80 ? 1 : points < 250 ? 2 : 3;
+  const record = !firstDay && points > prevBest && points > 0;
   const species = new Set(b.map(it => it.sp)).size;
   const card = $('endCard');
   const mortalNames = [...new Set(mortal.map(m => SPI[m.sp].n))].map(esc).join(', ');
-  card.innerHTML = `<div class="card-head"><div><span class="eyebrow">${t('Revisión del micólogo')} · ${esc(SCEN[cfg.esc].n)} · ${fmtTime(game.time)}</span><div class="rank">${rank}</div></div></div>
+  const dejadas = game.respected.length;
+  const resumen = b.length ? (species === 1 ? t('Has traído {n} setas de 1 especie y has dejado {d} en el monte.', { n: b.length, d: dejadas }) : t('Has traído {n} setas de {e} especies y has dejado {d} en el monte.', { n: b.length, e: species, d: dejadas })) : t('Has dejado {d} setas en el monte.', { d: dejadas });
+  const study = game.study && cfg.mode === 'estudio' ? `<p class="study-line">${t('Estudio: {ok} aciertos y {ko} fallos · mejor racha {r}', { ok: game.study.ok, ko: game.study.ko, r: game.study.mejor })}</p>` : '';
+  const starHtml = [0, 1, 2].map(k => `<span class="star${k < stars ? ' on' : ''}" style="--d:${0.35 + k * 0.22}s">★</span>`).join('');
+  const shown = b.slice(0, 16);
+  card.innerHTML = `<div class="card-head"><div><span class="eyebrow">${t('Revisión del micólogo')} · ${esc(SCEN[cfg.esc].n)} · ${fmtTime(game.time)}</span></div><button class="x" type="button" aria-label="${esc(t('Cerrar'))}" id="eClose">×</button></div>
+  <div class="end-hero${contaminated ? ' bad' : ''}" style="background-image:linear-gradient(180deg,rgba(10,16,12,.25),rgba(10,16,12,.9)),url('gfx/escenarios/${cfg.esc}_${cfg.season}.jpg')">
+    <div class="stars" aria-label="${esc(t('{n} de 3 estrellas', { n: stars }))}">${starHtml}</div>
+    <div class="rank">${rank}</div>
+    ${record ? `<span class="record">${t('¡Nuevo récord!')}</span>` : ''}
+    <p class="end-sum">${esc(resumen)}</p>
+    ${shown.length ? `<div class="end-basket">${shown.map((it, k) => `<canvas width="96" height="96" data-k="${k}" class="${!isEd(SPI[it.sp]) ? 'no' : it.sp === it.believed ? 'ok' : 'mal'}" style="--d:${0.5 + k * 0.06}s" title="${esc(SPI[it.sp].n)}"></canvas>`).join('')}${b.length > shown.length ? `<span class="more">+${b.length - shown.length}</span>` : ''}</div>` : ''}
+  </div>
   ${contaminated ? `<div class="alert">${mortal.length === 1 ? t('<b>Cesta desechada.</b> Había una seta mortal ({especies}). Sus restos pueden contaminar el resto, así que el micólogo tira toda la cesta.', { especies: mortalNames }) : t('<b>Cesta desechada.</b> Había {n} setas mortales ({especies}). Sus restos pueden contaminar el resto, así que el micólogo tira toda la cesta.', { n: mortal.length, especies: mortalNames })}</div>` : ''}
   <div class="stats">
-    <div class="stat"><span class="eyebrow">${t('Puntos')}</span><span class="num">${points}</span></div>
-    <div class="stat"><span class="eyebrow">${t('Peso aprovechable')}</span><span class="num">${fmtKg(kgOk)}</span></div>
-    <div class="stat"><span class="eyebrow">${t('Valor en mercado')}</span><span class="num">${fmtEur(money)}</span></div>
-    <div class="stat"><span class="eyebrow">${t('Especies')}</span><span class="num">${species}</span></div>
+    <div class="stat"><span class="eyebrow">${t('Puntos')}</span><span class="num" data-count="${points}" data-f="n">0</span></div>
+    <div class="stat"><span class="eyebrow">${t('Peso aprovechable')}</span><span class="num" data-count="${kgOk}" data-f="kg">${fmtKg(0)}</span></div>
+    <div class="stat"><span class="eyebrow">${t('Valor en mercado')}</span><span class="num" data-count="${money}" data-f="eur">${fmtEur(0)}</span></div>
+    <div class="stat"><span class="eyebrow">${t('Especies')}</span><span class="num" data-count="${species}" data-f="n">0</span></div>
   </div>
-  ${b.length ? `<div class="tbl-wrap"><table><thead><tr><th>${t('Especie real')}</th><th>${t('Tu identificación')}</th><th class="r">${t('Uds.')}</th><th class="r">${t('Peso')}</th><th>${t('Veredicto')}</th><th class="r">${t('Valor')}</th><th class="r">${t('Puntos')}</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` : `<p class="empty">${t('Vuelves con la cesta vacía. Revisa el pronóstico: quizá no era el sitio o el momento.')}</p>`}
-  <p class="keys">${respectPts ? t('+{n} puntos por dejar en el monte setas tóxicas y botones pequeños.', { n: respectPts }) + ' ' : ''}${game.late ? t('−30 puntos por volver de noche.') + ' ' : ''}${cfg.mode === 'experto' ? t('Modo experto: los aciertos valen un 50 % más.') : ''}</p>
+  ${study}
   ${nuevosHtml}
-  <div class="row-actions"><button class="btn primary" type="button" id="eAgain">${t('Otra jornada')}</button><button class="btn" type="button" id="eGuide">${t('Abrir la guía')}</button></div>`;
-  $('eAgain').onclick = backToMenu;
+  ${b.length ? `<details class="end-detail"${b.length <= 4 ? ' open' : ''}><summary>${t('Ver la revisión seta a seta')}</summary><div class="tbl-wrap"><table><thead><tr><th>${t('Especie real')}</th><th>${t('Tu identificación')}</th><th class="r">${t('Uds.')}</th><th class="r">${t('Peso')}</th><th>${t('Veredicto')}</th><th class="r">${t('Valor')}</th><th class="r">${t('Puntos')}</th></tr></thead><tbody>${rows.join('')}</tbody></table></div></details>` : `<p class="empty">${t('Vuelves con la cesta vacía. Revisa el pronóstico: quizá no era el sitio o el momento.')}</p>`}
+  <p class="keys">${respectPts ? t('+{n} puntos por dejar en el monte setas tóxicas y botones pequeños.', { n: respectPts }) + ' ' : ''}${game.late ? t('−30 puntos por volver de noche.') + ' ' : ''}${cfg.mode === 'experto' ? t('Modo experto: los aciertos valen un 50 % más.') : ''}</p>
+  <div class="row-actions end-actions"><button class="btn primary" type="button" id="eAgain">${t('Otra jornada')}</button><button class="btn" type="button" id="eGuide">${t('Abrir la guía')}</button></div>`;
+  $('eAgain').onclick = backToMenu; $('eClose').onclick = backToMenu;
   $('eGuide').onclick = () => { openGuide(); guideState.back = 'mEnd'; };
+  // las setas de la cesta, dibujadas
+  card.querySelectorAll('.end-basket canvas').forEach(cv => { const it = shown[+cv.dataset.k]; setaPortrait(cv, SPI[it.sp], it.estado, { transparent: true, helada: it.helada }); });
+  // los números suben poco a poco
+  const fm = { n: v => String(Math.round(v)), kg: v => fmtKg(v), eur: v => fmtEur(v) };
+  const els = [...card.querySelectorAll('[data-count]')], t0 = performance.now() + 450, dur = 1100;
+  const step = now => { const k = clamp((now - t0) / dur, 0, 1), e = 1 - Math.pow(1 - k, 3); for (const el of els) el.textContent = fm[el.dataset.f](+el.dataset.count * e); if (k < 1 && !card.closest('.overlay').hidden) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+  // confeti de hojas en las buenas jornadas
+  if (stars >= 2) { const box = document.createElement('div'); box.className = 'end-confetti'; box.setAttribute('aria-hidden', 'true'); box.innerHTML = Array.from({ length: 26 }, (_, k) => `<i style="left:${(k * 37) % 100}%;--d:${(k % 9) * 0.12}s;--x:${((k * 53) % 60) - 30}px;--c:${['#f2a33c', '#c8762f', '#d9a441', '#a3542a', '#e9d8a6'][k % 5]}"></i>`).join(''); card.appendChild(box); setTimeout(() => box.remove(), 4200); }
   paused = true; Snd.car(); openLayer('mEnd'); Snd.weather(); syncLogrosBtn();
-  if (nuevos.length) setTimeout(() => Snd.right(), 700);
+  if (stars) [0, 1, 2].slice(0, stars).forEach(k => setTimeout(() => Snd.tone(660 * Math.pow(1.26, k), 660 * Math.pow(1.26, k), 0.3, 0.06, 'triangle'), 380 + k * 220));
+  if (contaminated) setTimeout(() => Snd.danger(), 400);
+  if (nuevos.length) setTimeout(() => Snd.right(), 1300);
 }
 
 /* =========================================================
@@ -3738,24 +3853,66 @@ let volPing = 0;
 $('volSfx').oninput = e => { Snd.setVol(e.target.value / 100); syncVol(); const n = performance.now(); if (n - volPing > 140) { volPing = n; Snd.tone(880, 880, 0.12, 0.06, 'triangle'); } };
 $('volMus').oninput = e => { if (Mus.setVol) Mus.setVol(e.target.value / 100); else Mus.set(e.target.value > 0); syncVol(); };
 syncVol();
-/* Pantalla completa (en los navegadores que la permiten; en el iPhone Safari no existe y el botón no sale) */
-(() => {
+/* Pantalla completa: se pone sola al pulsar «Jugar» en el móvil y se cambia desde el panel del altavoz
+   (en el iPhone Safari no existe y la opción no sale) */
+const FS = (() => {
   const de = document.documentElement;
   const req = de.requestFullscreen || de.webkitRequestFullscreen, exit = document.exitFullscreen || document.webkitExitFullscreen;
   const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
-  const btns = [$('bFull')];
-  if (!req) return;
-  const sync = () => { const on = isFs(); for (const b of btns) { b.hidden = false; b.setAttribute('aria-pressed', String(on)); b.title = on ? t('Salir de pantalla completa') : t('Pantalla completa'); } };
-  const toggle = e => {
-    e.currentTarget.blur();
-    if (isFs()) exit.call(document);
-    else { const r = req.call(de, { navigationUI: 'hide' }); if (r && r.catch) r.catch(() => toast(t('Este navegador no deja poner la pantalla completa.'))); }
-  };
-  for (const b of btns) b.onclick = toggle; document.body.classList.add('has-fs');
+  const b = $('fsToggle');
+  const sync = () => { if (!req) return; const on = isFs(); b.hidden = false; b.setAttribute('aria-pressed', String(on)); $('fsLbl').textContent = on ? t('Salir de pantalla completa') : t('Pantalla completa'); };
+  const enter = quiet => { if (!req || isFs()) return; try { const r = req.call(de, { navigationUI: 'hide' }); if (r && r.catch) r.catch(() => { if (!quiet) toast(t('Este navegador no deja poner la pantalla completa.')); }); } catch (e) { /* sin permiso */ } };
+  b.onclick = () => { if (isFs()) exit.call(document); else enter(false); };
   document.addEventListener('fullscreenchange', sync); document.addEventListener('webkitfullscreenchange', sync);
   sync();
+  return { enter, sync, ok: !!req };
 })();
 addEventListener('resize', resize);
+/* Foto ampliada: tocar una foto la abre a pantalla completa; se amplía con la rueda, pellizcando o con doble toque
+   y se mueve arrastrando */
+(() => {
+  const lb = $('lightbox'), img = $('lbImg'); let z = 1, tx = 0, ty = 0, base = null; const pts = new Map(); let pinch = null, drag = null, lastTap = 0;
+  const apply = () => { img.style.transform = `translate(${tx}px,${ty}px) scale(${z})`; lb.classList.toggle('zoomed', z > 1.01); };
+  // la foto se encaja en la pantalla (96 % de ancho, 88 % de alto) y se centra
+  const center = () => {
+    const nw = img.naturalWidth, nh = img.naturalHeight; if (!nw) return;
+    const k = Math.min(innerWidth * 0.96 / nw, innerHeight * 0.88 / nh); base = { w: nw * k, h: nh * k };
+    Object.assign(img.style, { position: 'absolute', left: '0', top: '0', width: base.w + 'px', height: base.h + 'px', maxWidth: 'none', maxHeight: 'none' });
+    z = 1; tx = (innerWidth - base.w) / 2; ty = (innerHeight - base.h) / 2; apply();
+  };
+  const clampPan = () => { if (!base) return; const W = base.w * z, H = base.h * z;
+    tx = W <= innerWidth ? (innerWidth - W) / 2 : clamp(tx, innerWidth - W, 0); ty = H <= innerHeight ? (innerHeight - H) / 2 : clamp(ty, innerHeight - H, 0); };
+  const zoomAt = (nz, cx, cy) => { nz = clamp(nz, 1, 5); tx = cx - (cx - tx) * nz / z; ty = cy - (cy - ty) * nz / z; z = nz; clampPan(); apply(); };
+  function open(src) { img.style.transform = ''; img.style.opacity = '0'; img.onload = () => { center(); img.style.opacity = ''; }; img.src = src; lb.hidden = false; $('lbHint').hidden = false; setTimeout(() => { if (!lb.hidden) $('lbHint').hidden = true; }, 3500); if (img.complete) center(); }
+  function close() { lb.hidden = true; img.removeAttribute('src'); pts.clear(); pinch = drag = null; }
+  document.addEventListener('click', e => { const im = e.target.closest && e.target.closest('.foto-main img'); if (im) { e.preventDefault(); open(im.currentSrc || im.src); } });
+  $('lbClose').onclick = close;
+  lb.addEventListener('wheel', e => { e.preventDefault(); zoomAt(z * Math.exp(-e.deltaY * 0.0022), e.clientX, e.clientY); }, { passive: false });
+  lb.addEventListener('pointerdown', e => {
+    if (e.target === $('lbClose')) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); lb.setPointerCapture(e.pointerId);
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z }; drag = null; return; }
+    drag = { x: e.clientX, y: e.clientY, tx, ty, moved: false };
+  });
+  lb.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && pts.size === 2) { const [a, b] = [...pts.values()]; zoomAt(pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / Math.max(10, pinch.d), (a.x + b.x) / 2, (a.y + b.y) / 2); return; }
+    if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true; if (z > 1.01) { tx = drag.tx + dx; ty = drag.ty + dy; clampPan(); apply(); } }
+  });
+  const up = e => {
+    if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId);
+    if (pinch) { if (pts.size < 2) pinch = null; return; }
+    if (drag && !drag.moved) {
+      const now = performance.now();
+      if (now - lastTap < 320) { zoomAt(z > 1.5 ? 1 : 2.6, e.clientX, e.clientY); lastTap = 0; }
+      else { lastTap = now; const onImg = e.target === img; setTimeout(() => { if (lastTap === now && !onImg && z <= 1.01) close(); }, 330); }
+    }
+    drag = null;
+  };
+  lb.addEventListener('pointerup', up); lb.addEventListener('pointercancel', up);
+  addEventListener('keydown', e => { if (!lb.hidden && e.key === 'Escape') { close(); e.stopPropagation(); e.preventDefault(); } }, true);
+  addEventListener('resize', () => { if (!lb.hidden) center(); });
+})();
 /* Al apagar la pantalla o cambiar de aplicación: pausa la jornada y calla todo el sonido */
 document.addEventListener('visibilitychange', () => {
   const ac = window.SeteroAudio && SeteroAudio.ac;
@@ -3787,11 +3944,21 @@ function boot(data) {
     refreshLang(); menu.style.visibility = '';
     $('langSel').onchange = e => setLang(e.target.value);
     resize(); buildMenu(); syncMenu(); menuChanged(); setaPortrait($('loadLogo'), SPI.cantharellus_cibarius, 'adulta', { transparent: true });
+    setaPortrait($('introLogo'), SPI.boletus_edulis, 'adulta', { transparent: true });
+    const play = () => {
+      const intro = $('intro'); if (intro.hidden || intro.classList.contains('leaving')) return;
+      if (document.body.classList.contains('touch')) FS.enter(true); // en el móvil, a pantalla completa
+      Snd.unlock(); if (window.SeteroMusic) SeteroMusic.unlock(); Snd.right();
+      intro.classList.add('leaving'); $('menu').hidden = false;
+      setTimeout(() => { intro.hidden = true; intro.classList.remove('leaving'); }, 480);
+    };
+    $('bPlay').onclick = play;
+    addEventListener('keydown', e => { if (!$('intro').hidden && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); play(); } });
     requestAnimationFrame(frame);
   });
 }
 try { window.claude && window.claude.hot && window.claude.hot.snapshot && window.claude.hot.snapshot(() => ({ cfg })); } catch (e) { /* visor sin recarga en caliente */ }
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot); else boot((window.claude && window.claude.hot && window.claude.hot.data) || {});
-window.__setero = { SP, SPI, factorG, cfg, updateFx, doSearch, get scan() { return scan; }, get world() { return world; }, get game() { return game; }, P, startGame, regen, findPath, inReach, reachOf, render, update, paintGroundSteps, assetsFor, spriteCache, get ground() { return ground; }, keys, i18nSource, get lang() { return LANG; }, setLang };
+window.__setero = { endDay: () => endDay(), openFind: s => openFind(s), SP, SPI, factorG, cfg, updateFx, doSearch, get scan() { return scan; }, get world() { return world; }, get game() { return game; }, P, startGame, regen, findPath, inReach, reachOf, render, update, paintGroundSteps, assetsFor, spriteCache, get ground() { return ground; }, keys, i18nSource, get lang() { return LANG; }, setLang };
 })();
 </script>
