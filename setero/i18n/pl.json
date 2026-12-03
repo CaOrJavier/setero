@@ -1282,6 +1282,8 @@
     "Y {n} más a la vista. Las tienes marcadas.": "I {n} więcej na widoku. Masz je zaznaczone.",
     "quedan {m} min": "zostało {m} min",
     "{n} de 3 estrellas": "{n} z 3 gwiazdek",
-    "¡Nuevo récord!": "Nowy rekord!"
+    "¡Nuevo récord!": "Nowy rekord!",
+    "¡Racha x{n}! +{b}": "Seria x{n}! +{b}",
+    "+{n} puntos por rachas de aciertos.": "+{n} punktów za serie dobrych odpowiedzi."
   }
 }

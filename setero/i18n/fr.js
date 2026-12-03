@@ -2,6 +2,7 @@
 (window.SETERO_I18N = window.SETERO_I18N || {}).fr = {
  "ui": {
   "+{n} puntos por dejar en el monte setas tóxicas y botones pequeños.": "+{n} points pour avoir laissé en forêt les champignons toxiques et les petits boutons.",
+  "+{n} puntos por rachas de aciertos.": "+{n} points pour les séries de bonnes réponses.",
   "1 día": "1 jour",
   "1 seta": "1 champignon",
   "63 especies · 6 montes · 4 estaciones": "63 espèces · 6 forêts · 4 saisons",
@@ -349,6 +350,7 @@
   "{t} °C: setas tardías como la pardilla y la lengua de gato.": "{t} °C : champignons tardifs comme le clitocybe nébuleux et le pied-de-mouton.",
   "¡Al monte!": "En forêt !",
   "¡Nuevo récord!": "Nouveau record !",
+  "¡Racha x{n}! +{b}": "Série x{n} ! +{b}",
   "¿Qué especie es?": "Quelle espèce est-ce ?",
   "¿Seguro que quieres borrar la partida?": "Veux-tu vraiment supprimer la partie ?",
   "¿Terminas la jornada?": "Tu termines ta sortie ?",

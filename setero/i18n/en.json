@@ -1282,6 +1282,8 @@
     "Y {n} más a la vista. Las tienes marcadas.": "And {n} more in plain sight. They are marked.",
     "quedan {m} min": "{m} min left",
     "{n} de 3 estrellas": "{n} of 3 stars",
-    "¡Nuevo récord!": "New record!"
+    "¡Nuevo récord!": "New record!",
+    "¡Racha x{n}! +{b}": "Streak x{n}! +{b}",
+    "+{n} puntos por rachas de aciertos.": "+{n} points for streaks of right answers."
   }
 }

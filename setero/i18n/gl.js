@@ -2,6 +2,7 @@
 (window.SETERO_I18N = window.SETERO_I18N || {}).gl = {
  "ui": {
   "+{n} puntos por dejar en el monte setas tóxicas y botones pequeños.": "+{n} puntos por deixar no monte cogomelos tóxicos e botóns pequenos.",
+  "+{n} puntos por rachas de aciertos.": "+{n} puntos por rachas de acertos.",
   "1 día": "1 día",
   "1 seta": "1 cogomelo",
   "63 especies · 6 montes · 4 estaciones": "63 especies · 6 montes · 4 estacións",
@@ -349,6 +350,7 @@
   "{t} °C: setas tardías como la pardilla y la lengua de gato.": "{t} °C: cogomelos serodios como a clitocibe nebular e a lingua de gato.",
   "¡Al monte!": "Ao monte!",
   "¡Nuevo récord!": "Novo récord!",
+  "¡Racha x{n}! +{b}": "Racha x{n}! +{b}",
   "¿Qué especie es?": "Que especie é?",
   "¿Seguro que quieres borrar la partida?": "Seguro que queres borrar a partida?",
   "¿Terminas la jornada?": "Rematas a xornada?",

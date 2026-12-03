@@ -1282,6 +1282,8 @@
     "Y {n} más a la vista. Las tienes marcadas.": "E {n} máis á vista. Tes marcados.",
     "quedan {m} min": "quedan {m} min",
     "{n} de 3 estrellas": "{n} de 3 estrelas",
-    "¡Nuevo récord!": "Novo récord!"
+    "¡Nuevo récord!": "Novo récord!",
+    "¡Racha x{n}! +{b}": "Racha x{n}! +{b}",
+    "+{n} puntos por rachas de aciertos.": "+{n} puntos por rachas de acertos."
   }
 }

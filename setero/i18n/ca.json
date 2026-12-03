@@ -1282,6 +1282,8 @@
     "Y {n} más a la vista. Las tienes marcadas.": "I {n} més a la vista. Els tens marcats.",
     "quedan {m} min": "queden {m} min",
     "{n} de 3 estrellas": "{n} de 3 estrelles",
-    "¡Nuevo récord!": "Nou rècord!"
+    "¡Nuevo récord!": "Nou rècord!",
+    "¡Racha x{n}! +{b}": "Ratxa x{n}! +{b}",
+    "+{n} puntos por rachas de aciertos.": "+{n} punts per ratxes d'encerts."
   }
 }

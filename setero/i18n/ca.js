@@ -2,6 +2,7 @@
 (window.SETERO_I18N = window.SETERO_I18N || {}).ca = {
  "ui": {
   "+{n} puntos por dejar en el monte setas tóxicas y botones pequeños.": "+{n} punts per deixar al bosc bolets tòxics i botons petits.",
+  "+{n} puntos por rachas de aciertos.": "+{n} punts per ratxes d'encerts.",
   "1 día": "1 dia",
   "1 seta": "1 bolet",
   "63 especies · 6 montes · 4 estaciones": "63 espècies · 6 boscos · 4 estacions",
@@ -349,6 +350,7 @@
   "{t} °C: setas tardías como la pardilla y la lengua de gato.": "{t} °C: bolets tardans com la boira i la llengua de bou.",
   "¡Al monte!": "Al bosc!",
   "¡Nuevo récord!": "Nou rècord!",
+  "¡Racha x{n}! +{b}": "Ratxa x{n}! +{b}",
   "¿Qué especie es?": "Quina espècie és?",
   "¿Seguro que quieres borrar la partida?": "Segur que vols esborrar la partida?",
   "¿Terminas la jornada?": "Acabes la jornada?",

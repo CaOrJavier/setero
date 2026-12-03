@@ -2,6 +2,7 @@
 (window.SETERO_I18N = window.SETERO_I18N || {}).pl = {
  "ui": {
   "+{n} puntos por dejar en el monte setas tóxicas y botones pequeños.": "+{n} pkt za zostawienie w lesie trujących grzybów i małych zawiązków.",
+  "+{n} puntos por rachas de aciertos.": "+{n} punktów za serie dobrych odpowiedzi.",
   "1 día": "1 dzień",
   "1 seta": "1 grzyb",
   "63 especies · 6 montes · 4 estaciones": "63 gatunki · 6 lasów · 4 pory roku",
@@ -349,6 +350,7 @@
   "{t} °C: setas tardías como la pardilla y la lengua de gato.": "{t} °C: późne grzyby, jak lejkówka szarawa i kolczak obłączasty.",
   "¡Al monte!": "Do lasu!",
   "¡Nuevo récord!": "Nowy rekord!",
+  "¡Racha x{n}! +{b}": "Seria x{n}! +{b}",
   "¿Qué especie es?": "Jaki to gatunek?",
   "¿Seguro que quieres borrar la partida?": "Na pewno chcesz usunąć zapis?",
   "¿Terminas la jornada?": "Kończysz dzień?",

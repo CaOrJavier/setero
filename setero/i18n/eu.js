@@ -2,6 +2,7 @@
 (window.SETERO_I18N = window.SETERO_I18N || {}).eu = {
  "ui": {
   "+{n} puntos por dejar en el monte setas tóxicas y botones pequeños.": "+{n} puntu perretxiko toxikoak eta kimu txikiak mendian uzteagatik.",
+  "+{n} puntos por rachas de aciertos.": "+{n} puntu asmatze-ratxengatik.",
   "1 día": "egun 1",
   "1 seta": "perretxiko 1",
   "63 especies · 6 montes · 4 estaciones": "63 espezie · 6 baso · 4 urtaro",
@@ -349,6 +350,7 @@
   "{t} °C: setas tardías como la pardilla y la lengua de gato.": "{t} °C: perretxiko berantiarrak, hala nola ilarraka eta katu-mihia.",
   "¡Al monte!": "Mendira!",
   "¡Nuevo récord!": "Errekor berria!",
+  "¡Racha x{n}! +{b}": "Ratxa x{n}! +{b}",
   "¿Qué especie es?": "Zer espezie da?",
   "¿Seguro que quieres borrar la partida?": "Ziur partida ezabatu nahi duzula?",
   "¿Terminas la jornada?": "Eguna amaitu nahi duzu?",

@@ -927,6 +927,7 @@
   },
   "ui": {
     "+{n} puntos por dejar en el monte setas tóxicas y botones pequeños.": "+{n} puntos por dejar en el monte setas tóxicas y botones pequeños.",
+    "+{n} puntos por rachas de aciertos.": "+{n} puntos por rachas de aciertos.",
     "1 día": "1 día",
     "1 seta": "1 seta",
     "63 especies · 6 montes · 4 estaciones": "63 especies · 6 montes · 4 estaciones",
@@ -1274,6 +1275,7 @@
     "{t} °C: setas tardías como la pardilla y la lengua de gato.": "{t} °C: setas tardías como la pardilla y la lengua de gato.",
     "¡Al monte!": "¡Al monte!",
     "¡Nuevo récord!": "¡Nuevo récord!",
+    "¡Racha x{n}! +{b}": "¡Racha x{n}! +{b}",
     "¿Qué especie es?": "¿Qué especie es?",
     "¿Seguro que quieres borrar la partida?": "¿Seguro que quieres borrar la partida?",
     "¿Terminas la jornada?": "¿Terminas la jornada?",

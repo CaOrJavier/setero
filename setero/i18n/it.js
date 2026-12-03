@@ -2,6 +2,7 @@
 (window.SETERO_I18N = window.SETERO_I18N || {}).it = {
  "ui": {
   "+{n} puntos por dejar en el monte setas tóxicas y botones pequeños.": "+{n} punti per aver lasciato nel bosco funghi tossici e piccoli esemplari appena spuntati.",
+  "+{n} puntos por rachas de aciertos.": "+{n} punti per le serie di risposte giuste.",
   "1 día": "1 giorno",
   "1 seta": "1 fungo",
   "63 especies · 6 montes · 4 estaciones": "63 specie · 6 boschi · 4 stagioni",
@@ -349,6 +350,7 @@
   "{t} °C: setas tardías como la pardilla y la lengua de gato.": "{t} °C: funghi tardivi come il cimballo e lo steccherino dorato.",
   "¡Al monte!": "Andiamo nel bosco!",
   "¡Nuevo récord!": "Nuovo record!",
+  "¡Racha x{n}! +{b}": "Serie x{n}! +{b}",
   "¿Qué especie es?": "Che specie è?",
   "¿Seguro que quieres borrar la partida?": "Sei sicuro di voler cancellare la partita?",
   "¿Terminas la jornada?": "Termini la giornata?",

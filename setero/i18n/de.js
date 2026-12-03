@@ -2,6 +2,7 @@
 (window.SETERO_I18N = window.SETERO_I18N || {}).de = {
  "ui": {
   "+{n} puntos por dejar en el monte setas tóxicas y botones pequeños.": "+{n} Punkte, weil du giftige Pilze und kleine Pilzbabys im Wald gelassen hast.",
+  "+{n} puntos por rachas de aciertos.": "+{n} Punkte für Serien richtiger Antworten.",
   "1 día": "1 Tag",
   "1 seta": "1 Pilz",
   "63 especies · 6 montes · 4 estaciones": "63 Arten · 6 Wälder · 4 Jahreszeiten",
@@ -349,6 +350,7 @@
   "{t} °C: setas tardías como la pardilla y la lengua de gato.": "{t} °C: Späte Pilze wie Nebelkappe und Semmel-Stoppelpilz.",
   "¡Al monte!": "Ab in den Wald!",
   "¡Nuevo récord!": "Neuer Rekord!",
+  "¡Racha x{n}! +{b}": "Serie x{n}! +{b}",
   "¿Qué especie es?": "Welche Art ist das?",
   "¿Seguro que quieres borrar la partida?": "Willst du den Spielstand wirklich löschen?",
   "¿Terminas la jornada?": "Tag beenden?",

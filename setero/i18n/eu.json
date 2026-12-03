@@ -1282,6 +1282,8 @@
     "Y {n} más a la vista. Las tienes marcadas.": "Eta {n} gehiago agerian. Markatuta dituzu.",
     "quedan {m} min": "{m} min geratzen dira",
     "{n} de 3 estrellas": "3 izarretik {n}",
-    "¡Nuevo récord!": "Errekor berria!"
+    "¡Nuevo récord!": "Errekor berria!",
+    "¡Racha x{n}! +{b}": "Ratxa x{n}! +{b}",
+    "+{n} puntos por rachas de aciertos.": "+{n} puntu asmatze-ratxengatik."
   }
 }

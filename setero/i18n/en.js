@@ -2,6 +2,7 @@
 (window.SETERO_I18N = window.SETERO_I18N || {}).en = {
  "ui": {
   "+{n} puntos por dejar en el monte setas tóxicas y botones pequeños.": "+{n} points for leaving toxic mushrooms and small buttons in the woods.",
+  "+{n} puntos por rachas de aciertos.": "+{n} points for streaks of right answers.",
   "1 día": "1 day",
   "1 seta": "1 mushroom",
   "63 especies · 6 montes · 4 estaciones": "63 species · 6 woods · 4 seasons",
@@ -349,6 +350,7 @@
   "{t} °C: setas tardías como la pardilla y la lengua de gato.": "{t} °C: late species such as the clouded funnel and the wood hedgehog.",
   "¡Al monte!": "Into the woods!",
   "¡Nuevo récord!": "New record!",
+  "¡Racha x{n}! +{b}": "Streak x{n}! +{b}",
   "¿Qué especie es?": "Which species is it?",
   "¿Seguro que quieres borrar la partida?": "Are you sure you want to delete your saved game?",
   "¿Terminas la jornada?": "End the day?",

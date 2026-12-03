@@ -1282,6 +1282,8 @@
     "Y {n} más a la vista. Las tienes marcadas.": "Et {n} de plus bien visibles. Ils sont marqués.",
     "quedan {m} min": "encore {m} min",
     "{n} de 3 estrellas": "{n} étoiles sur 3",
-    "¡Nuevo récord!": "Nouveau record !"
+    "¡Nuevo récord!": "Nouveau record !",
+    "¡Racha x{n}! +{b}": "Série x{n} ! +{b}",
+    "+{n} puntos por rachas de aciertos.": "+{n} points pour les séries de bonnes réponses."
   }
 }
